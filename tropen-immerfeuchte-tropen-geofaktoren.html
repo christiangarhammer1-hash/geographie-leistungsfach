@@ -199,6 +199,17 @@ table.ft td.leer2 textarea.cell{min-height:5.2em}
   textarea.lines:focus,textarea.cell:focus{box-shadow:none}
 }
 @media print{textarea{resize:none!important}textarea.lines{padding-bottom:1px}}
+/* ===== Druckspiegel: Eingaben werden im Druck als normaler Text ausgegeben ===== */
+:root{color-scheme:light only}
+textarea,input{-webkit-appearance:none;appearance:none;background-color:#fff;color:#13243b}
+.pt{display:none}
+@media print{
+  main textarea,header .fld input{display:none!important}
+  .pt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#000;background-color:#fff}
+  .pt-lines{min-height:calc(var(--n) * 2em);line-height:2em;padding:0 .3rem 1px;font-size:1rem;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2em - 1px),#777 calc(2em - 1px),#777 2em);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pt-cell{min-height:3.6em;padding:.3rem .45rem;font-size:.9rem;line-height:1.35}
+  .pt-fld{min-height:1.5em;border-bottom:1px solid #000;padding:.05rem .1rem}
+}
 </style>
 </head>
 <body>
@@ -724,6 +735,18 @@ table.ft td.leer2 textarea.cell{min-height:5.2em}
     if(v!==null) el.value = v;
     el.addEventListener('input', function(){ sv(el.id, el.value); if(el.tagName==='TEXTAREA') grow(el); });
     if(el.tagName==='TEXTAREA') grow(el);
+  });
+  /* Druckspiegel: zu jedem Feld ein Textblock, der nur im Druck sichtbar ist
+     (verhindert schwarze oder leere Felder im PDF, z. B. in Safari/iPad oder im Dunkelmodus) */
+  $$('main textarea, header .fld input').forEach(function(el){
+    var d = document.createElement('div');
+    d.className = 'pt ' + (el.classList.contains('lines') ? 'pt-lines' : el.classList.contains('cell') ? 'pt-cell' : 'pt-fld');
+    if(el.classList.contains('lines')) d.style.setProperty('--n', el.style.getPropertyValue('--n'));
+    d.setAttribute('aria-hidden','true');
+    el.parentNode.insertBefore(d, el.nextSibling);
+    var upd = function(){ d.textContent = el.value; };
+    upd();
+    el.addEventListener('input', upd);
   });
   window.addEventListener('load', function(){ $$('main textarea').forEach(grow); });
   window.addEventListener('beforeprint', function(){ $$('main textarea').forEach(grow); });
