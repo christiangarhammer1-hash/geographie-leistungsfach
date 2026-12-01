@@ -187,6 +187,18 @@ table.ft td.leer2{height:5.2em}
 }
 
 @media print{table.ft tr:first-child{break-after:avoid}}
+/* ===== Eingabefelder ===== */
+textarea.lines{-webkit-appearance:none;appearance:none;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2em - 1px),#9aa8b7 calc(2em - 1px),#9aa8b7 2em);display:block;width:100%;border:0;border-radius:0;padding:0 .3rem;font:inherit;font-size:1rem;color:#13243b;line-height:2em;min-height:calc(var(--n) * 2em);height:calc(var(--n) * 2em);resize:vertical;overflow:hidden;background-color:#fff;background-attachment:local;outline:none}
+textarea.lines:focus,textarea.cell:focus{box-shadow:0 0 0 2px #f0a35e;background-color:#fffaf4}
+table.ft td.leer{padding:0}
+textarea.cell{display:block;width:100%;min-height:3.6em;height:3.6em;border:0;padding:.3rem .45rem;font:inherit;font-size:.9rem;line-height:1.35;color:#13243b;background:transparent;resize:none;overflow:hidden;outline:none}
+table.ft td.leer2 textarea.cell{min-height:5.2em}
+@media print{
+  textarea.lines{background-color:transparent;color:#000;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2em - 1px),#777 calc(2em - 1px),#777 2em)}
+  textarea.cell{color:#000}
+  textarea.lines:focus,textarea.cell:focus{box-shadow:none}
+}
+@media print{textarea{resize:none!important}textarea.lines{padding-bottom:1px}}
 </style>
 </head>
 <body>
@@ -212,7 +224,7 @@ table.ft td.leer2{height:5.2em}
 
   <div class="lead">
     <p><b>Leitfrage:</b> Der tropische Regenwald ist das artenreichste und biomassereichste Landökosystem der Erde. Er wächst aber auf Böden, die zu den nährstoffärmsten der Erde gehören. <b>Wie passt das zusammen?</b></p>
-    <p class="kl">Arbeite die Teile der Reihe nach durch. Schreibe deine Antworten in die Linien und Tabellen. Die Zeitangaben sind Richtwerte.</p>
+    <p class="kl">Arbeite die Teile der Reihe nach durch. Schreibe deine Antworten direkt in die Felder und Tabellen. Alles wird automatisch in diesem Browser gespeichert. Das Wirkungsgefüge (Aufgabe 11) zeichnest du auf Papier oder in OneNote. Die Zeitangaben sind Richtwerte.</p>
   </div>
 
 
@@ -228,7 +240,7 @@ table.ft td.leer2{height:5.2em}
   <section class="box task">
     <div class="kopf"><span class="tag"></span><span class="afb">AFB II · 5 min</span>
     <p><span class="op">Stelle</span> zur Leitfrage eine begründete Vermutung (Hypothese) <span class="op">auf</span>. Du überprüfst sie am Ende der Doppelstunde.</p></div>
-    <div class="lines" style="--n:3"></div>
+    <textarea class="lines" id="a1_text" style="--n:3" maxlength="400" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 1"></textarea>
   </section>
 
   <!-- ===================== TEIL 1 ===================== -->
@@ -299,11 +311,11 @@ table.ft td.leer2{height:5.2em}
     <p><span class="op">Werte</span> die Klimadiagramme von Belém und Bamberg <span class="op">aus</span> und <span class="op">vergleiche</span> sie. <span class="buch">Buch S. 58, M2</span></p></div>
     <table class="ft">
       <tr><th style="width:34%">Merkmal</th><th>Belém (≈ 1° S)</th><th>Bamberg (≈ 50° N)</th></tr>
-      <tr><td>Jahresmitteltemperatur</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Jahresamplitude der Temperatur</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Jahresniederschlag und Verteilung über das Jahr</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>humide / aride Monate</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Dauer der Vegetationsperiode</td><td class="leer"></td><td class="leer"></td></tr>
+      <tr><td>Jahresmitteltemperatur</td><td class="leer"><textarea class="cell" id="a2_z1s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Jahresmitteltemperatur, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a2_z1s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Jahresmitteltemperatur, Spalte 3"></textarea></td></tr>
+      <tr><td>Jahresamplitude der Temperatur</td><td class="leer"><textarea class="cell" id="a2_z2s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Jahresamplitude der Temperatur, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a2_z2s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Jahresamplitude der Temperatur, Spalte 3"></textarea></td></tr>
+      <tr><td>Jahresniederschlag und Verteilung über das Jahr</td><td class="leer"><textarea class="cell" id="a2_z3s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Jahresniederschlag und Verteilung über das Jahr, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a2_z3s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Jahresniederschlag und Verteilung über das Jahr, Spalte 3"></textarea></td></tr>
+      <tr><td>humide / aride Monate</td><td class="leer"><textarea class="cell" id="a2_z4s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: humide / aride Monate, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a2_z4s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: humide / aride Monate, Spalte 3"></textarea></td></tr>
+      <tr><td>Dauer der Vegetationsperiode</td><td class="leer"><textarea class="cell" id="a2_z5s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Dauer der Vegetationsperiode, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a2_z5s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 2: Dauer der Vegetationsperiode, Spalte 3"></textarea></td></tr>
     </table>
     <div class="hint">Achte auf die Teilung der Niederschlagsachse: Oberhalb von 100 mm ist sie gestaucht. Dort steht ein Teilstrich nicht mehr für 20 mm, sondern für 100 mm.</div>
   </section>
@@ -311,7 +323,7 @@ table.ft td.leer2{height:5.2em}
   <section class="box task">
     <div class="kopf"><span class="tag"></span><span class="afb">AFB II · 7 min</span>
     <p><span class="op">Erläutere</span> den typischen Tagesablauf in den Inneren Tropen und <span class="op">begründe</span>, warum man von einem Tageszeitenklima spricht. <span class="buch">Buch S. 59, M3</span> und Abb. A</p></div>
-    <div class="lines" style="--n:6"></div>
+    <textarea class="lines" id="a3_text" style="--n:6" maxlength="800" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 3"></textarea>
   </section>
 
   <!-- ===================== TEIL 2 ===================== -->
@@ -397,7 +409,7 @@ table.ft td.leer2{height:5.2em}
   <section class="box task">
     <div class="kopf"><span class="tag"></span><span class="afb">AFB II · 5 min</span>
     <p><span class="op">Vergleiche</span> den Aufbau des tropischen Regenwalds mit dem eines sommergrünen Laubwalds und <span class="op">erkläre</span> den Unterschied. <span class="buch">Buch S. 58, M1</span> und Abb. B</p></div>
-    <div class="lines" style="--n:5"></div>
+    <textarea class="lines" id="a4_text" style="--n:5" maxlength="400" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 4"></textarea>
   </section>
 
   <section class="box task lang">
@@ -405,11 +417,11 @@ table.ft td.leer2{height:5.2em}
     <p><span class="op">Erläutere</span> die Anpassungen der Pflanzen an ihren Standort. Nenne jeweils die Standortbedingung, auf die die Anpassung antwortet. <span class="buch">Buch S. 59, M4 und M6</span></p></div>
     <table class="ft">
       <tr><th style="width:20%">Anpassung</th><th style="width:38%">Standortbedingung (Ursache)</th><th>Funktion / Vorteil</th></tr>
-      <tr><td>Brettwurzeln</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Epiphyten</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Lianen</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Träufelspitzen</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Kauliflorie</td><td class="leer"></td><td class="leer"></td></tr>
+      <tr><td>Brettwurzeln</td><td class="leer"><textarea class="cell" id="a5_z1s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Brettwurzeln, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a5_z1s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Brettwurzeln, Spalte 3"></textarea></td></tr>
+      <tr><td>Epiphyten</td><td class="leer"><textarea class="cell" id="a5_z2s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Epiphyten, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a5_z2s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Epiphyten, Spalte 3"></textarea></td></tr>
+      <tr><td>Lianen</td><td class="leer"><textarea class="cell" id="a5_z3s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Lianen, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a5_z3s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Lianen, Spalte 3"></textarea></td></tr>
+      <tr><td>Träufelspitzen</td><td class="leer"><textarea class="cell" id="a5_z4s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Träufelspitzen, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a5_z4s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Träufelspitzen, Spalte 3"></textarea></td></tr>
+      <tr><td>Kauliflorie</td><td class="leer"><textarea class="cell" id="a5_z5s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Kauliflorie, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a5_z5s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 5: Kauliflorie, Spalte 3"></textarea></td></tr>
     </table>
   </section>
 
@@ -478,10 +490,10 @@ table.ft td.leer2{height:5.2em}
     <p><span class="op">Erläutere</span> die innere Differenzierung der Immerfeuchten Tropen: Welcher Geofaktor weicht jeweils ab, und wie wirkt sich das auf die Vegetation aus? (Info-Text und Abb. C)</p></div>
     <table class="ft">
       <tr><th style="width:20%">Teilraum</th><th style="width:35%">abweichender Geofaktor</th><th>Auswirkung auf die Vegetation</th></tr>
-      <tr><td>Mangrove</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Várzea</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Igapó</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Berg- und Nebelwald</td><td class="leer"></td><td class="leer"></td></tr>
+      <tr><td>Mangrove</td><td class="leer"><textarea class="cell" id="a6_z1s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Mangrove, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a6_z1s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Mangrove, Spalte 3"></textarea></td></tr>
+      <tr><td>Várzea</td><td class="leer"><textarea class="cell" id="a6_z2s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Várzea, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a6_z2s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Várzea, Spalte 3"></textarea></td></tr>
+      <tr><td>Igapó</td><td class="leer"><textarea class="cell" id="a6_z3s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Igapó, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a6_z3s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Igapó, Spalte 3"></textarea></td></tr>
+      <tr><td>Berg- und Nebelwald</td><td class="leer"><textarea class="cell" id="a6_z4s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Berg- und Nebelwald, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a6_z4s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 6: Berg- und Nebelwald, Spalte 3"></textarea></td></tr>
     </table>
   </section>
 
@@ -558,7 +570,7 @@ table.ft td.leer2{height:5.2em}
     <div class="kopf"><span class="tag"></span><span class="afb">AFB I · 7 min</span>
     <p><span class="op">Beschreibe</span> das Bodenprofil eines Ferralsols. <span class="buch">Buch S. 61, M4</span> und Abb. D</p></div>
     <div class="hint">So beschreibst du ein Bodenprofil: (1) Horizontfolge von oben nach unten nennen, (2) Mächtigkeit der Horizonte angeben, (3) Farbe und Humusgehalt beschreiben, (4) Auffälligkeiten nennen, z. B. Durchwurzelung oder Flecken. Erklärungen gehören noch nicht dazu.</div>
-    <div class="lines" style="--n:5"></div>
+    <textarea class="lines" id="a7_text" style="--n:5" maxlength="400" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 7"></textarea>
   </section>
 
   <section class="box task lang">
@@ -566,14 +578,14 @@ table.ft td.leer2{height:5.2em}
     <p><span class="op">Vergleiche</span> Braunerde und Ferralsol und <span class="op">erkläre</span> die Unterschiede mit den Bodenbildungsprozessen. <span class="buch">Buch S. 61, M3 und M4</span>, Info-Text und Abb. D</p></div>
     <table class="ft">
       <tr><th style="width:28%">Kriterium</th><th>Braunerde</th><th>Ferralsol</th></tr>
-      <tr><td>Profiltiefe und Alter</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Intensität der chemischen Verwitterung</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>vorherrschende Tonminerale und KAK</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>Streu- und Humusauflage</td><td class="leer"></td><td class="leer"></td></tr>
-      <tr><td>natürliche Bodenfruchtbarkeit</td><td class="leer"></td><td class="leer"></td></tr>
+      <tr><td>Profiltiefe und Alter</td><td class="leer"><textarea class="cell" id="a8_z1s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: Profiltiefe und Alter, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a8_z1s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: Profiltiefe und Alter, Spalte 3"></textarea></td></tr>
+      <tr><td>Intensität der chemischen Verwitterung</td><td class="leer"><textarea class="cell" id="a8_z2s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: Intensität der chemischen Verwitterung, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a8_z2s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: Intensität der chemischen Verwitterung, Spalte 3"></textarea></td></tr>
+      <tr><td>vorherrschende Tonminerale und KAK</td><td class="leer"><textarea class="cell" id="a8_z3s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: vorherrschende Tonminerale und KAK, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a8_z3s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: vorherrschende Tonminerale und KAK, Spalte 3"></textarea></td></tr>
+      <tr><td>Streu- und Humusauflage</td><td class="leer"><textarea class="cell" id="a8_z4s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: Streu- und Humusauflage, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a8_z4s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: Streu- und Humusauflage, Spalte 3"></textarea></td></tr>
+      <tr><td>natürliche Bodenfruchtbarkeit</td><td class="leer"><textarea class="cell" id="a8_z5s1" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: natürliche Bodenfruchtbarkeit, Spalte 2"></textarea></td><td class="leer"><textarea class="cell" id="a8_z5s2" maxlength="250" autocomplete="off" aria-label="Aufgabe 8: natürliche Bodenfruchtbarkeit, Spalte 3"></textarea></td></tr>
     </table>
     <p style="margin-top:.5rem"><span class="op">Erkläre</span> in zwei bis drei Sätzen, warum die geringe KAK des Ferralsols für die Pflanzen ein Problem ist.</p>
-    <div class="lines" style="--n:4"></div>
+    <textarea class="lines" id="a8_text" style="--n:4" maxlength="400" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 8"></textarea>
   </section>
 
   <!-- ===================== TEIL 5 ===================== -->
@@ -642,13 +654,13 @@ table.ft td.leer2{height:5.2em}
   <section class="box task">
     <div class="kopf"><span class="tag"></span><span class="afb">AFB II · 6 min</span>
     <p><span class="op">Vergleiche</span> die Nährstoffkreisläufe der beiden Wälder. Arbeite Gemeinsamkeiten und Unterschiede heraus und <span class="op">erkläre</span> dabei die Rolle der Mykorrhiza. <span class="buch">Buch S. 60, M1 und M2</span> und Abb. E</p></div>
-    <div class="lines" style="--n:6"></div>
+    <textarea class="lines" id="a9_text" style="--n:6" maxlength="800" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 9"></textarea>
   </section>
 
   <section class="box task frage">
     <div class="kopf"><span class="tag"></span><span class="afb">AFB II · 4 min</span>
     <p><span class="op">Erkläre:</span> Warum ist nach einer Brandrodung Ackerbau meist nur zwei bis drei Jahre lang möglich?</p></div>
-    <div class="lines" style="--n:4"></div>
+    <textarea class="lines" id="a10_text" style="--n:4" maxlength="400" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 10"></textarea>
   </section>
 
   <!-- ===================== TEIL 6 ===================== -->
@@ -671,7 +683,7 @@ table.ft td.leer2{height:5.2em}
   <section class="box task lang">
     <div class="kopf"><span class="tag"></span><span class="afb">AFB III · Hausaufgabe</span>
     <p><span class="op">Nimm Stellung</span> zur Aussage: „Der tropische Regenwald ist ein perfekt eingespieltes Ökosystem – und gerade deshalb besonders verletzlich.“ Stütze dich auf dein Wirkungsgefüge. Überprüfe dabei auch deine Hypothese aus Aufgabe 1. <span class="buch">vgl. Buch S. 60, Aufgabe 5</span></p></div>
-    <div class="lines" style="--n:10"></div>
+    <textarea class="lines" id="a12_text" style="--n:10" maxlength="800" autocomplete="off" spellcheck="true" aria-label="Antwort Aufgabe 12"></textarea>
   </section>
 
   <section class="box info">
@@ -699,12 +711,23 @@ table.ft td.leer2{height:5.2em}
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  /* Kopfdaten (Name, Klasse, Datum) automatisch speichern */
-  $$('header input').forEach(function(el){
+  /* Feld wächst mit dem Text mit (damit im Druck alles sichtbar ist) */
+  function grow(el){
+    el.style.height = 'auto';
+    var min = parseFloat(getComputedStyle(el).minHeight) || 0;
+    el.style.height = Math.max(min, el.scrollHeight) + 'px';
+  }
+
+  /* Alle Eingaben (Kopf, Antwortfelder, Tabellen) automatisch speichern und wiederherstellen */
+  $$('header input, main textarea').forEach(function(el){
     var v = ld(el.id, null);
     if(v!==null) el.value = v;
-    el.addEventListener('input', function(){ sv(el.id, el.value); });
+    el.addEventListener('input', function(){ sv(el.id, el.value); if(el.tagName==='TEXTAREA') grow(el); });
+    if(el.tagName==='TEXTAREA') grow(el);
   });
+  window.addEventListener('load', function(){ $$('main textarea').forEach(grow); });
+  window.addEventListener('beforeprint', function(){ $$('main textarea').forEach(grow); });
+  window.addEventListener('resize', function(){ $$('main textarea').forEach(grow); });
 
   /* Vollbild */
   $('#fsBtn').addEventListener('click', function(){
