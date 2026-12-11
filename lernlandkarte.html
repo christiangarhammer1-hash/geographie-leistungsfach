@@ -290,7 +290,7 @@ button.printbtn:hover{color:var(--ink);border-color:var(--ink)}
 var STAND = "2026-12-11";
 var BASIS = "https://christiangarhammer1-hash.github.io/geographie-leistungsfach/";
 var SKRIPT = "skript.html";
-/* Stand im Stoffplan: Nummer der erledigten Zeilen in LB 3; die nächste ist "als Nächstes" */
+/* Stand im Stoffplan: Anzahl erledigter Zeilen im Lernbereich mit status "aktuell"; die nächste ist "als Nächstes" */
 var ERLEDIGT_BIS = 6;
 var LB = [
 {"nr": 2, "titel": "Klima und Klimawandel", "kurz": "Klima", "std": "ca. 24 Std.", "status": "fertig", "kann": ["den Aufbau der Atmosphäre und die atmosphärische Zirkulation (Drei-Zellen-Modell, Jetstream) erläutern.", "Klima- und Vegetationszonen und die Abweichungen von der zonalen Anordnung erklären.", "den Monsun erklären und seine Folgen für Indien erörtern.", "Meeresströmungen und ENSO als Wechselwirkung von Ozean und Atmosphäre darstellen.", "Szenarien und Folgen des Klimawandels darstellen und Strategien bewerten."], "plan": [["1", "Aufbau der Atmosphäre"], ["2–3", "Strahlungshaushalt, natürlicher Treibhauseffekt"], ["4–5", "Drei-Zellen-Modell"], ["6", "Polarfrontjetstream"], ["7", "Klima- und Vegetationszonen"], ["8", "Abweichungen von der Zonalität"], ["9–10", "Monsun: Entstehung"], ["11", "Monsun in Indien"], ["12–13", "Ozeanische Zirkulation"], ["14", "Warme und kalte Strömungen"], ["15", "Abschwächung der Nordatlantikdrift"], ["16–17", "El Niño / ENSO"], ["18", "Natürliche und anthropogene Klimaänderung"], ["19", "Klimamodelle, Szenarien"], ["20–21", "Folgen des Klimawandels"], ["22", "Vermeidung und Anpassung"], ["23", "Forschungsprojekt"], ["24", "Wiederholung"]]},
@@ -364,9 +364,10 @@ var ICONS = {
   var aktMat = matVon(akt.nr);
   var letztes = aktMat.filter(function(m){ return m.url; }).sort(function(a,b){ return a.datum<b.datum?-1:1; }).slice(-1)[0];
   var zul = akt.plan[ERLEDIGT_BIS-1], nae = akt.plan[ERLEDIGT_BIS];
+  var zeile = function(p){ return Array.isArray(p) ? 'Std. ' + p[0] + ' ' + esc(p[1]) : esc(p); };
   $('#jetzt').innerHTML = '<p class="eyebrow">📍 Hier sind wir gerade</p>'
     + '<div class="lbname"><span class="lbnr">LB ' + akt.nr + '</span>' + esc(akt.titel) + '</div>'
-    + '<p class="stand-zeile">✅ Zuletzt: <b>Std. ' + zul[0] + ' ' + esc(zul[1]) + '</b><br>➡️ Als Nächstes: <b>Std. ' + nae[0] + ' ' + esc(nae[1]) + '</b></p>'
+    + '<p class="stand-zeile">' + (zul ? '✅ Zuletzt: <b>' + zeile(zul) + '</b><br>' : '') + (nae ? '➡️ Als Nächstes: <b>' + zeile(nae) + '</b>' : '') + '</p>'
     + '<a class="btn" href="#lb' + akt.nr + '">Zum Lernbereich ↓</a> '
     + (letztes ? '<a class="btn hell" href="' + esc(link(letztes)) + '" target="_blank" rel="noopener">Neuestes öffnen ↗</a> ' : '')
     + '<a class="btn skriptbtn" href="' + esc(BASIS + SKRIPT) + '" target="_blank" rel="noopener">📖 Skript: alle Hefteinträge</a>';
