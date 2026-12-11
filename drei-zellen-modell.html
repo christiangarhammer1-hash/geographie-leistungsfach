@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei-Zellen-Modell der atmosphärischen Zirkulation – Infoblatt Geographie 12 (eA)</title>
+<style>
+:root{
+  --ink:#1c2a35; --muted:#52636f; --bg:#e9eef2; --sheet:#ffffff; --line:#c9d4dc;
+  --teal:#0b6b78; --tint:#e5f1f3;
+  --had:#d4691a; --fer:#2b8556; --pol:#2a5fae;
+  --ok:#1b7a3e; --bad:#b3261e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Calibri,system-ui,-apple-system,sans-serif}
+.sheet{max-width:940px;margin:0 auto;background:var(--sheet);padding:30px 38px 100px;min-height:100vh}
+h1,h2,h3{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:2rem;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin:2.2rem 0 .7rem;padding-top:.3rem;border-top:3px solid var(--ink)}
+h3{font-size:1.1rem;margin:1.2rem 0 .4rem}
+p{margin:.5rem 0}
+.meta{color:var(--muted);margin:.5rem 0 0;font-size:.95rem}
+.topline{display:flex;gap:18px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.pseudo{font-size:.9rem;color:var(--muted)}
+.pseudo input{font:inherit;margin-left:6px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;width:170px}
+.goal{background:var(--tint);border-left:6px solid var(--teal);padding:12px 18px;margin:1.3rem 0}
+.goal strong{display:block;margin-bottom:2px}
+.merke{border:2px solid var(--ink);padding:10px 16px;margin:1rem 0;background:#fff}
+.merke b:first-child{font-family:"Palatino Linotype",Palatino,Georgia,serif}
+figure{margin:1rem 0}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:4px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Segoe UI",Calibri,system-ui,sans-serif}
+
+/* Kausalkette */
+.chain{display:flex;align-items:stretch;gap:0;margin:1rem 0;flex-wrap:wrap}
+.chain div.step{flex:1 1 150px;border:1.5px solid var(--ink);padding:8px 10px;font-size:.92rem;background:#fff}
+.chain div.step b{display:block;font-size:1rem}
+.chain .arr{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+
+/* Aufgaben */
+.task{border:1.5px solid var(--ink);margin:1.4rem 0;background:#fff}
+.task>header{background:var(--ink);color:#fff;padding:6px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.task>header span{font-weight:400;opacity:.9}
+.task .body{padding:10px 16px 14px}
+ol.gaps{padding-left:1.3rem}
+ol.gaps li{margin:.75rem 0;line-height:2}
+select.gap{font:inherit;font-size:.95rem;padding:2px 4px;border:1.5px solid #7b8b96;border-radius:4px;background:#fff;max-width:100%}
+select.gap.ok{border-color:var(--ok);background:#e8f5ec}
+select.gap.bad{border-color:var(--bad);background:#fdeceb}
+.hint{margin:.25rem 0;padding:5px 10px;border-left:4px solid var(--bad);background:#fdf3f2;font-size:.92rem;line-height:1.4}
+.hint.muted{border-color:#999;background:#f3f3f3;color:#444}
+.okmsg{margin:.25rem 0;padding:4px 10px;border-left:4px solid var(--ok);background:#eef8f1;font-size:.92rem}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:4px;padding:6px 14px;text-decoration:none;font-size:.95rem}
+.btn:hover{background:#084f59}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}
+th,td{border:1.5px solid #7b8b96;padding:6px 8px;text-align:left;vertical-align:middle;font-size:.95rem}
+th{background:#eef2f5}
+td.cellname{font-weight:700}
+textarea{width:100%;font:inherit;padding:8px 10px;border:1.5px solid #7b8b96;border-radius:4px;min-height:110px;resize:vertical;line-height:1.5}
+textarea.big{min-height:220px}
+label.q{display:block;font-weight:600;margin:.8rem 0 .2rem}
+.checklist{list-style:none;padding:0;margin:.4rem 0}
+.checklist li{margin:.35rem 0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:.35rem;width:18px;height:18px;flex:0 0 auto}
+details{border:1.5px solid var(--line);margin:.8rem 0;padding:6px 14px;background:#fafcfd}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+details[open]{background:#fff}
+
+/* Zellen-Modell */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.6rem 0}
+.cellbtn{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:5px 16px;font-weight:600}
+.cellbtn[aria-pressed="true"]{background:var(--c);color:#fff}
+.cellbtn[data-cell="had"]{--c:var(--had)} .cellbtn[data-cell="fer"]{--c:var(--fer)} .cellbtn[data-cell="pol"]{--c:var(--pol)}
+.selftest{margin-left:auto;font-size:.92rem;display:flex;gap:6px;align-items:center}
+.cellcard{display:none;border-left:8px solid var(--c);padding:8px 16px 10px;margin:.6rem 0;background:#fafcfd}
+.cellcard.active{display:block}
+.cellcard[data-cell="had"]{--c:var(--had)} .cellcard[data-cell="fer"]{--c:var(--fer)} .cellcard[data-cell="pol"]{--c:var(--pol)}
+.cellcard h3{margin-top:.2rem;color:var(--c)}
+.cellcard dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin:.4rem 0}
+.cellcard dt{font-weight:700}
+.cellcard dd{margin:0}
+.zone{cursor:pointer;fill:transparent}
+.zone:hover{fill:rgba(0,0,0,.04)}
+.hide-labels .lbl{display:none}
+
+.print-fab{position:fixed;right:16px;bottom:14px;z-index:20;background:#fff;color:#33434f;border:1px solid #9fb0bb;border-radius:6px;padding:7px 14px;font-size:.88rem;opacity:.85}
+.print-fab:hover{opacity:1;background:#f1f5f8}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.85rem;padding:0}
+footer{margin-top:2.5rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+
+@media (max-width:640px){
+  .sheet{padding:20px 14px 90px}
+  h1{font-size:1.55rem}
+  .cellcard dl{grid-template-columns:1fr}
+  .chain .arr{flex-basis:100%;transform:rotate(90deg);height:22px}
+}
+
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.4}
+  .sheet{max-width:none;padding:0;min-height:0}
+  .print-fab,.controls,.noprint,.reset{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{break-after:avoid;margin-top:1.2rem}
+  .task,figure,.cellcard,.merke,.goal,.chain,table{break-inside:avoid}
+  .cellcard{display:block!important}
+  select.gap{appearance:none;-webkit-appearance:none;border:0;border-bottom:1.5px solid #000;border-radius:0;background:transparent!important;padding:0 2px;font-weight:700}
+  select.gap.ok,select.gap.bad{border-bottom-color:#000}
+  textarea{resize:none;overflow:visible;border:1px solid #666;min-height:0}
+  .hint,.okmsg{display:none}
+  details{border:0;padding:0}
+  details:not([open])>*:not(summary){display:none}
+}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+
+<header>
+  <div class="topline">
+    <div>
+      <h1>Das Drei-Zellen-Modell der atmosphärischen Zirkulation</h1>
+      <p class="meta">Geographie · Jahrgangsstufe 12 · erhöhtes Anforderungsniveau · Infoblatt mit Aufgaben · Bearbeitungszeit ca. 45 min</p>
+    </div>
+    <div class="pseudo noprint-not">Name:<input id="kennwort" type="text" autocomplete="off" aria-label="Name"></div>
+  </div>
+  <div class="goal">
+    <strong>Lernziel</strong>
+    Du erläuterst anhand von Diagrammen und Satellitenbildern das Drei-Zellen-Modell und benennst die Antriebsfaktoren (Temperatur- und Druckgegensätze).
+  </div>
+  <p class="noprint"><button class="reset" id="resetBtn" type="button">Alle Eingaben auf diesem Blatt zurücksetzen</button> · Deine Eingaben werden automatisch in diesem Browser gespeichert.</p>
+</header>
+
+<main>
+
+<!-- ============ 1 ANTRIEB ============ -->
+<section id="antrieb">
+  <h2>1 Antrieb: Warum bewegt sich die Luft überhaupt?</h2>
+  <p>Die Sonne erwärmt die Erde ungleich. In den <b>niederen Breiten</b> trifft die Strahlung steil auf und verteilt sich auf eine kleine Fläche. An den <b>Polen</b> fällt sie flach ein, verteilt sich auf eine große Fläche, legt einen längeren Weg durch die Atmosphäre zurück und wird von Schnee und Eis stark reflektiert. Dadurch ergibt sich im Jahresmittel das Bild in Abb. 1.</p>
+
+  <figure>
+    <svg id="chartRad" viewBox="0 0 580 300" role="img" aria-label="Schematisches Diagramm der Strahlungsbilanz nach Breitengrad: Energieüberschuss bis etwa 38 Grad, Defizit polwärts davon"></svg>
+    <figcaption><b>Abb. 1:</b> Strahlungsbilanz der Erde im Jahresmittel in Abhängigkeit von der geographischen Breite (Nordhalbkugel, schematisch, ohne Zahlenwerte).</figcaption>
+  </figure>
+
+  <p>Bis etwa 35–40° Breite nimmt die Erde mehr Energie auf, als sie abstrahlt (<b>Energieüberschuss</b>), polwärts davon ist es umgekehrt (<b>Energiedefizit</b>). Trotzdem werden die Tropen nicht immer heißer und die Pole nicht immer kälter: Energie wird polwärts transportiert, durch die Atmosphäre (Luftbewegungen, Wasserdampf) und durch die Ozeane (Meeresströmungen). Die Antriebskette der atmosphärischen Zirkulation sieht so aus:</p>
+
+  <div class="chain" aria-label="Antriebskette">
+    <div class="step"><b>Strahlungsbilanz</b>Überschuss in niederen, Defizit in hohen Breiten</div><div class="arr">→</div>
+    <div class="step"><b>Temperaturgegensatz</b>warm am Äquator, kalt am Pol</div><div class="arr">→</div>
+    <div class="step"><b>Druckgegensatz</b>warme Luft steigt auf (Bodentief), kalte sinkt ab (Bodenhoch)</div><div class="arr">→</div>
+    <div class="step"><b>Ausgleichsströmung</b>Wind weht am Boden vom Hoch zum Tief, in der Höhe zurück</div>
+  </div>
+
+  <div class="merke"><b>Merke:</b> Die Temperaturunterschiede sind der Motor, die daraus entstehenden <b>Druckunterschiede</b> sind die unmittelbare Ursache des Windes. Die <b>Corioliskraft</b> (Folge der Erdrotation) lenkt die Strömungen auf der Nordhalbkugel nach rechts, auf der Südhalbkugel nach links ab.</div>
+
+  <div class="task" id="task1">
+    <header>Aufgabe 1 <span>Operator: benennen · Antriebsfaktoren</span></header>
+    <div class="body">
+      <p>Vervollständige den Text, indem du in jeder Lücke die passende Aussage wählst. Mit „Antworten prüfen“ erhältst du Hilfen zu falschen Antworten.</p>
+      <ol class="gaps" id="gapList"></ol>
+      <button class="btn" type="button" id="check1">Antworten prüfen</button>
+      <div id="fb1-sum" style="margin-top:.5rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 MODELL ============ -->
+<section id="modell">
+  <h2>2 Das Drei-Zellen-Modell</h2>
+  <p>Ohne Erdrotation würde sich vermutlich nur ein einziger großer Kreislauf zwischen Äquator und Pol ausbilden. Wegen der Corioliskraft zerfällt er auf jeder Halbkugel in <b>drei Zirkulationszellen</b>: die <b>Hadley-Zelle</b> (Tropen), die <b>Ferrel-Zelle</b> (gemäßigte Breiten) und die <b>Polare Zelle</b>. Aufsteigende Luft (Tiefdruck am Boden) und absinkende Luft (Hochdruck am Boden) wechseln einander ab.</p>
+
+  <div class="controls">
+    <button class="cellbtn" type="button" data-cell="had" aria-pressed="true">Hadley-Zelle</button>
+    <button class="cellbtn" type="button" data-cell="fer" aria-pressed="false">Ferrel-Zelle</button>
+    <button class="cellbtn" type="button" data-cell="pol" aria-pressed="false">Polare Zelle</button>
+    <label class="selftest"><input type="checkbox" id="selftest"> Selbsttest: Beschriftung ausblenden</label>
+  </div>
+
+  <figure>
+    <svg id="xsec" viewBox="-40 0 1080 392" role="img" aria-label="Meridionalschnitt durch die Troposphäre mit sechs Zirkulationszellen"></svg>
+    <figcaption><b>Abb. 2:</b> Das Drei-Zellen-Modell im Meridionalschnitt (schematisch, Höhe stark überhöht). Klicke eine Zelle an oder wähle sie oben aus. T = Tiefdruck am Boden, H = Hochdruck am Boden. Pfeile zeigen die Luftbewegung.</figcaption>
+  </figure>
+
+  <article class="cellcard active" data-cell="had">
+    <h3>Hadley-Zelle (0°–30°) · thermisch direkt</h3>
+    <dl>
+      <dt>Antrieb</dt><dd>Stärkste Erwärmung am Äquator: Die Luft dehnt sich aus, ihre Dichte sinkt, sie steigt auf (Konvektion). Am Boden entsteht ein Tief, die <b>Äquatoriale Tiefdruckrinne</b> mit der <b>ITC</b> (Innertropische Konvergenzzone).</dd>
+      <dt>Höhenströmung</dt><dd>polwärts; die Luft kühlt ab, wird dichter und sinkt bei ca. 30° Breite ab. Am Boden entsteht das <b>Subtropenhoch</b> (Rossbreiten).</dd>
+      <dt>Bodenströmung</dt><dd>vom Subtropenhoch zur ITC; durch die Corioliskraft abgelenkt: <b>Passate</b> (Nordost-Passat im Norden, Südost-Passat im Süden).</dd>
+      <dt>Im Satellitenbild</dt><dd>Band hochreichender Quellwolken (Cumulonimben) an der ITC; wolkenarme Zonen in den Subtropen (Wüstengürtel, z. B. Sahara).</dd>
+    </dl>
+  </article>
+  <article class="cellcard" data-cell="fer">
+    <h3>Ferrel-Zelle (30°–60°) · thermisch indirekt</h3>
+    <dl>
+      <dt>Antrieb</dt><dd>Hat keinen eigenen „Heizmotor“: Die Zelle ist vor allem Folge der Nachbarzellen und des Energietransports durch wandernde Hoch- und Tiefdruckgebiete der gemäßigten Breiten.</dd>
+      <dt>Bodenströmung</dt><dd>vom Subtropenhoch polwärts zur <b>subpolaren Tiefdruckrinne</b>; durch die Corioliskraft abgelenkt: <b>Westwinde</b> (Südwestwind im Norden, Nordwestwind im Süden).</dd>
+      <dt>Aufsteigen / Absinken</dt><dd>Aufsteigen bei ca. 60° an der <b>Polarfront</b>, Absinken bei ca. 30° (gemeinsam mit der Hadley-Zelle).</dd>
+      <dt>Im Satellitenbild</dt><dd>Wolkenwirbel (Tiefdruckgebiete/Zyklonen) und lange Frontalwolkenbänder.</dd>
+    </dl>
+  </article>
+  <article class="cellcard" data-cell="pol">
+    <h3>Polare Zelle (60°–90°) · thermisch direkt</h3>
+    <dl>
+      <dt>Antrieb</dt><dd>Über den Polen kühlt die Luft stark ab, wird dichter und sinkt ab: <b>Polarhoch</b> am Boden.</dd>
+      <dt>Bodenströmung</dt><dd>vom Polarhoch äquatorwärts; durch die Corioliskraft abgelenkt: <b>Polare Ostwinde</b> (Nordost im Norden, Südost im Süden).</dd>
+      <dt>Aufsteigen</dt><dd>Bei ca. 60° trifft die kalte Polarluft auf wärmere Luft der Ferrel-Zelle (<b>Polarfront</b>) und steigt auf. Höhenströmung polwärts.</dd>
+      <dt>Im Satellitenbild</dt><dd>Trockene, wolkenarme Polargebiete; Wolken über Schnee und Eis sind im sichtbaren Licht schwer zu erkennen (Infrarotbild nutzen).</dd>
+    </dl>
+  </article>
+
+  <div class="task" id="task2">
+    <header>Aufgabe 2 <span>Operator: benennen · Zellen und Druckgebiete</span></header>
+    <div class="body">
+      <p>Ergänze die Tabelle für die <b>Nordhalbkugel</b> mithilfe von Abb. 2 und den Steckbriefen.</p>
+      <table>
+        <thead><tr><th>Zelle</th><th>Luft steigt auf bei</th><th>Luft sinkt ab bei</th><th>Bodenwind</th></tr></thead>
+        <tbody id="zellTable"></tbody>
+      </table>
+      <button class="btn" type="button" id="check2">Tabelle prüfen</button>
+      <div id="fb2" style="margin-top:.5rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 SATELLIT ============ -->
+<section id="satellit">
+  <h2>3 Vom Modell zum Satellitenbild</h2>
+  <p>Das Modell macht eine überprüfbare Vorhersage: Wo Luft <b>aufsteigt</b> (ITC, Polarfront), kondensiert Wasserdampf, es entstehen Wolken und Niederschlag. Wo Luft <b>absinkt</b> (Subtropen, Pole), erwärmt sie sich, löst Wolken auf und bleibt trocken. Auf Satellitenbildern sollten sich die Zellen daher als Muster aus wolkenreichen und wolkenarmen Breitenzonen zeigen.</p>
+  <p><b>Aber:</b> Das Modell ist ein Mittelwert. Die ITC folgt dem Sonnenhöchststand (thermischer Äquator) und verschiebt sich im Jahresverlauf nach Norden und Süden, über den Kontinenten deutlich stärker als über den Ozeanen. Land-Meer-Verteilung und Gebirge stören die gleichmäßigen Bänder.</p>
+
+  <div class="task" id="task3">
+    <header>Aufgabe 3 <span>Operator: erläutern · Auswertung eines Satellitenbilds</span></header>
+    <div class="body">
+      <p>Öffne ein aktuelles Satellitenbild der Erdscheibe (z. B. Meteosat, Infrarot oder Wasserdampf) und lege ein gedachtes Nord-Süd-Profil entlang des Längengrads 0° bis 20° Ost (Südatlantik – Afrika – Mittelmeer – Europa).</p>
+      <p class="noprint"><a class="btn ghost" href="https://view.eumetsat.int/productviewer" target="_blank" rel="noopener">EUMETSAT View (Meteosat)</a> &nbsp; <a class="btn ghost" href="https://worldview.earthdata.nasa.gov" target="_blank" rel="noopener">NASA Worldview</a></p>
+      <label class="q" for="s1">a) Beschreibe die Verteilung der Wolken entlang des Profils von Süd nach Nord (Bänder, Wirbel, wolkenarme Bereiche mit ungefährer Breitenlage).</label>
+      <textarea id="s1" placeholder="Meine Beobachtung …"></textarea>
+      <label class="q" for="s2">b) Ordne die Wolkenstrukturen den Elementen des Drei-Zellen-Modells zu (z. B. ITC, Subtropenhoch, Polarfront) und begründe mit Auf- bzw. Absinken der Luft.</label>
+      <textarea id="s2" placeholder="Meine Zuordnung …"></textarea>
+      <label class="q" for="s3">c) Nenne mindestens eine Abweichung des Satellitenbilds vom idealisierten Modell und erkläre sie.</label>
+      <textarea id="s3" placeholder="Meine Abweichung …"></textarea>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 VERTIEFUNG ============ -->
+<section id="vertiefung">
+  <h2>4 Vertiefung (eA): Der Polarfrontjetstream</h2>
+  <details id="d_jet">
+    <summary>Aufklappen: Wie hängt die Polarfront mit dem Jetstream zusammen?</summary>
+    <p>An der Polarfront stoßen sehr unterschiedlich temperierte Luftmassen aneinander. Der große horizontale Temperaturgegensatz führt in der Höhe (nahe der Tropopause, grob 9–12 km) zu einem starken Druckgefälle. Es entsteht ein schmales, sehr schnelles <b>Westwindband</b>, der <b>Polarfrontjetstream</b> (Windgeschwindigkeiten oft über 100 km/h). Er verläuft in großen Wellen (Mäandern), steuert die Zugbahnen der Tiefdruckgebiete in den gemäßigten Breiten und trägt zum Energieaustausch zwischen niederen und hohen Breiten bei.</p>
+  </details>
+</section>
+
+<!-- ============ 5 ERLÄUTERN ============ -->
+<section id="erlaeutern">
+  <h2>5 Transfer und Selbstkontrolle</h2>
+  <div class="task" id="task4">
+    <header>Aufgabe 4 <span>Operator: erläutern · Zusammenfassende Darstellung</span></header>
+    <div class="body">
+      <label class="q" for="e1">Erläutere unter Verwendung von Abb. 1 und Abb. 2 das Drei-Zellen-Modell der atmosphärischen Zirkulation und gehe dabei auf die Rolle von Temperatur- und Druckgegensätzen ein.</label>
+      <textarea id="e1" class="big" placeholder="Mein Text …"></textarea>
+
+      <details id="d_hilfe">
+        <summary>Formulierungshilfen</summary>
+        <ul>
+          <li>„Da die Strahlung in den niederen Breiten steil, an den Polen flach einfällt, …“</li>
+          <li>„Dadurch entsteht ein Temperaturgegensatz, der … führt zu einem Dichteunterschied und damit zu einem Druckgegensatz, …“</li>
+          <li>„Am Boden strömt die Luft vom … zum …, in der Höhe in Gegenrichtung. Die Corioliskraft lenkt sie ab, sodass …“</li>
+          <li>„Die Hadley-Zelle reicht von … bis …; an der ITC steigt Luft auf, bei ca. … sinkt sie ab.“</li>
+          <li>„Im Satellitenbild zeigt sich das als …“</li>
+        </ul>
+      </details>
+
+      <h3>Checkliste zur Selbstkontrolle</h3>
+      <p>Hake nur ab, was du in deinem Text tatsächlich erklärt hast. Fehlt etwas, ergänze es.</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" id="c1"><span>Ich habe den Energieüberschuss in den niederen und das Defizit in den hohen Breiten genannt und daraus den <b>Temperaturgegensatz</b> abgeleitet.</span></label></li>
+        <li><label><input type="checkbox" id="c2"><span>Ich habe erklärt, wie daraus ein <b>Druckgegensatz</b> entsteht (warme Luft steigt auf, Bodentief; kalte Luft sinkt ab, Bodenhoch).</span></label></li>
+        <li><label><input type="checkbox" id="c3"><span>Ich habe die <b>Ausgleichsströmung</b> beschrieben (Boden: Hoch → Tief, Höhe: Gegenrichtung) und die Corioliskraft erwähnt.</span></label></li>
+        <li><label><input type="checkbox" id="c4"><span>Ich habe alle drei Zellen mit Breitenlage sowie Aufstiegs- und Absinkbereichen (ITC, Subtropenhoch, Polarfront, Polarhoch) und den Bodenwinden benannt.</span></label></li>
+        <li><label><input type="checkbox" id="c5"><span>Ich habe einen Bezug zum Satellitenbild hergestellt (wolkenreiche und wolkenarme Zonen).</span></label></li>
+      </ul>
+
+      <h3>Selbsteinschätzung zum Lernziel</h3>
+      <p><label for="se1">Ich kann das Drei-Zellen-Modell anhand von Diagrammen und Satellitenbildern erläutern:</label>
+        <select id="se1" class="gap"><option value="">▾ wählen</option><option>sicher</option><option>teilweise sicher</option><option>noch unsicher</option></select></p>
+      <p><label for="se2">Ich kann die Antriebsfaktoren (Temperatur- und Druckgegensätze) benennen:</label>
+        <select id="se2" class="gap"><option value="">▾ wählen</option><option>sicher</option><option>teilweise sicher</option><option>noch unsicher</option></select></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Schemazeichnungen (Abb. 1 und 2) vereinfachen stark und dienen der Veranschaulichung. Inhaltliche Grundlage: Fachlehrplan Geographie Jahrgangsstufe 12 (erhöhtes Anforderungsniveau), LehrplanPLUS Gymnasium Bayern, Kompetenzerwartung zur atmosphärischen Zirkulation (Drei-Zellen-Modell, Temperatur- und Druckgegensätze, Polarfrontjetstream).
+</footer>
+</div>
+
+<button class="print-fab" id="printBtn" type="button" title="Als PDF speichern oder auf A4 drucken">PDF/Drucken (A4)</button>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, parent){
+  const e = document.createElementNS(NS, name);
+  for (const k in (attrs||{})) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+/* ---------- Speicher ---------- */
+const KEY = 'geo12eA_dreizellen_infoblatt_v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ store = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+/* ---------- Abb. 1: Strahlungsbilanz ---------- */
+(function(){
+  const svg = $('chartRad');
+  const x0=62, x1=560, y0=262, yT=26;
+  const X = l => x0 + l/90*(x1-x0);
+  const Y = v => y0 - (v-60)*(y0-yT)/250;
+  const A = l => 300 - 230*Math.pow(l/90,1.6);   // absorbierte Einstrahlung (schematisch)
+  const O = l => 260 - 71*Math.pow(l/90,1.6);    // langwellige Ausstrahlung (schematisch)
+  const LC = 38;                                  // Kreuzungspunkt (ca. 35–40°)
+  const pts = (f,a,b,s) => { const r=[]; for(let l=a; s>0 ? l<=b : l>=b; l+=s) r.push(X(l).toFixed(1)+','+Y(f(l)).toFixed(1)); return r; };
+  const sur = pts(A,0,LC,2).concat(pts(O,LC,0,-2)).join(' ');
+  const def = pts(O,LC,90,2).concat(pts(A,90,LC,-2)).join(' ');
+  el('polygon',{points:sur,fill:'rgba(212,105,26,.35)'},svg);
+  el('polygon',{points:def,fill:'rgba(42,95,174,.30)'},svg);
+  el('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'#1c2a35','stroke-width':1.5},svg);
+  el('line',{x1:x0,y1:yT-6,x2:x0,y2:y0,stroke:'#1c2a35','stroke-width':1.5},svg);
+  [0,30,60,90].forEach(l=>{
+    el('line',{x1:X(l),y1:y0,x2:X(l),y2:y0+5,stroke:'#1c2a35'},svg);
+    const t = el('text',{x:X(l),y:y0+20,'text-anchor':'middle','font-size':13,fill:'#1c2a35'},svg); t.textContent = l+'°';
+  });
+  el('line',{x1:X(LC),y1:Y(A(LC))-8,x2:X(LC),y2:y0,stroke:'#1c2a35','stroke-dasharray':'4 3'},svg);
+  const tl = el('text',{x:(x0+x1)/2,y:y0+38,'text-anchor':'middle','font-size':13,fill:'#52636f'},svg);
+  tl.textContent = 'geographische Breite (Nordhalbkugel, Äquator = 0°, Pol = 90°)';
+  const yl = el('text',{x:16,y:(y0+yT)/2,'text-anchor':'middle','font-size':13,fill:'#52636f',transform:'rotate(-90 16 '+((y0+yT)/2)+')'},svg);
+  yl.textContent = 'Energiefluss (schematisch)';
+  const pa = el('polyline',{points:pts(A,0,90,2).join(' '),fill:'none',stroke:'#c0540a','stroke-width':3},svg);
+  const po = el('polyline',{points:pts(O,0,90,2).join(' '),fill:'none',stroke:'#1f4f99','stroke-width':3},svg);
+  let t;
+  t = el('text',{x:X(90),y:Y(O(80))-10,'text-anchor':'end','font-size':13,'font-weight':600,fill:'#1f4f99'},svg); t.textContent='langwellige Ausstrahlung';
+  t = el('text',{x:X(88),y:Y(A(70))+34,'text-anchor':'end','font-size':13,'font-weight':600,fill:'#c0540a'},svg); t.textContent='absorbierte Einstrahlung (kurzwellig)';
+  t = el('text',{x:X(16),y:Y(220),'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#7a3607'},svg); t.textContent='Überschuss';
+  t = el('text',{x:X(66),y:Y(120)+4,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#163d7a'},svg); t.textContent='Defizit';
+  // Transportpfeil
+  const defs = el('defs',{},svg);
+  const m = el('marker',{id:'ah',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'},defs);
+  el('path',{d:'M0,0 L8,4 L0,8 z',fill:'#1c2a35'},m);
+  el('line',{x1:X(12),y1:y0-14,x2:X(66),y2:y0-14,stroke:'#1c2a35','stroke-width':2,'marker-end':'url(#ah)'},svg);
+  t = el('text',{x:(X(12)+X(66))/2,y:y0-22,'text-anchor':'middle','font-size':12.5,fill:'#1c2a35'},svg); t.textContent='Energietransport polwärts (Atmosphäre, Ozeane)';
+})();
+
+/* ---------- Abb. 2: Meridionalschnitt ---------- */
+(function(){
+  const svg = $('xsec');
+  const defs = el('defs',{},svg);
+  const g1 = el('linearGradient',{id:'sky',x1:0,y1:0,x2:0,y2:1},defs);
+  el('stop',{offset:'0','stop-color':'#d5e6f3'},g1);
+  el('stop',{offset:'1','stop-color':'#f3f8fc'},g1);
+  el('rect',{x:-40,y:20,width:1080,height:270,fill:'url(#sky)'},svg);
+  // Tropopause
+  const tp = 'M-40,120 L0,120 C200,120 330,60 500,56 C670,60 800,120 1000,120 L1040,120';
+  el('path',{d:tp,fill:'none',stroke:'#6a7f8c','stroke-width':2,'stroke-dasharray':'8 5'},svg);
+  let t = el('text',{x:-30,y:106,'font-size':12,fill:'#52636f',class:'lbl'},svg); t.textContent='Tropopause';
+  // Zonen (klickbar)
+  const ZONES = {had:[500,667], fer:[667,833], pol:[833,1000]};
+  const COL = {had:'#d4691a', fer:'#2b8556', pol:'#2a5fae'};
+  const TOP = {had:84, fer:108, pol:130};
+  const CW  = {had:true, fer:false, pol:true};
+  const zoneEls = {};
+  Object.keys(ZONES).forEach(k=>{
+    zoneEls[k] = [];
+    [false,true].forEach(south=>{
+      let a=ZONES[k][0], b=ZONES[k][1];
+      if (south){ const na=1000-b, nb=1000-a; a=na; b=nb; }
+      const r = el('rect',{x:a,y:40,width:b-a,height:250,class:'zone','data-cell':k,tabindex:0,role:'button','aria-label':'Zelle auswählen'},svg);
+      r.addEventListener('click',()=>setCell(k));
+      r.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setCell(k);} });
+      zoneEls[k].push(r);
+    });
+  });
+  window.__zoneEls = zoneEls; window.__COL = COL;
+
+  // Zirkulationsschleifen
+  function loop(xl,xr,top,cw,color){
+    const r=16, x1=xl+14, x2=xr-14, y1=top, y2=272, xm=(x1+x2)/2, ym=(y1+y2)/2;
+    const d = cw
+      ? `M${x2-r},${y2} H${x1+r} Q${x1},${y2} ${x1},${y2-r} V${y1+r} Q${x1},${y1} ${x1+r},${y1} H${x2-r} Q${x2},${y1} ${x2},${y1+r} V${y2-r} Q${x2},${y2} ${x2-r},${y2} Z`
+      : `M${x1+r},${y2} H${x2-r} Q${x2},${y2} ${x2},${y2-r} V${y1+r} Q${x2},${y1} ${x2-r},${y1} H${x1+r} Q${x1},${y1} ${x1},${y1+r} V${y2-r} Q${x1},${y2} ${x1+r},${y2} Z`;
+    el('path',{d:d,fill:'none',stroke:color,'stroke-width':4,'stroke-linejoin':'round'},svg);
+    const heads = cw
+      ? [[xm,y2,180],[x1,ym,-90],[xm,y1,0],[x2,ym,90]]
+      : [[xm,y2,0],[x2,ym,-90],[xm,y1,180],[x1,ym,90]];
+    heads.forEach(h=>{
+      el('path',{d:'M-8,-8 L9,0 L-8,8 Z',fill:color,transform:`translate(${h[0]},${h[1]}) rotate(${h[2]})`},svg);
+    });
+  }
+  Object.keys(ZONES).forEach(k=>{
+    const a=ZONES[k][0], b=ZONES[k][1];
+    loop(a,b,TOP[k],CW[k],COL[k]);
+    loop(1000-b,1000-a,TOP[k],!CW[k],COL[k]);
+  });
+
+  // Boden
+  el('rect',{x:-40,y:290,width:1080,height:26,fill:'#d6cfbf'},svg);
+  const ticks = [[0,'90° S'],[166.67,'60° S'],[333.33,'30° S'],[500,'0°'],[666.67,'30° N'],[833.33,'60° N'],[1000,'90° N']];
+  ticks.forEach(tk=>{
+    el('line',{x1:tk[0],y1:316,x2:tk[0],y2:324,stroke:'#1c2a35','stroke-width':1.5},svg);
+    const lt = el('text',{x:tk[0],y:384,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#1c2a35'},svg); lt.textContent=tk[1];
+  });
+
+  // Beschriftungen (ausblendbar)
+  function txt(x,y,s,o){ const e=el('text',Object.assign({x:x,y:y,'text-anchor':'middle','font-size':13,fill:'#1c2a35',class:'lbl'},o||{}),svg); e.textContent=s; return e; }
+  // Zellnamen
+  [['Hadley-Zelle',583,'had'],['Ferrel-Zelle',750,'fer'],['Polare Zelle',916,'pol']].forEach(c=>{
+    txt(c[1],186,c[0],{'font-size':16,'font-weight':700,fill:COL[c[2]]});
+    txt(1000-c[1],186,c[0],{'font-size':16,'font-weight':700,fill:COL[c[2]]});
+  });
+  txt(583,206,'thermisch direkt',{fill:COL.had,'font-size':12});   txt(417,206,'thermisch direkt',{fill:COL.had,'font-size':12});
+  txt(750,206,'thermisch indirekt',{fill:COL.fer,'font-size':12}); txt(250,206,'thermisch indirekt',{fill:COL.fer,'font-size':12});
+  txt(916,206,'thermisch direkt',{fill:COL.pol,'font-size':12});   txt(84,206,'thermisch direkt',{fill:COL.pol,'font-size':12});
+  // Bodenwinde
+  txt(583,258,'NO-Passat',{'font-size':12}); txt(417,258,'SO-Passat',{'font-size':12});
+  txt(750,258,'SW-Westwinde',{'font-size':12}); txt(250,258,'NW-Westwinde',{'font-size':12});
+  txt(916,258,'Polare Ostwinde (NO)',{'font-size':11.5}); txt(84,258,'Polare Ostwinde (SO)',{'font-size':11.5});
+  // Druckgebiete
+  function press(x,letter){
+    const c = el('g',{class:'lbl'},svg);
+    el('circle',{cx:x,cy:303,r:12,fill:letter==='T'?'#b3261e':'#2a5fae'},c);
+    const l = el('text',{x:x,y:308,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#fff'},c); l.textContent=letter;
+  }
+  [[500,'T'],[333.33,'H'],[666.67,'H'],[166.67,'T'],[833.33,'T'],[0,'H'],[1000,'H']].forEach(p=>press(p[0],p[1]));
+  function two(x,l1,l2,anchor){
+    const a=txt(x,340,l1,{'text-anchor':anchor||'middle','font-size':12.5});
+    const b=txt(x,355,l2,{'text-anchor':anchor||'middle','font-size':12.5});
+  }
+  two(500,'Äquatoriale','Tiefdruckrinne (ITC)');
+  two(666.67,'Subtropen-','hoch'); two(333.33,'Subtropen-','hoch');
+  two(833.33,'Subpolare','Tiefdruckrinne'); two(166.67,'Subpolare','Tiefdruckrinne');
+  two(1000,'Polar-','hoch','end'); two(0,'Polar-','hoch','start');
+  // Polarfront-Markierung
+  txt(833.33,80,'Polarfront',{'font-size':12,fill:'#52636f'});   txt(166.67,80,'Polarfront',{'font-size':12,fill:'#52636f'});
+})();
+
+/* ---------- Zellenauswahl ---------- */
+function setCell(k){
+  document.querySelectorAll('.cellbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.cell===k)));
+  document.querySelectorAll('.cellcard').forEach(c=>c.classList.toggle('active', c.dataset.cell===k));
+  Object.keys(window.__zoneEls).forEach(z=>{
+    window.__zoneEls[z].forEach(r=>{ r.style.fill = (z===k) ? hexA(window.__COL[z],.14) : ''; });
+  });
+  store.__cell = k; save();
+}
+function hexA(h,a){ const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; }
+document.querySelectorAll('.cellbtn').forEach(b=>b.addEventListener('click',()=>setCell(b.dataset.cell)));
+
+/* ---------- Aufgabe 1: Lückentext ---------- */
+const OPT_PD = ['Hochdruckgebiet','Tiefdruckgebiet'];
+const GAPS = {
+  g1:{o:['steil','flach'],a:'steil',h:'Denke an den Sonnenstand: Wo steht die Sonne im Jahresmittel höher am Himmel, in den Tropen oder in Polnähe?'},
+  g2:{o:['steil','flach'],a:'flach',h:'An den Polen steht die Sonne tief über dem Horizont. Was bedeutet das für den Einfallswinkel?'},
+  g3:{o:['kleinere','größere'],a:'kleinere',h:'Steiler Einfall heißt gebündelte Strahlung. Auf wie viel Fläche verteilt sich dieselbe Energiemenge dann?'},
+  g4:{o:['niederen','hohen'],a:'niederen',h:'Schau auf Abb. 1: Auf welcher Seite der Kreuzung (ca. 38°) liegt die Einstrahlungskurve oberhalb der Ausstrahlungskurve?'},
+  g5:{o:['niederen','hohen'],a:'hohen',h:'Polwärts der Kreuzung liegt die Ausstrahlungskurve oberhalb der Einstrahlungskurve. Was heißt das für die Energiebilanz?'},
+  g6:{o:['polwärts','äquatorwärts'],a:'polwärts',h:'Energie wird dorthin transportiert, wo ein Defizit herrscht. Wo liegt das Defizit?'},
+  g7:{o:['sinkt','steigt'],a:'sinkt',h:'Bei Erwärmung rücken die Teilchen auseinander: Wie verändert sich die Masse pro Volumen?'},
+  g8:{o:['steigt auf','sinkt ab'],a:'steigt auf',h:'Luft mit geringerer Dichte als die Umgebung erfährt Auftrieb.'},
+  g9:{o:OPT_PD,a:'Tiefdruckgebiet',h:'Wenn Luft vom Boden aufsteigt, wird die Luftsäule über dem Boden „leichter“. Wie verändert sich der Bodenluftdruck?'},
+  g10:{o:OPT_PD,a:'Hochdruckgebiet',h:'Absinkende Luft staut sich am Boden an: Der Bodenluftdruck steigt. Welches Druckgebiet entsteht?'},
+  g11:{o:OPT_PD,a:'Hochdruckgebiet',h:'Wind entsteht immer aus dem Gebiet mit höherem Druck, vergleichbar mit Luft, die aus einem Ballon entweicht.'},
+  g12:{o:OPT_PD,a:'Tiefdruckgebiet',h:'Der Wind weht in Richtung des niedrigeren Drucks. Welches Gebiet ist das?'},
+  g13:{o:['rechts','links'],a:'rechts',h:'Auf der Nordhalbkugel werden bewegte Luftmassen, in Bewegungsrichtung gesehen, nach rechts abgelenkt.'},
+  g14:{o:['rechts','links'],a:'links',h:'Auf der Südhalbkugel wirkt die Corioliskraft entgegengesetzt zur Nordhalbkugel.'},
+  // Tabelle
+  t1:{o:['0° (Äquator)','30°','60°','90°'],a:'0° (Äquator)',h:'Wo ist der Energieüberschuss am größten und die Luft am wärmsten?'},
+  t2:{o:['0° (Äquator)','30°','60°','90°'],a:'30°',h:'Die Höhenströmung kühlt polwärts ab, wird dichter und sinkt. Das Subtropenhoch liegt in den Rossbreiten, bei welchem Breitengrad (Abb. 2)?'},
+  t3:{o:['Passat (NO)','Westwind (SW)','Polare Ostwinde (NO)'],a:'Passat (NO)',h:'Die Bodenluft strömt zum Äquator (Tief). Auf der Nordhalbkugel wird sie dabei nach rechts abgelenkt, also kommt der Wind aus Nordost.'},
+  t4:{o:['0° (Äquator)','30°','60°','90°'],a:'60°',h:'Hier trifft warme Luft aus den Subtropen auf kalte Polarluft. Wie heißt diese Grenze, und bei welcher Breite liegt sie?'},
+  t5:{o:['0° (Äquator)','30°','60°','90°'],a:'30°',h:'Die Ferrel-Zelle teilt sich den Absinkbereich (Subtropenhoch) mit der Hadley-Zelle.'},
+  t6:{o:['Passat (NO)','Westwind (SW)','Polare Ostwinde (NO)'],a:'Westwind (SW)',h:'Bodenströmung polwärts (vom Subtropenhoch zur subpolaren Tiefdruckrinne), nach rechts abgelenkt: Der Wind kommt aus Südwest.'},
+  t7:{o:['0° (Äquator)','30°','60°','90°'],a:'60°',h:'Das ist dieselbe Linie, an der die Ferrel-Zelle aufsteigt: die Polarfront.'},
+  t8:{o:['0° (Äquator)','30°','60°','90°'],a:'90°',h:'Wo ist die Luft am kältesten und damit am dichtesten? Dort sinkt sie ab (Polarhoch).'},
+  t9:{o:['Passat (NO)','Westwind (SW)','Polare Ostwinde (NO)'],a:'Polare Ostwinde (NO)',h:'Bodenströmung vom Polarhoch äquatorwärts, nach rechts abgelenkt: Der Wind kommt aus Nordost.'}
+};
+const SENT = [
+  {ids:['g1','g2','g3'], t:'Am Äquator trifft die Sonnenstrahlung {g1} auf die Erdoberfläche, an den Polen {g2}. Dieselbe Strahlungsmenge verteilt sich am Äquator auf eine {g3} Fläche als an den Polen.'},
+  {ids:['g4','g5'], t:'Im Jahresmittel nehmen die {g4} Breiten mehr Strahlungsenergie auf, als sie abgeben (Energieüberschuss); in den {g5} Breiten ist es umgekehrt (Energiedefizit). Die Grenze liegt bei etwa 35–40° Breite (Abb. 1).'},
+  {ids:['g6'], t:'Der Temperaturgegensatz zwischen Äquator und Pol wird durch einen Energietransport {g6} gemildert, in der Atmosphäre vor allem durch Luftbewegungen.'},
+  {ids:['g7','g8','g9'], t:'Die erwärmte Luft am Äquator dehnt sich aus, ihre Dichte {g7}, sie {g8}. Am Boden entsteht dadurch ein {g9}.'},
+  {ids:['g10','g11','g12'], t:'Über den Polen kühlt die Luft stark ab, wird dichter und sinkt ab; am Boden entsteht ein {g10}. Am Boden strömt Luft vom {g11} zum {g12}; in der Höhe verläuft die Ausgleichsströmung in Gegenrichtung.'},
+  {ids:['g13','g14'], t:'Wegen der Erdrotation werden bewegte Luftmassen auf der Nordhalbkugel nach {g13} abgelenkt (Corioliskraft), auf der Südhalbkugel nach {g14}.'}
+];
+function selHTML(id){
+  const g = GAPS[id];
+  return '<select id="'+id+'" class="gap" aria-label="Auswahl">' +
+    '<option value="">▾ wählen</option>' + g.o.map(o=>'<option>'+o+'</option>').join('') + '</select>';
+}
+(function(){
+  const ol = $('gapList');
+  SENT.forEach((s,i)=>{
+    const li = document.createElement('li');
+    li.dataset.ids = s.ids.join(',');
+    li.innerHTML = '<span>' + s.t.replace(/\{(\w+)\}/g,(m,id)=>selHTML(id)) + '</span><div class="fb"></div>';
+    ol.appendChild(li);
+  });
+  const tb = $('zellTable');
+  const rows = [
+    ['Hadley-Zelle','t1','t2','t3'],
+    ['Ferrel-Zelle','t4','t5','t6'],
+    ['Polare Zelle','t7','t8','t9']
+  ];
+  rows.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="cellname">'+r[0]+'</td><td>'+selHTML(r[1])+'</td><td>'+selHTML(r[2])+'</td><td>'+selHTML(r[3])+'</td>';
+    tb.appendChild(tr);
+  });
+})();
+
+function evalIds(ids, attemptKey){
+  const res = [];
+  ids.forEach(id=>{
+    const e = $(id), g = GAPS[id];
+    e.classList.remove('ok','bad');
+    if (!e.value){ res.push({id:id,st:'empty'}); return; }
+    if (e.value === g.a){ e.classList.add('ok'); res.push({id:id,st:'ok'}); }
+    else { e.classList.add('bad'); res.push({id:id,st:'bad'}); }
+  });
+  return res;
+}
+function fbHTML(res, showSolution, prefix){
+  const bad = res.filter(r=>r.st==='bad'), empty = res.filter(r=>r.st==='empty');
+  let h = '';
+  bad.forEach(r=>{
+    h += '<p class="hint"><b>'+(prefix?prefix(r.id):'Tipp')+':</b> '+GAPS[r.id].h +
+         (showSolution ? ' <i>Richtig wäre: <b>'+GAPS[r.id].a+'</b>.</i>' : '') + '</p>';
+  });
+  if (empty.length) h += '<p class="hint muted">Noch nicht beantwortet: '+empty.length+' Auswahlfeld(er).</p>';
+  if (!bad.length && !empty.length) h = '<p class="okmsg">Richtig.</p>';
+  return h;
+}
+$('check1').addEventListener('click',()=>{
+  store.__att1 = (store.__att1||0) + 1; save();
+  const showSol = store.__att1 >= 3;
+  let allOk = true, nBad = 0;
+  document.querySelectorAll('#gapList li').forEach((li,i)=>{
+    const res = evalIds(li.dataset.ids.split(','));
+    if (res.some(r=>r.st!=='ok')) allOk = false;
+    nBad += res.filter(r=>r.st==='bad').length;
+    li.querySelector('.fb').innerHTML = fbHTML(res, showSol, ()=>'Satz '+(i+1));
+  });
+  $('fb1-sum').innerHTML = allOk ? '<p class="okmsg"><b>Alles richtig.</b> Du hast die Antriebskette Strahlungsbilanz → Temperaturgegensatz → Druckgegensatz → Ausgleichsströmung verstanden.</p>'
+    : (nBad ? '<p class="hint muted">'+nBad+' Auswahl(en) noch falsch. Lies die Tipps unter den Sätzen und korrigiere.'+(showSol?'':' (Nach dem dritten Versuch wird die Lösung angezeigt.)')+'</p>' : '');
+});
+const ROWN = {t1:'Hadley · Aufsteigen',t2:'Hadley · Absinken',t3:'Hadley · Bodenwind',t4:'Ferrel · Aufsteigen',t5:'Ferrel · Absinken',t6:'Ferrel · Bodenwind',t7:'Polar · Aufsteigen',t8:'Polar · Absinken',t9:'Polar · Bodenwind'};
+$('check2').addEventListener('click',()=>{
+  store.__att2 = (store.__att2||0) + 1; save();
+  const res = evalIds(['t1','t2','t3','t4','t5','t6','t7','t8','t9']);
+  $('fb2').innerHTML = fbHTML(res, store.__att2>=3, id=>ROWN[id]);
+});
+
+/* ---------- Selbsttest, Drucken, Reset ---------- */
+$('selftest').addEventListener('change',e=>$('xsec').classList.toggle('hide-labels', e.target.checked));
+function autoGrow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
+function growAll(){ document.querySelectorAll('textarea').forEach(autoGrow); }
+$('printBtn').addEventListener('click',()=>{ growAll(); window.print(); });
+window.addEventListener('beforeprint',growAll);
+$('resetBtn').addEventListener('click',()=>{
+  if (confirm('Wirklich alle Eingaben auf diesem Blatt löschen?')){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+});
+
+/* ---------- Automatisches Speichern ---------- */
+function onField(e){
+  const t = e.target;
+  if (!t.id || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+  store[t.id] = (t.type==='checkbox') ? t.checked : t.value;
+  save();
+  if (t.tagName==='TEXTAREA') autoGrow(t);
+  if (t.id==='selftest') $('xsec').classList.toggle('hide-labels', t.checked);
+}
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+document.querySelectorAll('details[id]').forEach(d=>{
+  d.addEventListener('toggle',()=>{ store['__d_'+d.id] = d.open; save(); });
+});
+
+/* ---------- Wiederherstellen ---------- */
+document.querySelectorAll('input[id],select[id],textarea[id]').forEach(f=>{
+  if (!(f.id in store)) return;
+  if (f.type==='checkbox') f.checked = !!store[f.id]; else f.value = store[f.id];
+});
+document.querySelectorAll('details[id]').forEach(d=>{ if (store['__d_'+d.id]) d.open = true; });
+$('xsec').classList.toggle('hide-labels', $('selftest').checked);
+setCell(store.__cell || 'had');
+growAll();
+})();
+</script>
+</body>
+</html>

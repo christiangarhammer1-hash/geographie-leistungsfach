@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarfront-Jetstream – Satellitenansicht</title>
+<style>
+  :root{ --accent:#1f2a44; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",Arial,sans-serif; margin:0; padding:18px; background:#0e1424; color:#e9eef8; }
+  h1{ text-align:center; font-size:1.45rem; margin:0 0 4px; }
+  .subtitle{ text-align:center; color:#aab6d0; margin:0 0 4px; font-size:.95rem; }
+  .note{ text-align:center; color:#7f8cab; margin:0 0 14px; font-size:.8rem; }
+  .stage{ max-width:1000px; margin:0 auto; background:#000; border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,.55); padding:0; overflow:hidden; }
+  canvas{ width:100%; height:auto; display:block; }
+  .bar{ height:5px; background:#222a40; }
+  #barFill{ height:100%; width:0; background:#5aa9ff; }
+  .caption{ max-width:1000px; margin:12px auto 0; background:#17203a; border-left:5px solid #5aa9ff; border-radius:6px; padding:14px 18px; min-height:84px; line-height:1.5; font-size:1.02rem; }
+  .controls{ display:flex; justify-content:center; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  button{ background:#2a3a63; color:#fff; border:none; padding:10px 18px; border-radius:6px; font-size:.95rem; cursor:pointer; }
+  button:hover{ background:#3a4e84; }
+  #printBtn{ position:fixed; right:18px; bottom:18px; background:#444; opacity:.8; font-size:.85rem; padding:8px 14px; border-radius:20px; }
+  #printBtn:hover{ opacity:1; }
+  @media print{
+    @page{ size:A4 landscape; margin:10mm; }
+    .controls,#printBtn,.bar{ display:none !important; }
+    body{ background:#fff; color:#000; padding:0; }
+    .subtitle,.note{ color:#333; }
+    .caption{ background:#fff; color:#000; border-left-color:#333; }
+    .stage{ box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Die Entstehung des Polarfront-Jetstreams</h1>
+<p class="subtitle">Geographie Leistungsfach · Jahrgangsstufe 12 · Variante mit Satellitenansicht</p>
+<p class="note">Hinweis: Erde, Wolken und Querschnitt sind schematisch und künstlich erzeugt – keine echten Satellitendaten.</p>
+
+<div class="stage">
+  <canvas id="cv" width="960" height="540"></canvas>
+  <div class="bar"><div id="barFill"></div></div>
+</div>
+
+<div class="caption" id="caption">Satellitendaten werden berechnet …</div>
+
+<div class="controls">
+  <button id="pauseBtn">Pause</button>
+  <button id="restartBtn">Neu starten</button>
+</div>
+
+<button id="printBtn" onclick="window.print()">PDF/Drucken (A4)</button>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Grundgrößen ---------- */
+var W=960,H=540,GW=640,GH=360,SC=W/GW;
+var D2R=Math.PI/180,R2D=180/Math.PI,TAU=Math.PI*2;
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var capEl=document.getElementById('caption'),barEl=document.getElementById('barFill');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+
+function clamp(x,a,b){return x<a?a:(x>b?b:x);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+function smooth(a,b,x){return ease((x-a)/(b-a));}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- Jetstream-Verlauf (Breite in Grad als Funktion der Länge) ---------- */
+function jetLat(l){return 52+9*Math.sin(4*l+0.8)+3*Math.sin(7*l+2.1);}
+var lonMax=0,lonMin=0;
+(function(){var mx=-99,mn=99;for(var l=0;l<TAU;l+=0.01){var v=jetLat(l);if(v>mx){mx=v;lonMax=l;}if(v<mn){mn=v;lonMin=l;}}})();
+
+/* ---------- Rauschen ---------- */
+function hash(x,y,z){var h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1274126177);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967295;}
+function sm(t){return t*t*(3-2*t);}
+function vn(x,y,z){
+  var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=sm(x-xi),yf=sm(y-yi),zf=sm(z-zi);
+  var a=hash(xi,yi,zi),b=hash(xi+1,yi,zi),c=hash(xi,yi+1,zi),d=hash(xi+1,yi+1,zi),
+      e=hash(xi,yi,zi+1),f=hash(xi+1,yi,zi+1),g=hash(xi,yi+1,zi+1),h=hash(xi+1,yi+1,zi+1);
+  var x1=a+(b-a)*xf,x2=c+(d-c)*xf,x3=e+(f-e)*xf,x4=g+(h-g)*xf;
+  var y1=x1+(x2-x1)*yf,y2=x3+(x4-x3)*yf;
+  return y1+(y2-y1)*zf;
+}
+function fbm(x,y,z,o){var s=0,a=0.5,f=1,n=0;for(var i=0;i<o;i++){s+=a*vn(x*f+i*17.3,y*f+i*5.1,z*f+i*9.7);n+=a;a*=0.5;f*=2.03;}return s/n;}
+
+/* ---------- Texturen (Erdoberfläche + Wolken) ---------- */
+var TW=1024,TH=512;
+var surf=new Uint8ClampedArray(TW*TH*3),cloud=new Uint8ClampedArray(TW*TH);
+var texRow=0,texReady=false;
+var TL=0.55;
+
+function genRow(j){
+  var lat=(0.5-(j+0.5)/TH)*Math.PI,cl=Math.cos(lat),sl=Math.sin(lat),latd=lat*R2D,al=Math.abs(latd);
+  for(var i=0;i<TW;i++){
+    var lon=((i+0.5)/TW-0.5)*TAU;
+    var x=cl*Math.cos(lon),y=sl,z=cl*Math.sin(lon);
+    var n=fbm(x*1.7+3.1,y*1.7+1.3,z*1.7+7.7,5);
+    var m=fbm(x*3.3+11,y*3.3,z*3.3+5,2);
+    var r,g,b,t;
+    if(n>TL){
+      var e=Math.min(1,(n-TL)*7);
+      r=26;g=78;b=34;                                   /* Tropen */
+      t=smooth(18,40,al);r=lerp(r,72,t);g=lerp(g,108,t);b=lerp(b,52,t);       /* gemäßigt */
+      t=smooth(48,58,al);r=lerp(r,46,t);g=lerp(g,72,t);b=lerp(b,56,t);        /* boreal */
+      t=smooth(64,72,al);r=lerp(r,128,t);g=lerp(g,122,t);b=lerp(b,100,t);     /* Tundra */
+      t=smooth(12,22,al)*(1-smooth(36,46,al))*smooth(0.58,0.42,m);            /* Trockengürtel */
+      r=lerp(r,204,t);g=lerp(g,176,t);b=lerp(b,122,t);
+      var v=0.88+0.24*m;r*=v;g*=v;b*=v;
+      r+=e*38;g+=e*26;b+=e*14;                                                /* Gebirge */
+      t=smooth(0.55,0.95,e)*(al>22?1:0.35);r=lerp(r,240,t);g=lerp(g,244,t);b=lerp(b,250,t);
+      t=smooth(74,82,al);r=lerp(r,238,t);g=lerp(g,242,t);b=lerp(b,248,t);     /* Eis */
+    }else{
+      var d=(TL-n)*8;t=smooth(0,0.6,d);
+      r=lerp(26,4,t);g=lerp(96,26,t);b=lerp(150,78,t);
+      t=smooth(68,78,al+(m-0.5)*10);r=lerp(r,226,t);g=lerp(g,236,t);b=lerp(b,244,t);
+    }
+    var o=(j*TW+i)*3;surf[o]=r;surf[o+1]=g;surf[o+2]=b;
+
+    /* Wolken */
+    var c=fbm(x*1.2+20,y*3.6+4,z*1.2,4);
+    var w=0.22*Math.exp(-((latd-6)*(latd-6))/50)-0.34*Math.exp(-((al-24)*(al-24))/(2*100))+0.10*Math.exp(-((al-58)*(al-58))/(2*196));
+    var jl=jetLat(lon),dd=latd-jl;
+    var band=Math.exp(-(dd*dd)/50);
+    var stripe=fbm(x*2.2,y*11,z*2.2,3);
+    w+=0.38*band*(0.30+0.9*stripe);
+    var d2=latd-(jl-10);
+    w+=0.18*Math.exp(-(d2*d2)/98)*smooth(0.45,0.7,fbm(x*1.4+9,y*3.5,z*1.4,3));
+    var a=smooth(0.60,0.86,c+w-0.04);
+    a=a*(0.55+0.45*smooth(0.55,0.85,c));
+    if(al>78)a*=0.5;
+    cloud[j*TW+i]=Math.min(0.88,a)*255;
+  }
+}
+function genChunk(){
+  var t0=performance.now();
+  while(texRow<TH&&performance.now()-t0<14){genRow(texRow++);}
+  if(texRow<TH){capEl.textContent='Satellitendaten werden berechnet … '+Math.round(texRow/TH*100)+' %';setTimeout(genChunk,0);}
+  else{texReady=true;last=null;}
+}
+
+/* ---------- Globus-Renderer (Pixel für Pixel) ---------- */
+var gcv=document.createElement('canvas');gcv.width=GW;gcv.height=GH;
+var gctx=gcv.getContext('2d');
+var gimg=gctx.createImageData(GW,GH);
+var g32=new Uint32Array(gimg.data.buffer);
+var sr=0,sg=0,sb=0;
+function sampSurf(u,v){
+  var x0=Math.floor(u),fx=u-x0;x0=((x0%TW)+TW)%TW;var x1=x0+1===TW?0:x0+1;
+  var y0=Math.floor(v),fy=v-y0,y1=y0+1;
+  if(y0<0)y0=0;if(y1<0)y1=0;if(y0>TH-1)y0=TH-1;if(y1>TH-1)y1=TH-1;
+  var i00=(y0*TW+x0)*3,i10=(y0*TW+x1)*3,i01=(y1*TW+x0)*3,i11=(y1*TW+x1)*3;
+  var w00=(1-fx)*(1-fy),w10=fx*(1-fy),w01=(1-fx)*fy,w11=fx*fy;
+  sr=surf[i00]*w00+surf[i10]*w10+surf[i01]*w01+surf[i11]*w11;
+  sg=surf[i00+1]*w00+surf[i10+1]*w10+surf[i01+1]*w01+surf[i11+1]*w11;
+  sb=surf[i00+2]*w00+surf[i10+2]*w10+surf[i01+2]*w01+surf[i11+2]*w11;
+}
+function sampCloud(u,v){
+  var x0=Math.floor(u),fx=u-x0;x0=((x0%TW)+TW)%TW;var x1=x0+1===TW?0:x0+1;
+  var y0=Math.floor(v),fy=v-y0,y1=y0+1;
+  if(y0<0)y0=0;if(y1<0)y1=0;if(y0>TH-1)y0=TH-1;if(y1>TH-1)y1=TH-1;
+  return cloud[y0*TW+x0]*(1-fx)*(1-fy)+cloud[y0*TW+x1]*fx*(1-fy)+cloud[y1*TW+x0]*(1-fx)*fy+cloud[y1*TW+x1]*fx*fy;
+}
+function c255(x){return x>255?255:(x<0?0:x|0);}
+var LX=-0.28,LY=0.34,LZ=0.9;
+
+function renderGlobe(P){
+  var r=P.R/SC,cx=P.cx/SC,cy=P.cy/SC,inv=1/r;
+  var sT=Math.sin(P.tilt),cT=Math.cos(P.tilt),ct=Math.cos(P.theta),st=Math.sin(P.theta);
+  var lon0=P.lon0,drift=P.drift,k=0;
+  for(var py=0;py<GH;py++){
+    var y0=-(py-cy)*inv;
+    for(var px=0;px<GW;px++,k++){
+      var x0=(px-cx)*inv,r2=x0*x0+y0*y0;
+      if(r2>=1){g32[k]=0;continue;}
+      var z=Math.sqrt(1-r2);
+      var xg=x0*ct-y0*st,yg=x0*st+y0*ct;
+      var sphi=z*sT+yg*cT;if(sphi>1)sphi=1;else if(sphi<-1)sphi=-1;
+      var phi=Math.asin(sphi);
+      var lam=lon0+Math.atan2(xg,z*cT-yg*sT);
+      var u=(lam/TAU+0.5)*TW-0.5,uc=((lam-drift)/TAU+0.5)*TW-0.5,v=(0.5-phi/Math.PI)*TH-0.5;
+      sampSurf(u,v);
+      var ca=sampCloud(uc,v)/255;
+      var dot=x0*LX+y0*LY+z*LZ;
+      var sh=0.42+0.68*(dot>0?dot:0);
+      var cs=sh*1.05+0.05;if(cs>1.1)cs=1.1;
+      var glint=0;if(sb>sr+25&&dot>0.8){glint=Math.pow((dot-0.8)/0.2,6)*90*(1-ca);}
+      var rr=sr*sh*(1-ca)+glint+238*cs*ca,gg=sg*sh*(1-ca)+glint+242*cs*ca,bb=sb*sh*(1-ca)+glint+248*cs*ca;
+      var rim=Math.pow(1-z,3.5)*0.8;
+      rr+=40*rim;gg+=110*rim;bb+=255*rim;
+      var al=255;
+      if(r2>0.97){al=c255((1-Math.sqrt(r2))*r*1.2*255);}
+      g32[k]=(al<<24)|(c255(bb)<<16)|(c255(gg)<<8)|c255(rr);
+    }
+  }
+  gctx.putImageData(gimg,0,0);
+}
+
+/* ---------- Kamera ---------- */
+var CA={R:215,cx:480,cy:275,tilt:22*D2R,theta:0};
+var CZ={R:840,cx:900,cy:300,tilt:0,theta:-Math.PI/2};
+var CP={R:225,cx:480,cy:275,tilt:90*D2R,theta:0};
+function mixCam(a,b,t){return{R:Math.exp(lerp(Math.log(a.R),Math.log(b.R),t)),cx:lerp(a.cx,b.cx,t),cy:lerp(a.cy,b.cy,t),tilt:lerp(a.tilt,b.tilt,t),theta:lerp(a.theta,b.theta,t)};}
+function camera(T){
+  if(T<8)return CA;
+  if(T<14)return mixCam(CA,CZ,ease((T-8)/6));
+  if(T<61.5)return CZ;
+  if(T<70)return mixCam(CZ,CP,ease((T-61.5)/8.5));
+  return CP;
+}
+function proj(latDeg,lonRad,h,P){
+  var phi=latDeg*D2R,dl=lonRad-P.lon0,cp=Math.cos(phi);
+  var sT=Math.sin(P.tilt),cT=Math.cos(P.tilt);
+  var x=cp*Math.sin(dl),y=cT*Math.sin(phi)-sT*cp*Math.cos(dl),z=sT*Math.sin(phi)+cT*cp*Math.cos(dl);
+  var s=1+h;x*=s;y*=s;
+  var ct=Math.cos(P.theta),st=Math.sin(P.theta);
+  var xs=x*ct+y*st,ys=-x*st+y*ct;
+  return{x:P.cx+P.R*xs,y:P.cy-P.R*ys,z:z};
+}
+
+/* ---------- Hintergrund (Sterne) ---------- */
+var stars=document.createElement('canvas');stars.width=W;stars.height=H;
+(function(){
+  var s=stars.getContext('2d'),rnd=mulberry(7);
+  var g=s.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02030a');g.addColorStop(1,'#070b1c');
+  s.fillStyle=g;s.fillRect(0,0,W,H);
+  for(var i=0;i<220;i++){s.fillStyle='rgba(255,255,255,'+(0.25+rnd()*0.7)+')';var q=rnd()<0.12?1.8:1;s.fillRect(rnd()*W,rnd()*H,q,q);}
+})();
+
+/* ---------- Text-Hilfe ---------- */
+function txt(s,x,y,o){
+  o=o||{};
+  ctx.font=(o.w||'600')+' '+(o.s||13)+'px "Segoe UI",Arial,sans-serif';
+  ctx.textAlign=o.a||'left';ctx.textBaseline='alphabetic';
+  if(o.halo){ctx.lineWidth=o.hw||3.5;ctx.strokeStyle=o.halo;ctx.lineJoin='round';ctx.strokeText(s,x,y);}
+  ctx.fillStyle=o.c||'#fff';ctx.fillText(s,x,y);
+}
+function arrow(x1,y1,x2,y2,col,lw){
+  var a=Math.atan2(y2-y1,x2-x1),hl=11;
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*hl*0.7,y2-Math.sin(a)*hl*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hl*Math.cos(a-0.4),y2-hl*Math.sin(a-0.4));ctx.lineTo(x2-hl*Math.cos(a+0.4),y2-hl*Math.sin(a+0.4));ctx.closePath();ctx.fill();
+}
+
+/* ---------- Wolken-Sprites für den Querschnitt ---------- */
+function makeCloud(w,h,seed,type){
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var x=c.getContext('2d'),rnd=mulberry(seed);
+  if(type==='cirrus'){
+    x.lineCap='round';
+    for(var i=0;i<46;i++){
+      var px=rnd()*w*0.8+w*0.05,py=h*0.5+(rnd()-0.5)*h*0.6,len=w*(0.12+rnd()*0.3),ang=(rnd()-0.5)*0.35;
+      x.strokeStyle='rgba(255,255,255,'+(0.08+rnd()*0.2)+')';x.lineWidth=1+rnd()*3;
+      x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+len/2,py+len*ang*0.7,px+len,py+len*ang);x.stroke();
+    }
+  }else{
+    var n=type==='strat'?34:26;
+    for(var pass=0;pass<2;pass++){
+      for(var j=0;j<n;j++){
+        var ex=rnd()*2-1,ey=rnd()*2-1;
+        if(ex*ex+ey*ey>1){j--;continue;}
+        var rad=h*(type==='strat'?0.3:0.36)*(0.6+rnd()*0.7);
+        var qx=w/2+ex*w*0.42,qy=h/2+ey*h*(type==='strat'?0.22:0.3)+(pass===0?h*0.08:0);
+        var g=x.createRadialGradient(qx,qy,0,qx,qy,rad);
+        if(pass===0){g.addColorStop(0,'rgba(140,155,185,0.35)');g.addColorStop(1,'rgba(140,155,185,0)');}
+        else{g.addColorStop(0,'rgba(255,255,255,0.85)');g.addColorStop(0.6,'rgba(255,255,255,0.35)');g.addColorStop(1,'rgba(255,255,255,0)');}
+        x.fillStyle=g;x.beginPath();x.arc(qx,qy,rad,0,TAU);x.fill();
+      }
+    }
+  }
+  return c;
+}
+var SP={
+  nimbo:[makeCloud(170,76,11,'strat'),makeCloud(150,70,12,'strat'),makeCloud(160,72,13,'strat')],
+  cirrusA:makeCloud(320,56,21,'cirrus'),cirrusB:makeCloud(240,46,22,'cirrus'),cirrusJ:makeCloud(380,52,23,'cirrus'),cirrusJ2:makeCloud(300,46,24,'cirrus'),
+  cumul:[makeCloud(100,56,31,'cumulus'),makeCloud(86,50,32,'cumulus'),makeCloud(110,60,33,'cumulus'),makeCloud(90,52,34,'cumulus')],
+  stratLow:[makeCloud(230,46,41,'strat'),makeCloud(190,40,42,'strat')]
+};
+
+/* ---------- Querschnitt Nordpol – Äquator ---------- */
+var X0=60,X1=900,GY=450;
+function kmY(km){return GY-km*20;}
+function latX(l){return X0+(90-l)*(X1-X0)/90;}
+var T_STEP0=14.5,STEP_LEN=6.5;
+var curCrossA=1,curT=0;
+function vis(s){return ease((curT-(T_STEP0+STEP_LEN*s))/1.2);}
+function ga(v){ctx.globalAlpha=curCrossA*v;}
+function poly(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill();}
+function cloudAt(spr,x,y,a,ph,amp){
+  ga(a);ctx.drawImage(spr,x-spr.width/2+Math.sin(curT*0.35+ph)*(amp||5),y-spr.height/2);
+}
+function bez(p0,p1,p2,p3,t){var u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3;}
+
+function drawInset(T){
+  var a=vis(3);if(a<0.002)return;
+  var bx=70,by=20,bw=275,bh=205,ox=bx+137,oy=by+118;
+  ga(a*0.95);ctx.fillStyle='#fff';ctx.fillRect(bx,by,bw,bh);
+  ga(a);ctx.strokeStyle='#8a97ab';ctx.lineWidth=1;ctx.strokeRect(bx+0.5,by+0.5,bw,bh);
+  ga(a*0.55);
+  ctx.fillStyle='rgba(120,180,240,0.40)';ctx.fillRect(bx+1,by+24,bw-1,oy-by-24);
+  ctx.fillStyle='rgba(250,170,90,0.40)';ctx.fillRect(bx+1,oy,bw-1,by+bh-oy);
+  ga(a);
+  ctx.strokeStyle='rgba(60,60,90,.55)';ctx.lineWidth=1;ctx.setLineDash([6,4]);
+  for(var k=-2;k<=2;k++){var yy=oy+k*26;ctx.beginPath();ctx.moveTo(bx+8,yy);ctx.lineTo(bx+bw-8,yy);ctx.stroke();}
+  ctx.setLineDash([]);
+  txt('Draufsicht (ca. 10 km Höhe)',bx+10,by+17,{c:'#1c1c2e',s:13,w:'700'});
+  txt('N',ox,by+36,{c:'#1c1c2e',a:'center',s:12});
+  txt('S',ox,by+bh-8,{c:'#1c1c2e',a:'center',s:12});
+  txt('O',bx+bw-12,oy+4,{c:'#1c1c2e',a:'center',s:12});
+  txt('tiefer Druck, kalt',bx+10,by+bh-bh+44,{c:'#1d4f86',s:11});
+  txt('hoher Druck, warm',bx+10,by+bh-10,{c:'#8a4a10',s:11});
+  txt('Isobaren',bx+bw-10,oy-30,{c:'#444',s:11,a:'right'});
+
+  ga(vis(3));arrow(ox,oy,ox,oy-52,'#d6352a',4);
+  txt('Druckgradientkraft',ox+10,oy-34,{c:'#d6352a',s:12});
+
+  var a4=vis(4);
+  if(a4>0.002){
+    ga(a4);arrow(ox,oy,ox,oy+52,'#1f3fb0',4);
+    txt('Corioliskraft',ox+10,oy+46,{c:'#1f3fb0',s:12});
+    var p=clamp((T-(T_STEP0+STEP_LEN*4+0.7))/4.5,0,1),e=ease(p);
+    var P0=[ox,oy+55],P1=[ox,oy-12],P2=[ox+22,oy-42],P3=[ox+105,oy-5];
+    ctx.strokeStyle='rgba(230,126,34,0.9)';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);
+    ctx.beginPath();
+    for(var s=0;s<=20;s++){var t=e*s/20,qx=bez(P0[0],P1[0],P2[0],P3[0],t),qy=bez(P0[1],P1[1],P2[1],P3[1],t);if(s===0)ctx.moveTo(qx,qy);else ctx.lineTo(qx,qy);}
+    ctx.stroke();ctx.setLineDash([]);
+    var px=bez(P0[0],P1[0],P2[0],P3[0],e),py=bez(P0[1],P1[1],P2[1],P3[1],e);
+    ctx.fillStyle='#e67e22';ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(px,py,6,0,TAU);ctx.fill();ctx.stroke();
+    txt('Luftpaket',px+9,py+4,{c:'#a85a0f',s:11});
+  }
+  var a5=vis(5);
+  if(a5>0.002){
+    ga(a5);arrow(ox,oy,ox+98,oy,'#142a66',5);
+    txt('Wind (W → O)',ox+12,oy-8,{c:'#142a66',s:12,w:'700'});
+  }
+}
+
+function drawCross(T,A){
+  curT=T;curCrossA=A;
+  ctx.save();
+  ga(1);
+  /* Himmel nach Höhe */
+  var g=ctx.createLinearGradient(0,GY,0,50);
+  g.addColorStop(0,'#d6edff');g.addColorStop(0.28,'#93c9f6');g.addColorStop(0.5,'#5c9fe5');g.addColorStop(0.68,'#3a6dc2');g.addColorStop(0.84,'#1c3b8a');g.addColorStop(1,'#071440');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,GY);
+  var hz=ctx.createLinearGradient(0,GY-70,0,GY);hz.addColorStop(0,'rgba(255,255,255,0)');hz.addColorStop(1,'rgba(255,255,255,0.45)');
+  ctx.fillStyle=hz;ctx.fillRect(0,GY-70,W,70);
+  /* Boden */
+  var gg=ctx.createLinearGradient(X0,0,X1,0);
+  gg.addColorStop(0,'#eef3f8');gg.addColorStop(0.1,'#dfe7ec');gg.addColorStop(0.22,'#7f8c78');gg.addColorStop(0.38,'#4f7a47');gg.addColorStop(0.6,'#5f8a3f');gg.addColorStop(0.75,'#b9a46c');gg.addColorStop(0.9,'#3f7a3a');gg.addColorStop(1,'#2a6a34');
+  ctx.fillStyle=gg;ctx.fillRect(0,GY,W,H-GY);
+  var gd=ctx.createLinearGradient(0,GY,0,H);gd.addColorStop(0,'rgba(0,0,0,0)');gd.addColorStop(1,'rgba(0,0,0,0.4)');
+  ctx.fillStyle=gd;ctx.fillRect(0,GY,W,H-GY);
+  /* Achsen */
+  var lt=[[90,'90° N (Nordpol)'],[60,'60° N'],[30,'30° N'],[0,'0° (Äquator)']];
+  for(var i=0;i<lt.length;i++){
+    var lx=latX(lt[i][0]);
+    ctx.strokeStyle='rgba(255,255,255,0.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(lx,GY);ctx.lineTo(lx,GY+10);ctx.stroke();
+    txt(lt[i][1],clamp(lx,56,W-56),GY+28,{a:i===0?'left':(i===3?'right':'center'),s:12,c:'#fff',halo:'rgba(0,0,0,.55)'});
+  }
+  for(var km=0;km<=15;km+=5){
+    var ky=kmY(km);ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,ky);ctx.lineTo(18,ky);ctx.stroke();
+    txt(km+' km',22,ky+4,{s:11,c:'#fff',halo:'rgba(0,0,40,.5)'});
+  }
+  txt('Höhe',6,40,{s:11,c:'#cfe0ff'});
+
+  /* Luftmassen + Alltagswolken */
+  var v0=vis(0);
+  if(v0>0.002){
+    ga(v0);
+    ctx.fillStyle='rgba(175,218,255,0.38)';poly([[X0,GY],[480,GY],[395,270],[X0,270]]);
+    ctx.fillStyle='rgba(255,170,80,0.30)';poly([[480,GY],[X1,GY],[X1,130],[395,190],[395,270]]);
+    txt('Polarluft',110,392,{s:15,w:'700',c:'#0d2f5c',halo:'rgba(255,255,255,.55)'});
+    txt('kalt, dicht, schwer',110,411,{s:12,c:'#0d2f5c',halo:'rgba(255,255,255,.55)'});
+    txt('Subtropikluft',700,428,{s:15,w:'700',c:'#6a3100',halo:'rgba(255,255,255,.55)'});
+    txt('warm, leicht, ausgedehnt',700,446,{s:12,c:'#6a3100',halo:'rgba(255,255,255,.55)'});
+    cloudAt(SP.cumul[0],650,385,0.9,1);cloudAt(SP.cumul[1],745,355,0.9,2);cloudAt(SP.cumul[2],830,392,0.9,3);cloudAt(SP.cumul[3],700,325,0.8,4);
+    cloudAt(SP.stratLow[0],160,425,0.8,5,4);cloudAt(SP.stratLow[1],300,412,0.75,6,4);
+  }
+
+  /* Polarfront + Frontwolken */
+  var v1=vis(1);
+  if(v1>0.002){
+    var ts=[0.14,0.34,0.54,0.74,0.92];
+    for(var q=0;q<ts.length;q++){
+      var fx=lerp(480,395,ts[q]),fy=lerp(GY,270,ts[q]);
+      cloudAt(SP.nimbo[q%3],fx+34,fy-12,0.88,q*1.3,4);
+    }
+    cloudAt(SP.cirrusA,300,288,0.9,1.5,3);cloudAt(SP.cirrusB,195,303,0.75,2.5,3);
+    ga(v1);
+    ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=6;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(480,GY);ctx.lineTo(395,270);ctx.stroke();
+    ctx.strokeStyle='#1c1c2e';ctx.lineWidth=2.5;ctx.setLineDash([9,6]);
+    ctx.beginPath();ctx.moveTo(480,GY);ctx.lineTo(395,270);ctx.stroke();ctx.setLineDash([]);
+    ctx.save();ctx.translate(414,332);ctx.rotate(Math.atan2(180,85));
+    txt('Polarfront',0,0,{a:'center',s:14,w:'700',c:'#111',halo:'rgba(255,255,255,.85)'});
+    ctx.restore();
+    ga(v1);
+    for(var p=0;p<9;p++){
+      var s=((T*0.09+p/9)%1),px=lerp(480,395,s)+16,py=lerp(GY,270,s);
+      ctx.fillStyle='rgba(255,140,40,0.95)';ctx.beginPath();ctx.arc(px,py,3.2,0,TAU);ctx.fill();
+    }
+    txt('aufgleitende Warmluft',470,398,{s:11,c:'#6a3100',halo:'rgba(255,255,255,.7)'});
+  }
+
+  /* Tropopause */
+  var v2=vis(2);
+  if(v2>0.002){
+    ga(v2);
+    ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,0.92)';ctx.lineWidth=3;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(X0,270);ctx.lineTo(395,270);ctx.lineTo(395,190);ctx.lineTo(X1,130);ctx.stroke();
+    ctx.strokeStyle='#ff6b5b';ctx.lineWidth=4;ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(395,270);ctx.lineTo(395,190);ctx.stroke();ctx.setLineDash([]);
+    txt('kalte Luft → niedrige Tropopause (≈ 9 km)',385,262,{a:'right',s:12,c:'#fff',halo:'rgba(0,0,40,.6)'});
+    txt('warme Luft → hohe Tropopause (≈ 13–16 km)',480,148,{s:12,c:'#fff',halo:'rgba(0,0,40,.6)'});
+    txt('Tropopausensprung',405,172,{s:12,w:'700',c:'#ffb4a8',halo:'rgba(0,0,40,.7)'});
+  }
+
+  /* Druckgradient im Querschnitt */
+  var v3=vis(3);
+  if(v3>0.002){
+    ga(v3);
+    arrow(700,215,525,215,'#ff4a3a',5);
+    txt('Druckgradientkraft in der Höhe',700,200,{a:'right',s:12,w:'700',c:'#fff',halo:'rgba(120,10,0,.7)'});
+    txt('von warm nach kalt',700,236,{a:'right',s:12,c:'#fff',halo:'rgba(120,10,0,.7)'});
+  }
+
+  /* Jetkern */
+  var v6=vis(6);
+  if(v6>0.002){
+    cloudAt(SP.cirrusJ,520,224,0.9,0.7,6);cloudAt(SP.cirrusJ2,640,244,0.8,1.9,6);
+    ga(v6);
+    var jx=392,jy=232,E=[[92,26,'rgba(255,240,150,0.25)'],[64,18,'rgba(255,190,70,0.32)'],[38,11,'rgba(255,110,50,0.45)']];
+    for(var e=0;e<E.length;e++){ctx.fillStyle=E[e][2];ctx.beginPath();ctx.ellipse(jx,jy,E[e][0],E[e][1],0,0,TAU);ctx.fill();}
+    var ph=(T*0.5)%1;
+    ctx.strokeStyle='rgba(255,255,255,'+(0.8*(1-ph))+')';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(jx,jy,13+ph*24,0,TAU);ctx.stroke();
+    ctx.fillStyle='#101040';ctx.beginPath();ctx.arc(jx,jy,12,0,TAU);ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(jx-6,jy-6);ctx.lineTo(jx+6,jy+6);ctx.moveTo(jx+6,jy-6);ctx.lineTo(jx-6,jy+6);ctx.stroke();
+    ctx.fillStyle='rgba(10,20,60,0.62)';ctx.fillRect(468,258,236,50);
+    txt('Polarfront-Jetstream',478,277,{s:14,w:'700',c:'#ffe28a'});
+    txt('≈ 9–12 km Höhe · Westwind in die Bildebene',478,296,{s:11,c:'#fff'});
+  }
+
+  drawInset(T);
+  ctx.restore();
+}
+
+/* ---------- Overlays im Orbit ---------- */
+function haloText(s,x,y,o){o=o||{};o.halo=o.halo||'rgba(0,0,0,.75)';o.hw=o.hw||4;txt(s,x,y,o);}
+
+function drawOrbit(P,T){
+  /* Schnittebene */
+  var la=ease((T-9.5)/1.5)*(1-ease((T-63)/1.5));
+  if(la>0.003){
+    ctx.save();ctx.globalAlpha=la;ctx.lineCap='round';ctx.lineJoin='round';
+    var pts=[];
+    for(var l=0;l<=90;l+=2){pts.push(proj(l,P.lon0,0.004,P));}
+    ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=11;ctx.beginPath();
+    for(var i=0;i<pts.length;i++){if(pts[i].z<0.02)continue;if(i===0||pts[i-1].z<0.02)ctx.moveTo(pts[i].x,pts[i].y);else ctx.lineTo(pts[i].x,pts[i].y);}
+    ctx.stroke();
+    ctx.strokeStyle='#fff3a0';ctx.lineWidth=3.5;ctx.setLineDash([12,7]);ctx.beginPath();
+    for(var j=0;j<pts.length;j++){if(pts[j].z<0.02)continue;if(j===0||pts[j-1].z<0.02)ctx.moveTo(pts[j].x,pts[j].y);else ctx.lineTo(pts[j].x,pts[j].y);}
+    ctx.stroke();ctx.setLineDash([]);
+    var lb=la*ease((T-12)/1.5);
+    ctx.globalAlpha=lb;
+    var pole=pts[pts.length-1],eq=pts[0];
+    haloText('Nordpol',clamp(pole.x+10,6,W-90),pole.y-16,{s:15,w:'700'});
+    haloText('Äquator',clamp(eq.x-10,10,W-6),eq.y-16,{s:15,w:'700',a:'right'});
+    haloText('Schnitt entlang eines Meridians',clamp((pole.x+eq.x)/2,200,W-200),pole.y+40,{s:14,a:'center'});
+    ctx.restore();
+  }
+  /* Jetstream-Band */
+  var ja=ease((T-71)/2);
+  if(ja>0.003){
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    var drift=P.drift,h=0.035,seg=[],cur=[];
+    for(var lc=0;lc<=TAU+0.001;lc+=0.03){
+      var p=proj(jetLat(lc),lc+drift,h,P);
+      if(p.z>0.03)cur.push(p);else{if(cur.length>1)seg.push(cur);cur=[];}
+    }
+    if(cur.length>1)seg.push(cur);
+    function strokeSegs(w,col,comp){
+      ctx.globalCompositeOperation=comp||'source-over';ctx.lineWidth=w;ctx.strokeStyle=col;
+      for(var s=0;s<seg.length;s++){ctx.beginPath();ctx.moveTo(seg[s][0].x,seg[s][0].y);for(var q=1;q<seg[s].length;q++)ctx.lineTo(seg[s][q].x,seg[s][q].y);ctx.stroke();}
+    }
+    strokeSegs(18,'rgba(255,170,40,'+(0.16*ja)+')','lighter');
+    strokeSegs(8,'rgba(255,150,30,'+(0.4*ja)+')','lighter');
+    strokeSegs(2.6,'rgba(255,245,180,'+(0.95*ja)+')','source-over');
+    ctx.globalCompositeOperation='source-over';
+    /* Pfeile in Strömungsrichtung (West → Ost) */
+    ctx.globalAlpha=ja;ctx.fillStyle='#fff';
+    for(var a=0;a<22;a++){
+      var l1=(a/22*TAU+T*0.55)%TAU,p1=proj(jetLat(l1),l1+drift,h,P),p2=proj(jetLat(l1+0.05),l1+0.05+drift,h,P);
+      if(p1.z<0.08||p2.z<0.08)continue;
+      var ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+      ctx.save();ctx.translate(p1.x,p1.y);ctx.rotate(ang);
+      ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    /* Beschriftungen */
+    ctx.save();
+    var pp=proj(90,0,0,P);
+    ctx.globalAlpha=ja;haloText('Nordpol',pp.x,pp.y-10,{a:'center',s:12,w:'700'});
+    var lbl=proj(jetLat(5.2)+3,5.2+drift,h,P);
+    ctx.globalAlpha=ja;
+    if(lbl.z>0.1)haloText('Polarfront-Jetstream',lbl.x,lbl.y-12,{a:'center',s:14,w:'700',c:'#ffe28a'});
+    var kt=ease((T-80)/2);
+    if(kt>0.003){
+      ctx.globalAlpha=kt;
+      var pk=proj(jetLat(lonMax)+6,lonMax+drift,h,P),pt=proj(jetLat(lonMin)-7,lonMin+drift,h,P);
+      if(pk.z>0.1)haloText('Keil: Warmluft strömt nordwärts',pk.x,pk.y,{a:'center',s:12});
+      if(pt.z>0.1)haloText('Trog: Kaltluft strömt südwärts',pt.x,pt.y,{a:'center',s:12});
+    }
+    var wt=ease((T-90)/2);
+    if(wt>0.003){
+      ctx.globalAlpha=wt;
+      var pw=proj(jetLat(lonMin)-14,lonMin+0.55+drift,0,P);
+      if(pw.z>0.1)haloText('Wolkenband einer Front',pw.x,pw.y,{a:'center',s:12,c:'#e8f2ff'});
+    }
+    ctx.globalAlpha=ja;
+    haloText('Strömung: West → Ost (gegen den Uhrzeigersinn)',W/2,H-16,{a:'center',s:13});
+    ctx.restore();
+  }
+}
+
+/* ---------- Bildunterschriften ---------- */
+var CAPS=[
+ [0,'Satellitenansicht der Erde: Über den mittleren Breiten der Nordhalbkugel ziehen sich langgestreckte Wolkenbänder von West nach Ost – sie liegen dort, wo warme und kalte Luft aufeinandertreffen.'],
+ [8,'Wir zoomen auf einen Meridian und schneiden gedanklich vom Nordpol bis zum Äquator durch die Atmosphäre.'],
+ [14.5,'Auf der Nordhalbkugel treffen in mittleren Breiten kalte, dichte Polarluft und warme, ausgedehnte Subtropikluft aufeinander.'],
+ [21,'Die Grenze ist die Polarfront: Die schwere Kaltluft keilt sich unter die Warmluft, die Warmluft gleitet auf und bildet die typischen Frontwolken.'],
+ [27.5,'In der kalten Luft ist die Troposphäre niedrig (≈ 9 km), über der Warmluft reicht sie deutlich höher. An der Front entsteht ein Sprung der Tropopausenhöhe.'],
+ [34,'Die warme Luftsäule ist ausgedehnt, daher liegen gleiche Druckflächen über der Warmluft höher: In der Höhe entsteht ein Druckgefälle von der warmen zur kalten Luft (Süd → Nord).'],
+ [40.5,'Ein Luftpaket würde zunächst dem Druckgefälle nach Norden folgen. Mit zunehmender Geschwindigkeit lenkt die Corioliskraft es auf der Nordhalbkugel nach rechts ab.'],
+ [47,'Im Gleichgewicht von Druckgradientkraft und Corioliskraft weht der Wind parallel zu den Isobaren: als geostrophischer Westwind.'],
+ [53.5,'Im Querschnitt erscheint der Polarfront-Jetstream als Starkwindkern am Tropopausensprung (Westwind in die Bildebene). Im Winter ist er stärker, weil der Temperaturgegensatz größer ist.'],
+ [61.5,'Zurück im Orbit: Wir zoomen wieder heraus …'],
+ [70,'Blick von oben auf den Nordpol: Der Polarfront-Jetstream umströmt als Westwind (West → Ost, gegen den Uhrzeigersinn) die gesamte Nordhalbkugel.'],
+ [80,'Er verläuft nicht gerade, sondern mäandriert in langen Rossby-Wellen. In Trögen strömt Kaltluft nach Süden, in Keilen Warmluft nach Norden.'],
+ [90,'Entlang des Jets entstehen Tiefdruckgebiete. Ihre Wolkenbänder (Fronten) sind im Satellitenbild gut zu erkennen – so zeigt sich der Jetstream im Wettergeschehen.']
+];
+var capIdx=-1,TEND=100;
+function updateCaption(T){
+  var idx=0;for(var i=0;i<CAPS.length;i++){if(T>=CAPS[i][0])idx=i;}
+  if(idx!==capIdx){capIdx=idx;capEl.textContent=CAPS[idx][1];}
+  barEl.style.width=(clamp(T/TEND,0,1)*100)+'%';
+}
+
+/* ---------- Hauptschleife ---------- */
+var T=0,last=null,paused=false;
+function render(T){
+  ctx.globalAlpha=1;ctx.drawImage(stars,0,0);
+  if(!texReady){
+    txt('Satellitendaten werden berechnet …',W/2,H/2,{a:'center',s:18,c:'#9fb6e8'});
+    return;
+  }
+  var crossA=ease((T-13)/1.5)*(1-ease((T-60)/1.5));
+  var cam=camera(T);
+  if(crossA<0.999){
+    var P={R:cam.R,cx:cam.cx,cy:cam.cy,tilt:cam.tilt,theta:cam.theta,lon0:0.9-0.07*T,drift:0.03*T};
+    var gl=ctx.createRadialGradient(P.cx,P.cy,P.R*0.97,P.cx,P.cy,P.R*1.08);
+    gl.addColorStop(0,'rgba(110,170,255,0.55)');gl.addColorStop(1,'rgba(110,170,255,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(P.cx,P.cy,P.R*1.08,0,TAU);ctx.fill();
+    renderGlobe(P);
+    ctx.imageSmoothingEnabled=true;ctx.drawImage(gcv,0,0,W,H);
+    drawOrbit(P,T);
+  }
+  if(crossA>0.001)drawCross(T,crossA);
+  ctx.globalAlpha=1;
+  updateCaption(T);
+}
+function frame(ts){
+  if(last===null)last=ts;
+  var dt=(ts-last)/1000;last=ts;if(dt>0.1)dt=0.1;if(dt<0)dt=0;
+  if(!paused&&texReady)T+=dt;
+  render(T);
+  requestAnimationFrame(frame);
+}
+pauseBtn.onclick=function(){paused=!paused;pauseBtn.textContent=paused?'Weiter':'Pause';};
+restartBtn.onclick=function(){T=0;paused=false;pauseBtn.textContent='Pause';capIdx=-1;};
+
+setTimeout(genChunk,30);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

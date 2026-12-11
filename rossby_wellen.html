@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entstehung der Rossby-Wellen</title>
+<style>
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",Arial,sans-serif; margin:0; padding:18px; background:#0e1424; color:#e9eef8; }
+  h1{ text-align:center; font-size:1.45rem; margin:0 0 4px; }
+  .subtitle{ text-align:center; color:#aab6d0; margin:0 0 4px; font-size:.95rem; }
+  .note{ text-align:center; color:#7f8cab; margin:0 0 14px; font-size:.8rem; }
+  .wrap{ max-width:1000px; margin:0 auto; }
+  .stage{ background:#000; border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,.55); overflow:hidden; }
+  canvas{ width:100%; height:auto; display:block; }
+  .nav{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0 0; }
+  .chip{ background:#1d2a4a; color:#cfe0ff; border:1px solid #33466f; padding:7px 12px; border-radius:18px; font-size:.85rem; cursor:pointer; }
+  .chip.on{ background:#5aa9ff; color:#06142e; border-color:#5aa9ff; font-weight:700; }
+  .caption{ margin:12px 0 0; background:#17203a; border-left:5px solid #5aa9ff; border-radius:6px; padding:14px 18px; min-height:110px; line-height:1.5; font-size:1.02rem; }
+  .caption .ct{ font-weight:700; color:#8fc4ff; margin-bottom:4px; }
+  .controls{ display:flex; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  button{ background:#2a3a63; color:#fff; border:none; padding:9px 16px; border-radius:6px; font-size:.92rem; cursor:pointer; }
+  button:hover{ background:#3a4e84; }
+  .panel{ margin-top:14px; background:#131b32; border:1px solid #2a3a63; border-radius:8px; padding:14px 18px; }
+  .panel h2{ font-size:1.02rem; margin:0 0 10px; color:#8fc4ff; }
+  .row{ display:flex; align-items:center; gap:12px; margin:8px 0; flex-wrap:wrap; }
+  .row label{ flex:0 0 330px; font-size:.92rem; }
+  .row input[type=range]{ flex:1 1 200px; }
+  .row .val{ flex:0 0 190px; font-size:.9rem; color:#ffe28a; text-align:right; }
+  .q{ margin:12px 0; }
+  .q p{ margin:0 0 6px; font-weight:600; }
+  .q label{ display:block; padding:4px 0; font-size:.93rem; cursor:pointer; }
+  .fb{ margin-top:6px; padding:8px 12px; border-radius:6px; font-size:.9rem; display:none; }
+  .fb.ok{ display:block; background:#13381f; border-left:4px solid #3fbf6a; }
+  .fb.bad{ display:block; background:#3d2a12; border-left:4px solid #f0a030; }
+  #printBtn{ position:fixed; right:18px; bottom:18px; background:#444; opacity:.8; font-size:.85rem; padding:8px 14px; border-radius:20px; }
+  #printBtn:hover{ opacity:1; }
+  @media print{
+    @page{ size:A4 landscape; margin:10mm; }
+    .controls,#printBtn,.nav{ display:none !important; }
+    body{ background:#fff; color:#000; padding:0; }
+    .subtitle,.note{ color:#333; }
+    .caption,.panel{ background:#fff; color:#000; border-color:#999; }
+    .caption .ct,.panel h2{ color:#003; }
+    .row .val{ color:#000; }
+    .stage{ box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Die Entstehung der Rossby-Wellen</h1>
+<p class="subtitle">Geographie Leistungsfach · Jahrgangsstufe 12 · Animation mit Experimentierfeld</p>
+<p class="note">Hinweis: Erde und Wolken sind schematisch und künstlich erzeugt, das Wellenmodell ist stark vereinfacht und zeigt nur die Grundidee (Zeitraffer: 1 s ≈ 0,8 Tage).</p>
+
+<div class="stage"><canvas id="cv" width="960" height="540"></canvas></div>
+
+<div class="nav" id="nav"></div>
+<div class="caption"><div class="ct" id="capTitle">Satellitendaten werden berechnet …</div><div id="capText"></div></div>
+
+<div class="controls">
+  <button id="prevBtn">◀ Zurück</button>
+  <button id="pauseBtn">Pause</button>
+  <button id="nextBtn">Weiter ▶</button>
+  <button id="restartBtn">Von vorn</button>
+</div>
+
+<div class="panel">
+  <h2>Experimentierfeld: Was beeinflusst die Rossby-Wellen?</h2>
+  <div class="row"><label for="sDT">Temperaturgegensatz Pol–Äquator ΔT</label><input type="range" id="sDT" min="20" max="60" step="1" value="40"><span class="val" id="vDT"></span></div>
+  <div class="row"><label for="sM">Wellenzahl m (Wellen rund um die Erde)</label><input type="range" id="sM" min="3" max="6" step="1" value="4"><span class="val" id="vM"></span></div>
+  <div class="row"><label for="sF">Anregung (Gebirge, Land-Meer-Kontrast)</label><input type="range" id="sF" min="0" max="10" step="0.5" value="5"><span class="val" id="vF"></span></div>
+  <div class="controls"><button id="resetBtn">Regler zurücksetzen</button></div>
+</div>
+
+<div class="panel" id="quiz">
+  <h2>Überprüfe dein Verständnis</h2>
+</div>
+
+</div>
+<button id="printBtn" onclick="window.print()">PDF/Drucken (A4)</button>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Grundlagen ================= */
+var W=960,H=540,GS=300,TAU=Math.PI*2,D2R=Math.PI/180,R2D=180/Math.PI;
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function clamp(x,a,b){return x<a?a:(x>b?b:x);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+function smooth(a,b,x){return ease((x-a)/(b-a));}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function store(k,v){try{window.localStorage.setItem(k,String(v));}catch(e){}}
+function load(k,d){try{var v=window.localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+
+/* ================= Rauschen & Texturen ================= */
+function hash(x,y,z){var h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1274126177);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967295;}
+function sm(t){return t*t*(3-2*t);}
+function vn(x,y,z){
+  var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=sm(x-xi),yf=sm(y-yi),zf=sm(z-zi);
+  var a=hash(xi,yi,zi),b=hash(xi+1,yi,zi),c=hash(xi,yi+1,zi),d=hash(xi+1,yi+1,zi),
+      e=hash(xi,yi,zi+1),f=hash(xi+1,yi,zi+1),g=hash(xi,yi+1,zi+1),h=hash(xi+1,yi+1,zi+1);
+  var x1=a+(b-a)*xf,x2=c+(d-c)*xf,x3=e+(f-e)*xf,x4=g+(h-g)*xf;
+  var y1=x1+(x2-x1)*yf,y2=x3+(x4-x3)*yf;
+  return y1+(y2-y1)*zf;
+}
+function fbm(x,y,z,o){var s=0,a=0.5,f=1,n=0;for(var i=0;i<o;i++){s+=a*vn(x*f+i*17.3,y*f+i*5.1,z*f+i*9.7);n+=a;a*=0.5;f*=2.03;}return s/n;}
+
+var TW=768,TH=384,TL=0.55;
+var surf=new Uint8ClampedArray(TW*TH*3),cloud=new Uint8ClampedArray(TW*TH);
+var texRow=0,texReady=false;
+
+function genRow(j){
+  var lat=(0.5-(j+0.5)/TH)*Math.PI,cl=Math.cos(lat),sl=Math.sin(lat),latd=lat*R2D,al=Math.abs(latd);
+  for(var i=0;i<TW;i++){
+    var lon=((i+0.5)/TW-0.5)*TAU;
+    var x=cl*Math.cos(lon),y=sl,z=cl*Math.sin(lon);
+    var n=fbm(x*1.7+3.1,y*1.7+1.3,z*1.7+7.7,5);
+    var m=fbm(x*3.3+11,y*3.3,z*3.3+5,2);
+    var r,g,b,t;
+    if(n>TL){
+      var e=Math.min(1,(n-TL)*7);
+      r=26;g=78;b=34;
+      t=smooth(18,40,al);r=lerp(r,72,t);g=lerp(g,108,t);b=lerp(b,52,t);
+      t=smooth(48,58,al);r=lerp(r,46,t);g=lerp(g,72,t);b=lerp(b,56,t);
+      t=smooth(64,72,al);r=lerp(r,128,t);g=lerp(g,122,t);b=lerp(b,100,t);
+      t=smooth(12,22,al)*(1-smooth(36,46,al))*smooth(0.58,0.42,m);
+      r=lerp(r,204,t);g=lerp(g,176,t);b=lerp(b,122,t);
+      var v=0.88+0.24*m;r*=v;g*=v;b*=v;
+      r+=e*38;g+=e*26;b+=e*14;
+      t=smooth(0.55,0.95,e)*(al>22?1:0.35);r=lerp(r,240,t);g=lerp(g,244,t);b=lerp(b,250,t);
+      t=smooth(74,82,al);r=lerp(r,238,t);g=lerp(g,242,t);b=lerp(b,248,t);
+    }else{
+      var d=(TL-n)*8;t=smooth(0,0.6,d);
+      r=lerp(26,4,t);g=lerp(96,26,t);b=lerp(150,78,t);
+      t=smooth(68,78,al+(m-0.5)*10);r=lerp(r,226,t);g=lerp(g,236,t);b=lerp(b,244,t);
+    }
+    var o=(j*TW+i)*3;surf[o]=r;surf[o+1]=g;surf[o+2]=b;
+    var c=fbm(x*1.2+20,y*3.6+4,z*1.2,4);
+    var w=0.22*Math.exp(-((latd-6)*(latd-6))/50)-0.34*Math.exp(-((al-24)*(al-24))/200)+0.12*Math.exp(-((al-52)*(al-52))/(2*144));
+    var a=smooth(0.60,0.86,c+w-0.04);
+    a=a*(0.55+0.45*smooth(0.55,0.85,c));
+    if(al>78)a*=0.5;
+    cloud[j*TW+i]=Math.min(0.88,a)*255;
+  }
+}
+var capTitle=document.getElementById('capTitle'),capText=document.getElementById('capText');
+function genChunk(){
+  var t0=performance.now();
+  while(texRow<TH&&performance.now()-t0<14){genRow(texRow++);}
+  if(texRow<TH){capText.textContent='Satellitendaten werden berechnet … '+Math.round(texRow/TH*100)+' %';setTimeout(genChunk,0);}
+  else{texReady=true;last=null;capIdx=-1;}
+}
+
+/* ================= Globus (Blick auf den Nordpol) ================= */
+var gcv=document.createElement('canvas');gcv.width=GS;gcv.height=GS;
+var gctx=gcv.getContext('2d');
+var gimg=gctx.createImageData(GS,GS);
+var g32=new Uint32Array(gimg.data.buffer);
+var sr=0,sg=0,sb=0;
+function sampSurf(u,v){
+  var x0=Math.floor(u),fx=u-x0;x0=((x0%TW)+TW)%TW;var x1=x0+1===TW?0:x0+1;
+  var y0=Math.floor(v),fy=v-y0,y1=y0+1;
+  if(y0<0)y0=0;if(y1<0)y1=0;if(y0>TH-1)y0=TH-1;if(y1>TH-1)y1=TH-1;
+  var i00=(y0*TW+x0)*3,i10=(y0*TW+x1)*3,i01=(y1*TW+x0)*3,i11=(y1*TW+x1)*3;
+  var w00=(1-fx)*(1-fy),w10=fx*(1-fy),w01=(1-fx)*fy,w11=fx*fy;
+  sr=surf[i00]*w00+surf[i10]*w10+surf[i01]*w01+surf[i11]*w11;
+  sg=surf[i00+1]*w00+surf[i10+1]*w10+surf[i01+1]*w01+surf[i11+1]*w11;
+  sb=surf[i00+2]*w00+surf[i10+2]*w10+surf[i01+2]*w01+surf[i11+2]*w11;
+}
+function sampCloud(u,v){
+  var x0=Math.floor(u),fx=u-x0;x0=((x0%TW)+TW)%TW;var x1=x0+1===TW?0:x0+1;
+  var y0=Math.floor(v),fy=v-y0,y1=y0+1;
+  if(y0<0)y0=0;if(y1<0)y1=0;if(y0>TH-1)y0=TH-1;if(y1>TH-1)y1=TH-1;
+  return cloud[y0*TW+x0]*(1-fx)*(1-fy)+cloud[y0*TW+x1]*fx*(1-fy)+cloud[y1*TW+x0]*(1-fx)*fy+cloud[y1*TW+x1]*fx*fy;
+}
+function c255(x){return x>255?255:(x<0?0:x|0);}
+var LX=-0.28,LY=0.34,LZ=0.9,LON0=0.3;
+
+function renderGlobe(drift){
+  var r=GS/2-1,cx=GS/2,cy=GS/2,inv=1/r,k=0;
+  for(var py=0;py<GS;py++){
+    var y0=-(py-cy)*inv;
+    for(var px=0;px<GS;px++,k++){
+      var x0=(px-cx)*inv,r2=x0*x0+y0*y0;
+      if(r2>=1){g32[k]=0;continue;}
+      var z=Math.sqrt(1-r2);
+      var phi=Math.asin(z>1?1:z);
+      var lam=LON0+Math.atan2(x0,-y0);
+      var u=(lam/TAU+0.5)*TW-0.5,uc=((lam-drift)/TAU+0.5)*TW-0.5,v=(0.5-phi/Math.PI)*TH-0.5;
+      sampSurf(u,v);
+      var ca=sampCloud(uc,v)/255;
+      var dot=x0*LX+y0*LY+z*LZ;
+      var sh=0.42+0.68*(dot>0?dot:0);
+      var cs=sh*1.05+0.05;if(cs>1.1)cs=1.1;
+      var glint=0;if(sb>sr+25&&dot>0.8){glint=Math.pow((dot-0.8)/0.2,6)*90*(1-ca);}
+      var rr=sr*sh*(1-ca)+glint+238*cs*ca,gg=sg*sh*(1-ca)+glint+242*cs*ca,bb=sb*sh*(1-ca)+glint+248*cs*ca;
+      var rim=Math.pow(1-z,3.5)*0.8;
+      rr+=40*rim;gg+=110*rim;bb+=255*rim;
+      var al=255;
+      if(r2>0.97){al=c255((1-Math.sqrt(r2))*r*1.2*255);}
+      g32[k]=(al<<24)|(c255(bb)<<16)|(c255(gg)<<8)|c255(rr);
+    }
+  }
+  gctx.putImageData(gimg,0,0);
+}
+var GCX=250,GCY=292,GR=196;
+function gproj(lat,lon,h){
+  var phi=lat*D2R,dl=lon-LON0,cp=Math.cos(phi);
+  var x=cp*Math.sin(dl),y=-cp*Math.cos(dl),z=Math.sin(phi);
+  var s=1+h;
+  return{x:GCX+GR*x*s,y:GCY-GR*y*s,z:z};
+}
+
+/* ================= Hintergrund ================= */
+var stars=document.createElement('canvas');stars.width=W;stars.height=H;
+(function(){
+  var s=stars.getContext('2d'),rnd=mulberry(7);
+  var g=s.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02030a');g.addColorStop(1,'#070b1c');
+  s.fillStyle=g;s.fillRect(0,0,W,H);
+  for(var i=0;i<200;i++){s.fillStyle='rgba(255,255,255,'+(0.25+rnd()*0.7)+')';var q=rnd()<0.12?1.8:1;s.fillRect(rnd()*W,rnd()*H,q,q);}
+})();
+var blob=document.createElement('canvas');blob.width=64;blob.height=64;
+(function(){var b=blob.getContext('2d'),g=b.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,0.9)');g.addColorStop(1,'rgba(255,255,255,0)');b.fillStyle=g;b.fillRect(0,0,64,64);})();
+
+/* ================= Hilfsfunktionen Zeichnen ================= */
+function txt(s,x,y,o){
+  o=o||{};
+  ctx.font=(o.w||'600')+' '+(o.s||13)+'px "Segoe UI",Arial,sans-serif';
+  ctx.textAlign=o.a||'left';ctx.textBaseline='alphabetic';
+  if(o.halo){ctx.lineWidth=o.hw||3.5;ctx.strokeStyle=o.halo;ctx.lineJoin='round';ctx.strokeText(s,x,y);}
+  ctx.fillStyle=o.c||'#fff';ctx.fillText(s,x,y);
+}
+function halo(s,x,y,o){o=o||{};o.halo='rgba(0,0,0,.75)';o.hw=4;txt(s,x,y,o);}
+function arrow(x1,y1,x2,y2,col,lw){
+  var a=Math.atan2(y2-y1,x2-x1),hl=10;
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-Math.cos(a)*hl*0.7,y2-Math.sin(a)*hl*0.7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hl*Math.cos(a-0.4),y2-hl*Math.sin(a-0.4));ctx.lineTo(x2-hl*Math.cos(a+0.4),y2-hl*Math.sin(a+0.4));ctx.closePath();ctx.fill();
+}
+/* Kreisbogen-Pfeil: dir=+1 gegen den Uhrzeigersinn (zyklonal), -1 im Uhrzeigersinn (antizyklonal) */
+function arcArrow(x,y,r,start,dir,col,lw){
+  var sweep=Math.PI*1.5,end=start+dir*sweep;
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(x,y,r,start,end,dir<0);ctx.stroke();
+  var ex=x+r*Math.cos(end),ey=y+r*Math.sin(end),tang=end+dir*Math.PI/2;
+  ctx.beginPath();ctx.moveTo(ex+Math.cos(tang)*lw*2.2,ey+Math.sin(tang)*lw*2.2);
+  ctx.lineTo(ex+Math.cos(tang+2.4)*lw*2.2,ey+Math.sin(tang+2.4)*lw*2.2);
+  ctx.lineTo(ex+Math.cos(tang-2.4)*lw*2.2,ey+Math.sin(tang-2.4)*lw*2.2);ctx.closePath();ctx.fill();
+}
+
+/* ================= Physik (vereinfachtes Modell) ================= */
+var S={dT:40,m:4,F:5};
+var LAT0=52,TS=0.8,KT=0.02364;           /* KT: (m/s) -> rad pro Tag, geteilt durch a*cos(phi) */
+function jetU(){return 0.75*S.dT;}                 /* thermischer Wind: U ~ ΔT */
+function stationaryU(m){return 216.9/(m*m);}       /* U_s = β/k² bei 52° N */
+function targetAmp(){
+  var u=jetU(),us=stationaryU(S.m),res=1+1.2*Math.exp(-Math.pow((u-us)/5,2));
+  return clamp(S.F*1.6*Math.pow(30/u,1.3)*res,0,22);
+}
+var mCur=S.m,ampScale=1,ampGrow=0,Ac=0,ph=0,pp=0,drift=0;
+function ampEff(){return Ac*ampGrow*ampScale;}
+function jetLat(lon){return LAT0+ampEff()*Math.sin(mCur*lon-ph);}
+function extrema(kind){        /* kind 0: Keil (Maximum), 1: Trog (Minimum) */
+  var out=[],base=kind===0?Math.PI/2:3*Math.PI/2;
+  for(var k=-8;k<=8;k++){var l=(base+ph+TAU*k)/mCur;if(l>=-Math.PI&&l<Math.PI)out.push(l);}
+  return out;
+}
+
+/* ================= Schritte ================= */
+var STEPS=[
+ {t:'1 · Zonale Grundströmung',x:'Der Temperaturgegensatz zwischen Pol und Äquator treibt den Polarfront-Jetstream an: In der Höhe weht ein Westwind (West → Ost), zunächst nahezu kreisförmig um den Pol.'},
+ {t:'2 · Corioliskraft hängt von der Breite ab',x:'Die Ablenkung durch die Corioliskraft ist nicht überall gleich stark: Am Äquator ist sie null, nach Norden wird sie immer stärker, am Pol ist sie am größten. Ein Luftpaket wird in hohen Breiten also stärker nach rechts abgelenkt als weiter südlich.'},
+ {t:'3 · Auslenkung nach Norden',x:'Gebirge (z. B. Rocky Mountains, Tibet) und Land-Meer-Unterschiede stoßen die Strömung an. Wird ein Luftpaket dabei nach Norden geschoben, trifft es auf stärkere Corioliskraft und wird stärker nach rechts abgelenkt: Es biegt in einer Rechtskurve wieder nach Süden zurück.'},
+ {t:'4 · Die Welle entsteht',x:'Nach Süden verschoben ist die Rechtsablenkung schwächer als in der Umgebung, das Paket schwenkt in einer Linkskurve zurück nach Norden. Es pendelt um seine Ausgangsbreite: Es entsteht eine Welle mit Trögen (nach Süden) und Keilen (nach Norden), die Rossby-Welle. Sie „will“ gegen die Strömung nach Westen wandern; weil der Jet schneller nach Osten weht, bewegt sie sich über Grund meist langsam ostwärts.'},
+ {t:'5 · Experimentieren',x:'Verändere Temperaturgegensatz, Wellenzahl und Anregung. Beobachte: Schwächerer Temperaturgegensatz (Sommer) → langsamerer Jet → die Welle wandert langsamer und schlägt stärker aus. Gleichen sich Jet-Wind und Westwärts-Drift der Welle aus, steht sie still – dann wirken Gebirge besonders stark.'},
+ {t:'6 · Folgen für das Wetter',x:'In Trögen strömt Kaltluft nach Süden (Tiefdruck, Fronten), in Keilen Warmluft nach Norden (Hochdruck). Bei sehr starken Wellen können Blockierungen und Cut-off-Tiefs entstehen: lang anhaltende Wetterlagen.'}
+];
+var step=1,stepTime=0,autoplay=true,paused=false,capIdx=-1;
+var STEP_DUR=13;
+
+var av={vort:0,mount:0,push:0,parcel:0,curv:0,phase:0,read:0,weather:0,band:0};
+function targets(s){
+  return{vort:s===2?1:0,mount:s>=3?1:0,push:s===3?1:0,parcel:s>=3?1:0,curv:(s===3||s===4)?1:0,phase:(s===4||s===5)?1:0,read:s>=4?1:0,weather:s===6?1:0,band:s>=3?1:0};
+}
+function ampTarget(s){return s<=2?0:(s===3?0.45:1);}
+
+/* ================= Rechte Seite: Karte ================= */
+var MX=505,MY=88,MW=430,MH=310;
+function latY(l){return MY+(85-l)/60*MH;}
+function lonX(l){return MX+(l+Math.PI)/TAU*MW;}
+var MOUNTS=[{lon:-110*D2R,lat:46,n:'Rocky Mountains'},{lon:85*D2R,lat:38,n:'Tibet-Plateau'}];
+
+function drawMap(t){
+  var m=mCur;
+  ctx.save();
+  ctx.beginPath();ctx.rect(MX,MY,MW,MH);ctx.clip();
+  var g=ctx.createLinearGradient(0,MY,0,MY+MH);
+  g.addColorStop(0,'#1d4378');g.addColorStop(0.5,'#3b6288');g.addColorStop(1,'#b0773f');
+  ctx.fillStyle=g;ctx.fillRect(MX,MY,MW,MH);
+  /* Gitternetz */
+  ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,255,255,0.28)';
+  var la=[30,45,60,75];
+  for(var i=0;i<la.length;i++){ctx.beginPath();ctx.moveTo(MX,latY(la[i]));ctx.lineTo(MX+MW,latY(la[i]));ctx.stroke();}
+  for(var lo=-180;lo<=180;lo+=60){ctx.beginPath();ctx.moveTo(lonX(lo*D2R),MY);ctx.lineTo(lonX(lo*D2R),MY+MH);ctx.stroke();}
+  ctx.setLineDash([]);
+  /* Wetter-Schattierung (Schritt 6) */
+  if(av.weather>0.01){
+    ctx.globalAlpha=av.weather*0.5;
+    var ks=extrema(0),ts=extrema(1),q;
+    for(q=0;q<ks.length;q++){ctx.fillStyle='#ff6a4a';ctx.beginPath();ctx.ellipse(lonX(ks[q]),latY(jetLat(ks[q])+3),MW/m*0.32,34,0,0,TAU);ctx.fill();}
+    for(q=0;q<ts.length;q++){ctx.fillStyle='#4aa0ff';ctx.beginPath();ctx.ellipse(lonX(ts[q]),latY(jetLat(ts[q])-3),MW/m*0.32,34,0,0,TAU);ctx.fill();}
+    ctx.globalAlpha=1;
+    for(q=0;q<ks.length;q++)halo('Keil',lonX(ks[q]),latY(jetLat(ks[q])+3)-4,{a:'center',s:11,c:'#ffd9cf'});
+    for(q=0;q<ts.length;q++)halo('Trog',lonX(ts[q]),latY(jetLat(ts[q])-3)+16,{a:'center',s:11,c:'#d3e8ff'});
+  }
+  /* Gebirge */
+  if(av.mount>0.01){
+    ctx.globalAlpha=av.mount;
+    for(var i2=0;i2<MOUNTS.length;i2++){
+      var mx=lonX(MOUNTS[i2].lon),my=latY(MOUNTS[i2].lat);
+      ctx.fillStyle='#7a5a3a';ctx.strokeStyle='#e9d9c0';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(mx-12,my+9);ctx.lineTo(mx-3,my-8);ctx.lineTo(mx+2,my);ctx.lineTo(mx+8,my-6);ctx.lineTo(mx+14,my+9);ctx.closePath();ctx.fill();ctx.stroke();
+      halo(MOUNTS[i2].n,mx,my+24,{a:'center',s:11,c:'#fff'});
+    }
+    ctx.globalAlpha=1;
+  }
+  /* Jetstream-Linie */
+  var pts=[];
+  for(var l=-Math.PI;l<=Math.PI+0.001;l+=0.03){pts.push([lonX(l),latY(jetLat(l))]);}
+  function jline(w,col,comp){
+    ctx.globalCompositeOperation=comp||'source-over';ctx.lineWidth=w;ctx.strokeStyle=col;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.beginPath();for(var i=0;i<pts.length;i++){if(i===0)ctx.moveTo(pts[i][0],pts[i][1]);else ctx.lineTo(pts[i][0],pts[i][1]);}ctx.stroke();
+  }
+  jline(18,'rgba(255,170,40,0.18)','lighter');jline(8,'rgba(255,150,30,0.45)','lighter');jline(2.6,'rgba(255,245,180,0.95)');
+  ctx.globalCompositeOperation='source-over';
+  /* Strömungspfeile / Luftpakete */
+  for(var a=0;a<14;a++){
+    var l1=((a/14*TAU+pp)%TAU)-Math.PI;
+    var x1=lonX(l1),y1=latY(jetLat(l1)),l2=l1+0.05,x2=lonX(l2),y2=latY(jetLat(l2));
+    var ang=Math.atan2(y2-y1,x2-x1);
+    ctx.save();ctx.translate(x1,y1);ctx.rotate(ang);ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-4,-4);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();
+  }
+  if(av.parcel>0.01){
+    ctx.globalAlpha=av.parcel;
+    var lp=((pp*1.0)%TAU)-Math.PI;
+    for(var j=24;j>=1;j--){var lt=lp-j*0.04;if(lt<-Math.PI)lt+=TAU;ctx.fillStyle='rgba(255,160,60,'+(0.5*(1-j/25))+')';ctx.beginPath();ctx.arc(lonX(lt),latY(jetLat(lt)),3,0,TAU);ctx.fill();}
+    ctx.fillStyle='#ff8a2a';ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(lonX(lp),latY(jetLat(lp)),7,0,TAU);ctx.fill();ctx.stroke();
+    halo('Luftpaket',lonX(lp)+10,latY(jetLat(lp))-10,{s:11,c:'#ffd2a0'});
+    ctx.globalAlpha=1;
+  }
+  /* Krümmung */
+  if(av.curv>0.01&&ampEff()>1.5){
+    ctx.globalAlpha=av.curv;
+    var kk=extrema(0),tt=extrema(1),q2;
+    for(q2=0;q2<kk.length;q2++){var cx=lonX(kk[q2]),cy=latY(jetLat(kk[q2]))-22;arcArrow(cx,cy,10,-Math.PI/2,-1,'#ffd2a0',2.4);halo('Rechtskurve',cx,cy-16,{a:'center',s:11,c:'#ffd2a0'});}
+    for(q2=0;q2<tt.length;q2++){var cx2=lonX(tt[q2]),cy2=latY(jetLat(tt[q2]))+24;arcArrow(cx2,cy2,10,Math.PI/2,1,'#b9dcff',2.4);halo('Linkskurve',cx2,cy2+28,{a:'center',s:11,c:'#b9dcff'});}
+    ctx.globalAlpha=1;
+  }
+  /* Anstoß durch Gebirge */
+  if(av.push>0.01){
+    ctx.globalAlpha=av.push;
+    var px=lonX(MOUNTS[0].lon),py=latY(MOUNTS[0].lat)-12;
+    arrow(px,py,px,py-26,'#ffe28a',3.5);
+    halo('Anstoß',px+8,py-12,{s:12,c:'#ffe28a'});
+    ctx.globalAlpha=1;
+  }
+  /* Ground-Marker für Phasenbewegung */
+  if(av.phase>0.01){
+    ctx.globalAlpha=av.phase;
+    var gx=lonX(MOUNTS[0].lon);
+    ctx.strokeStyle='rgba(255,255,255,0.8)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(gx,MY);ctx.lineTo(gx,MY+MH);ctx.stroke();ctx.setLineDash([]);
+    halo('fester Ort',gx+4,MY+12,{s:10,c:'#fff'});
+    ctx.globalAlpha=1;
+  }
+  /* Corioliskraft nach Breite (Schritt 2) */
+  if(av.vort>0.01){
+    ctx.globalAlpha=av.vort;
+    var lats=[30,45,60,75],names=['schwach','mittel','stark','sehr stark'];
+    for(var i3=0;i3<lats.length;i3++){
+      var s2=Math.sin(lats[i3]*D2R),y=latY(lats[i3]),cx3=MX+MW-120;
+      var pulse=1+0.06*Math.sin(t*3+i3);
+      arrow(cx3,y+10,cx3,y-12,'#ffffff',3);
+      arrow(cx3,y-12,cx3+(10+46*s2)*pulse,y-12,'#ffb347',4);
+      halo(lats[i3]+'° N: Ablenkung '+names[i3],cx3-10,y+5,{a:'right',s:11,c:'#fff'});
+    }
+    txt('weiß: Bewegung nach Norden',MX+MW-8,MY+MH-24,{a:'right',s:11,c:'#fff',halo:'rgba(0,0,0,.6)'});
+    txt('orange: Ablenkung nach rechts',MX+MW-8,MY+MH-8,{a:'right',s:11,c:'#ffb347',halo:'rgba(0,0,0,.6)'});
+    arrow(MX+34,latY(30)-4,MX+34,latY(75)+4,'#ffe28a',3);
+    halo('Corioliskraft',MX+42,(latY(30)+latY(75))/2-4,{s:12,c:'#ffe28a'});
+    halo('wird nach Norden',MX+42,(latY(30)+latY(75))/2+10,{s:12,c:'#ffe28a'});
+    halo('stärker',MX+42,(latY(30)+latY(75))/2+24,{s:12,c:'#ffe28a'});
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
+  /* Rahmen & Beschriftung */
+  ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=1.5;ctx.strokeRect(MX+0.5,MY+0.5,MW,MH);
+  for(var i4=0;i4<la.length;i4++){txt(la[i4]+'°',MX-6,latY(la[i4])+4,{a:'right',s:11,c:'#cfe0ff'});}
+  txt('Karte der Nordhalbkugel (25°–85° N, rund um die Erde)',MX,MY-12,{s:13,w:'700',c:'#cfe0ff'});
+  txt('kalt',MX+MW-6,MY+14,{a:'right',s:12,c:'#cfe6ff',halo:'rgba(0,0,0,.5)'});
+  txt('warm',MX+MW-6,MY+MH-6,{a:'right',s:12,c:'#ffe0b8',halo:'rgba(0,0,0,.5)'});
+  txt('Länge: 180° W … 180° O',MX+MW/2,MY+MH+14,{a:'center',s:10,c:'#8fa3c8'});
+}
+
+function drawReadout(){
+  var a=av.read;if(a<0.01)return;
+  ctx.globalAlpha=a;
+  var u=jetU(),us=stationaryU(mCur),c=u-us,Aa=targetAmp();
+  var form=Aa<6?'gestreckt (flache Wellen)':(Aa<14?'leicht gewellt':'stark gewellt');
+  if(av.phase>0.01){
+    ctx.globalAlpha=a*av.phase;
+    var y=MY+MH+34;
+    arrow(MX+10,y,MX+10+Math.min(120,u*2.2),y,'#fff',3);
+    txt('Jet-Wind nach Osten',MX+16,y-7,{s:11,c:'#fff'});
+    arrow(MX+MW-10,y+22,MX+MW-10-Math.min(120,us*2.2),y+22,'#ff9a6a',3);
+    txt('Welle „will“ nach Westen wandern',MX+MW-6,y+15,{a:'right',s:11,c:'#ffb89a'});
+    ctx.globalAlpha=a;
+  }
+  var y0=MY+MH+84;
+  txt('Jetgeschwindigkeit ca. '+u.toFixed(0)+' m/s (Temperaturgegensatz '+S.dT+' K) · '+S.m+' Wellen rund um die Erde',MX,y0,{s:12,c:'#cfe0ff'});
+  var wand=Math.abs(c)<2.5?'steht fast still':(c>0?'wandert ostwärts ('+c.toFixed(0)+' m/s)':'wandert westwärts ('+(-c).toFixed(0)+' m/s)');
+  txt('Die Welle '+wand,MX,y0+17,{s:12,c:Math.abs(c)<2.5?'#ffe28a':'#fff'});
+  txt('Auslenkung ca. '+Aa.toFixed(0)+'° Breite · Strömung: '+form,MX,y0+34,{s:12,c:'#fff'});
+  if(av.weather>0.01&&Aa>15){
+    ctx.globalAlpha=a*av.weather;
+    txt('Blockierung / Cut-off-Tief möglich',MX+MW,y0+52,{a:'right',s:12,w:'700',c:'#ffb89a'});
+  }
+  ctx.globalAlpha=1;
+}
+
+/* ================= Linke Seite: Globus ================= */
+function drawGlobe(){
+  var gl=ctx.createRadialGradient(GCX,GCY,GR*0.97,GCX,GCY,GR*1.08);
+  gl.addColorStop(0,'rgba(110,170,255,0.5)');gl.addColorStop(1,'rgba(110,170,255,0)');
+  ctx.fillStyle=gl;ctx.beginPath();ctx.arc(GCX,GCY,GR*1.08,0,TAU);ctx.fill();
+  renderGlobe(drift);
+  var rr=GS/2-1,D=GR*GS/rr;
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(gcv,GCX-D/2,GCY-D/2,D,D);
+  /* Wolkenband entlang des Jets */
+  if(av.band>0.01){
+    ctx.save();
+    for(var k=0;k<90;k++){
+      var lon=-Math.PI+k/90*TAU,n1=hash(k,3,7),n2=hash(k,9,2);
+      var lat=jetLat(lon)-2.5-5*n1,p=gproj(lat,lon+drift*0.3*0,0.01);
+      var sz=12+16*n2,al=av.band*(0.10+0.10*n1)*clamp(ampEff()/10,0.35,1);
+      ctx.globalAlpha=al;ctx.drawImage(blob,p.x-sz,p.y-sz,sz*2,sz*2);
+    }
+    ctx.restore();
+  }
+  /* Jet-Band */
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  var pts=[];
+  for(var l=-Math.PI;l<=Math.PI+0.001;l+=0.03){pts.push(gproj(jetLat(l),l,0.03));}
+  function gl2(w,col,comp){
+    ctx.globalCompositeOperation=comp||'source-over';ctx.lineWidth=w;ctx.strokeStyle=col;
+    ctx.beginPath();for(var i=0;i<pts.length;i++){if(i===0)ctx.moveTo(pts[i].x,pts[i].y);else ctx.lineTo(pts[i].x,pts[i].y);}ctx.stroke();
+  }
+  gl2(16,'rgba(255,170,40,0.16)','lighter');gl2(7,'rgba(255,150,30,0.4)','lighter');gl2(2.4,'rgba(255,245,180,0.95)');
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';
+  for(var a=0;a<22;a++){
+    var l1=((a/22*TAU+pp)%TAU)-Math.PI,p1=gproj(jetLat(l1),l1,0.03),p2=gproj(jetLat(l1+0.05),l1+0.05,0.03);
+    var ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+    ctx.save();ctx.translate(p1.x,p1.y);ctx.rotate(ang);
+    ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fill();ctx.restore();
+  }
+  ctx.restore();
+  /* Trog/Keil-Beschriftung */
+  if(step>=4&&ampEff()>3){
+    var ks=extrema(0),ts=extrema(1),q;
+    for(q=0;q<ks.length;q++){var pk=gproj(jetLat(ks[q])+7,ks[q],0.03);halo('Keil',pk.x,pk.y,{a:'center',s:11,c:'#ffd9cf'});}
+    for(q=0;q<ts.length;q++){var pt=gproj(jetLat(ts[q])-7,ts[q],0.03);halo('Trog',pt.x,pt.y,{a:'center',s:11,c:'#d3e8ff'});}
+  }
+  /* Pol & Beschriftung */
+  halo('Nordpol',GCX,GCY-4,{a:'center',s:11,w:'700'});
+  txt('Blick auf den Nordpol (Satellitenansicht)',GCX,GCY+GR+30,{a:'center',s:13,w:'700',c:'#cfe0ff'});
+  halo('Strömung West → Ost (gegen den Uhrzeigersinn)',GCX,GCY+GR+47,{a:'center',s:11,c:'#fff'});
+}
+
+/* ================= Schleife ================= */
+var navEl=document.getElementById('nav'),chips=[];
+STEPS.forEach(function(s,i){
+  var b=document.createElement('button');b.className='chip';b.textContent=(i+1)+' · '+s.t.split('· ')[1];
+  b.onclick=function(){goStep(i+1,true);};navEl.appendChild(b);chips.push(b);
+});
+function goStep(n,manual){
+  step=clamp(n,1,STEPS.length);stepTime=0;
+  if(manual&&step>=5)autoplay=false;
+  capIdx=-1;
+}
+function updateCaption(){
+  if(capIdx===step)return;capIdx=step;
+  capTitle.textContent=STEPS[step-1].t;capText.textContent=STEPS[step-1].x;
+  for(var i=0;i<chips.length;i++){chips[i].className='chip'+(i===step-1?' on':'');}
+}
+function render(t){
+  ctx.globalAlpha=1;ctx.drawImage(stars,0,0);
+  if(!texReady){txt('Satellitendaten werden berechnet …',W/2,H/2,{a:'center',s:18,c:'#9fb6e8'});return;}
+  drawGlobe();drawMap(t);drawReadout();
+  updateCaption();
+}
+var T=0,last=null;
+function frame(ts){
+  if(last===null)last=ts;
+  var dt=(ts-last)/1000;last=ts;if(dt>0.1)dt=0.1;if(dt<0)dt=0;
+  if(texReady){
+    if(!paused){
+      T+=dt;stepTime+=dt;
+      if(autoplay&&step<5&&stepTime>STEP_DUR)goStep(step+1,false);
+      var u=jetU(),us=stationaryU(mCur),wc=(u-us)*KT*TS,wu=u*KT*TS;
+      /* Wellenzahl-Wechsel: erst ausblenden, dann umschalten */
+      if(mCur!==S.m){ampScale-=dt/0.6;if(ampScale<=0){ampScale=0;mCur=S.m;}}
+      else if(ampScale<1){ampScale=Math.min(1,ampScale+dt/0.6);}
+      ph+=mCur*wc*dt;pp+=wu*dt;drift+=0.02*dt;
+      Ac+=(targetAmp()-Ac)*Math.min(1,dt*1.5);
+      ampGrow+=(ampTarget(step)-ampGrow)*Math.min(1,dt*0.9);
+      var tg=targets(step);
+      for(var k in tg){av[k]+=(tg[k]-av[k])*Math.min(1,dt*3.5);}
+    }
+  }
+  render(T);
+  requestAnimationFrame(frame);
+}
+
+/* ================= Bedienelemente ================= */
+var sDT=document.getElementById('sDT'),sM=document.getElementById('sM'),sF=document.getElementById('sF');
+var vDT=document.getElementById('vDT'),vM=document.getElementById('vM'),vF=document.getElementById('vF');
+function syncUI(){
+  vDT.textContent=S.dT+' K (U ≈ '+Math.round(jetU())+' m/s)';
+  vM.textContent='m = '+S.m;
+  vF.textContent=S.F.toFixed(1);
+}
+function readUI(){
+  S.dT=+sDT.value;S.m=Math.round(+sM.value);S.F=+sF.value;
+  store('rw_dT',S.dT);store('rw_m',S.m);store('rw_F',S.F);syncUI();
+}
+function userTouched(){autoplay=false;if(step<5)goStep(5,false);}
+sDT.oninput=function(){readUI();userTouched();};
+sM.oninput=function(){readUI();userTouched();};
+sF.oninput=function(){readUI();userTouched();};
+document.getElementById('resetBtn').onclick=function(){sDT.value=40;sM.value=4;sF.value=5;readUI();};
+document.getElementById('prevBtn').onclick=function(){goStep(step-1,true);};
+document.getElementById('nextBtn').onclick=function(){goStep(step+1,true);};
+document.getElementById('pauseBtn').onclick=function(){paused=!paused;this.textContent=paused?'Weiter':'Pause';};
+document.getElementById('restartBtn').onclick=function(){
+  autoplay=true;paused=false;document.getElementById('pauseBtn').textContent='Pause';
+  ampGrow=0;ph=0;goStep(1,false);
+};
+sDT.value=load('rw_dT',40);sM.value=load('rw_m',4);sF.value=load('rw_F',5);
+readUI();mCur=S.m;Ac=targetAmp();
+
+/* Quiz */
+var QUIZ=[
+ {q:'Im Sommer ist der Temperaturgegensatz zwischen Pol und Äquator kleiner. Wie wirkt sich das im Modell auf Jetstream und Rossby-Wellen aus?',
+  o:[{t:'Der Jet wird stärker, die Wellen werden flacher.',ok:false,h:'Prüfe es am Regler: Der Jet wird vom Temperaturgegensatz zwischen Pol und Äquator angetrieben. Weniger Gegensatz bedeutet einen schwächeren Jet – hier stimmt also das Gegenteil.'},
+     {t:'Der Jet wird schwächer, die Wellen wandern langsamer und schlagen stärker aus.',ok:true,h:'Richtig: Weniger Temperaturgegensatz → schwächerer Jet → die Welle wird weniger nach Osten getragen und kann stärker ausschlagen.'},
+     {t:'Der Jet bleibt gleich, nur die Wellenzahl ändert sich.',ok:false,h:'Die Wellenzahl stellst du selbst ein. Der Temperaturgegensatz wirkt direkt auf den Jet: Ändere ihn und beobachte die Jetgeschwindigkeit im Messfeld.'}]},
+ {q:'Warum biegt ein nach Norden geschobenes Luftpaket wieder nach Süden zurück?',
+  o:[{t:'Weil die Corioliskraft im Norden verschwindet.',ok:false,h:'Im Gegenteil: Die Corioliskraft wird nach Norden stärker. Überlege, was das für ein nach Norden geschobenes Luftpaket bedeutet.'},
+     {t:'Weil die Corioliskraft im Norden stärker ist: Das Paket wird stärker nach rechts abgelenkt und schwenkt nach Süden zurück.',ok:true,h:'Richtig: Mit der Breite nimmt die Ablenkung zu. Das nach Norden verschobene Paket erfährt mehr Rechtsablenkung und läuft in einer Rechtskurve zurück.'},
+     {t:'Weil Kaltluft immer nach Süden strömt.',ok:false,h:'Das ist eine Folge (Kaltluftvorstoß im Trog), nicht die Ursache. Entscheidend ist, wie sich die Corioliskraft mit der Breite ändert.'}]}
+];
+(function(){
+  var box=document.getElementById('quiz');
+  QUIZ.forEach(function(item,qi){
+    var d=document.createElement('div');d.className='q';
+    var p=document.createElement('p');p.textContent=(qi+1)+') '+item.q;d.appendChild(p);
+    var fb=document.createElement('div');fb.className='fb';
+    item.o.forEach(function(o,oi){
+      var l=document.createElement('label');
+      var r=document.createElement('input');r.type='radio';r.name='q'+qi;r.value=oi;
+      r.onchange=function(){
+        store('rw_q'+qi,oi);
+        fb.className='fb '+(o.ok?'ok':'bad');fb.textContent=(o.ok?'✔ ':'Tipp: ')+o.h;
+      };
+      l.appendChild(r);l.appendChild(document.createTextNode(' '+o.t));d.appendChild(l);
+      if(String(load('rw_q'+qi,''))===String(oi)){r.checked=true;fb.className='fb '+(o.ok?'ok':'bad');fb.textContent=(o.ok?'✔ ':'Tipp: ')+o.h;}
+    });
+    d.appendChild(fb);box.appendChild(d);
+  });
+})();
+
+setTimeout(genChunk,30);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

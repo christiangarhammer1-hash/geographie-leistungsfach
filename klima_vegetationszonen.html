@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klima- und Vegetationszonen der Erde – Arbeits- und Informationsblatt (Geo 12 eA)</title>
+<style>
+  :root{
+    --blau:#0b5c8a; --blau-hell:#e3f1fa; --rot:#c62828; --gruen:#2e7d32;
+    --grau:#555; --linie:#c9d3da; --akzent:#f2f7fa;
+  }
+  *{box-sizing:border-box}
+  html{background:#e8ecef}
+  body{
+    font-family:"Segoe UI",Calibri,Arial,sans-serif; font-size:15px; line-height:1.5; color:#1d252b;
+    max-width:900px; margin:0 auto; padding:16px;
+  }
+  .seite{background:#fff; padding:26px 32px; margin-bottom:18px; box-shadow:0 1px 5px rgba(0,0,0,.15); border-radius:3px}
+  h1{font-size:1.65rem; margin:.1em 0 .2em; color:var(--blau)}
+  h2{font-size:1.2rem; margin:1.3em 0 .4em; color:#fff; background:var(--blau); padding:.25em .6em; border-radius:3px}
+  h3{font-size:1.02rem; margin:1.1em 0 .3em; color:var(--blau); border-bottom:2px solid var(--blau-hell)}
+  p{margin:.4em 0}
+  ul{margin:.3em 0 .5em 1.1em; padding-left:.6em}
+  li{margin:.15em 0}
+  .kopf{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.85rem; color:var(--grau); margin-bottom:6px}
+  .kopf b{color:#1d252b}
+  .namen{display:flex; gap:14px; flex-wrap:wrap; margin:8px 0 4px}
+  .namen label{font-size:.85rem; color:var(--grau); flex:1 1 200px}
+  .namen input{width:100%; border:none; border-bottom:1px solid #888; font:inherit; padding:2px 2px; background:transparent}
+  .lp{background:var(--akzent); border-left:5px solid var(--blau); padding:8px 12px; font-size:.9rem; margin:10px 0}
+  .box{border:1px solid var(--linie); background:var(--akzent); border-radius:4px; padding:8px 12px; margin:10px 0}
+  .box.merke{border-left:5px solid var(--gruen)}
+  .box.achtung{border-left:5px solid #e08a00; background:#fff8ec}
+  table{border-collapse:collapse; width:100%; margin:8px 0; font-size:.88rem}
+  th,td{border:1px solid #9fb0bb; padding:5px 7px; vertical-align:top; text-align:left}
+  th{background:var(--blau-hell)}
+  td.z{font-weight:600; white-space:nowrap}
+  .swatch{display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:5px; vertical-align:-1px; border:1px solid #0003}
+  .diagramme{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; margin:10px 0}
+  .kd{border:1px solid var(--linie); border-radius:4px; padding:6px; background:#fff; break-inside:avoid}
+  .kd svg{width:100%; height:auto; display:block}
+  .kd .unter{font-size:.8rem; color:var(--grau); margin:2px 4px 2px}
+  .kd .unter b{color:#1d252b}
+  figure{margin:10px 0; break-inside:avoid}
+  figure svg{width:100%; height:auto; border:1px solid var(--linie); border-radius:4px; background:#fff}
+  figcaption{font-size:.8rem; color:var(--grau)}
+  .aufgabe{margin:14px 0; break-inside:avoid}
+  .aufgabe .titel{font-weight:700; color:var(--blau)}
+  .afb{display:inline-block; font-size:.72rem; font-weight:700; background:var(--blau); color:#fff; border-radius:9px; padding:0 8px; margin-left:6px}
+  .zeit{font-size:.78rem; color:var(--grau); margin-left:6px}
+  textarea{
+    width:100%; display:block; font:inherit; font-size:.92rem; line-height:1.9rem; color:#0a2a66;
+    border:none; resize:vertical; padding:0 4px;
+    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.9rem - 1px),#9fb0bb calc(1.9rem - 1px),#9fb0bb 1.9rem);
+    background-color:#fff; background-attachment:local;
+  }
+  td textarea{line-height:1.6rem; font-size:.86rem;
+    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.6rem - 1px),#c9d3da calc(1.6rem - 1px),#c9d3da 1.6rem)}
+  textarea:focus{outline:2px solid #8cc4e6}
+  .hilfen{font-size:.88rem}
+  .hilfen li{margin:.35em 0}
+  #lehrkraft{display:none}
+  body.lk #lehrkraft{display:block}
+  .lk-hinweis{background:#fff3cd; border:1px solid #e0b100; padding:6px 10px; border-radius:4px; font-size:.85rem}
+  #druckbtn{
+    position:fixed; right:16px; bottom:14px; z-index:50; background:rgba(11,92,138,.9); color:#fff; border:none;
+    font:inherit; font-size:.8rem; padding:7px 13px; border-radius:16px; cursor:pointer; opacity:.75
+  }
+  #druckbtn:hover{opacity:1}
+  .quelle{font-size:.76rem; color:var(--grau)}
+  @page{size:A4; margin:12mm}
+  @media print{
+    html,body{background:#fff}
+    body{max-width:none; padding:0; font-size:10pt}
+    .seite{box-shadow:none; margin:0; padding:0; border-radius:0; page-break-after:always}
+    .seite:last-of-type{page-break-after:auto}
+    #druckbtn{display:none}
+    h2,h3{break-after:avoid}
+    table,.box,.aufgabe,.kd,figure{break-inside:avoid}
+    h2{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    th,.swatch,.afb,.lp,.box{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    textarea{resize:none; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SEITE 1: Kopf + Information ============ -->
+<div class="seite">
+  <h1>Klima- und Vegetationszonen der Erde</h1>
+  <div class="kopf">
+    <span><b>Fach:</b> Geographie, erhöhtes Anforderungsniveau</span>
+    <span><b>Jgst.:</b> 12</span>
+    <span><b>Lernbereich:</b> Geo12 LB 2 „Klima und Klimawandel …“</span>
+    <span><b>Bearbeitungszeit:</b> 90 min</span>
+  </div>
+  <div class="namen">
+    <label>Name <input type="text" data-save></label>
+    <label>Datum <input type="text" data-save></label>
+  </div>
+
+  <div class="lp"><b>Lehrplanbezug (LehrplanPLUS Gymnasium Bayern, Geographie 12 eA):</b> Die Schülerinnen und Schüler erläutern die Gliederung der Erde in Klima- und Vegetationszonen und erklären klimatische, orographische und ozeanographische Ursachen für Abweichungen von einer zonalen Anordnung. Zugleich üben sie das Interpretieren von Diagrammen und Karten (LB 1: Geographische Arbeitstechniken).</div>
+
+  <h2>Teil A – Information</h2>
+
+  <h3>A1 Wie ist die Erde gegliedert? – Der Idealzustand</h3>
+  <p>Die Sonnenstrahlung trifft wegen der Kugelgestalt der Erde auf niedrigen Breiten steil, auf hohen Breiten flach auf. Daraus ergeben sich drei <b>Beleuchtungszonen</b> (strahlungsklimatische Zonen): <b>Tropen</b>, <b>Mittelbreiten</b> und <b>Polarzone</b>. Sie verlaufen im Idealfall <b>breitenkreisparallel</b> (= <i>zonal</i>). Aus ihnen lassen sich <b>thermische Klimazonen</b> ableiten, die sich an der Jahresmitteltemperatur (T<sub>J</sub>) und am Jahresniederschlag (N) orientieren (Westermann, Terra, M1):</p>
+
+  <table>
+    <tr><th>Klimazone</th><th>Kriterium</th><th>typische Vegetationszone (Orientierung)</th></tr>
+    <tr><td class="z"><span class="swatch" style="background:#e57373"></span>A Tropen</td><td>T<sub>J</sub> &gt; 24 °C, N ≥ 250 mm</td><td>Tropischer Regenwald → Savannen (Feucht-, Trocken-, Dornsavanne)</td></tr>
+    <tr><td class="z"><span class="swatch" style="background:#f6e27a"></span>B Trockenklimate</td><td>N &lt; 250 mm (Niederschlag hat Vorrang vor Temperatur)</td><td>Halbwüste, Wüste</td></tr>
+    <tr><td class="z"><span class="swatch" style="background:#c8935a"></span>C Subtropen</td><td>12 °C &lt; T<sub>J</sub> ≤ 24 °C, N ≥ 250 mm</td><td>Hartlaubvegetation (Winterregengebiete), subtropische Feucht- und Trockenwälder</td></tr>
+    <tr><td class="z"><span class="swatch" style="background:#a678c0"></span>D Mittelbreiten</td><td>0 °C &lt; T<sub>J</sub> ≤ 12 °C, N ≥ 250 mm</td><td>Sommergrüner Laub- und Mischwald, Steppe (kontinental), boreale Nadelwälder (Taiga)</td></tr>
+    <tr><td class="z"><span class="swatch" style="background:#8ec3e6"></span>E Subpolare Zone</td><td>−10 °C &lt; T<sub>J</sub> ≤ 0 °C</td><td>Tundra, Waldtundra</td></tr>
+    <tr><td class="z"><span class="swatch" style="background:#cfe8f7"></span>F Polare Zone</td><td>T<sub>J</sub> ≤ −10 °C</td><td>Eiswüste / Kältewüste</td></tr>
+  </table>
+  <p class="quelle">Schwellenwerte nach M1 der Buchseite (Terra, Kap. „Klima und Klimawandel“); Zuordnung der Vegetationszonen vereinfacht – bitte mit dem Atlas abgleichen.</p>
+
+  <div class="box merke"><b>Merke:</b> Klima und Vegetation hängen eng zusammen: Das Klima (Wärme, Wasser, Länge der Vegetationsperiode) bestimmt, welche Pflanzenformationen vorkommen. Daher lassen sich Klimazonen und Vegetationszonen gemeinsam gliedern – die Vegetation wirkt wie ein „Spiegel“ des Klimas.</div>
+
+  <h3>A2 Genetische und effektive Klimaklassifikation</h3>
+  <p>Klimazonen werden je nach Fragestellung unterschiedlich abgegrenzt. Man unterscheidet <b>genetische</b> und <b>effektive</b> Klassifikationen; dazwischen stehen <b>integrative</b> Ansätze.</p>
+  <table>
+    <tr><th style="width:20%"></th><th>Genetische Klassifikation</th><th>Effektive Klassifikation</th></tr>
+    <tr><td class="z">Leitfrage</td><td>Wie und <b>warum</b> entsteht ein Klima? (Ursachen)</td><td>Wie wirkt sich das Klima <b>aus</b>? (Wirkungen)</td></tr>
+    <tr><td class="z">Grundlage</td><td>Klimafaktoren: z. B. Sonneneinstrahlung, Winde, Zirkulation der Atmosphäre, Luftmassen</td><td>Klimaelemente (v. a. Temperatur, Niederschlag) sowie Vegetation, Boden, Wasserhaushalt</td></tr>
+    <tr><td class="z">Grenzziehung</td><td>über Modelle der atmosphärischen Zirkulation (z. B. Lage von Windgürteln und Frontalzonen)</td><td>über messbare Schwellenwerte (z. B. T<sub>J</sub>, N, Zahl humider Monate)</td></tr>
+    <tr><td class="z">Beispiele</td><td>Alissow (Luftmassen), Flohn (Windgürtel)</td><td>Köppen/Geiger, Thornthwaite</td></tr>
+    <tr><td class="z">Stärken</td><td>erklärt Zusammenhänge und Verschiebungen (z. B. bei Klimawandel)</td><td>anschaulich, gut kartierbar, direkt auf Nutzung (Landwirtschaft, Vegetation) beziehbar</td></tr>
+    <tr><td class="z">Grenzen</td><td>Grenzen unscharf, schwer unmittelbar zu messen</td><td>erklärt keine Ursachen; Schwellenwerte sind Setzungen</td></tr>
+  </table>
+  <div class="box"><b>Integrativer Ansatz – Beispiel Siegmund &amp; Frankenberg (M4):</b> Die Klassifikation arbeitet mit einem <b>dreistelligen Schlüssel</b>: 1. Klimazone (Wärme), 2. Wasserhaushalt (aride bis humide Monate), 3. Wärmehaushalt/Kontinentalität (z. B. hochmaritim bis hochkontinental). So steht <i>Dsh2</i> für ein semihumides, maritimes Klima der Mittelbreiten.</div>
+</div>
+
+<!-- ============ SEITE 2: Abweichungen ============ -->
+<div class="seite">
+  <h3>A3 Warum weicht die Realität vom Idealzustand ab?</h3>
+  <p>Würde die Erde nur aus einer homogenen Fläche bestehen, ergäben sich exakt breitenkreisparallele Zonen. Das reale Kartenbild (M1, M4) zeigt aber Verschiebungen, Ausbuchtungen und Unterbrechungen. Der Lehrplan unterscheidet drei Gruppen von Ursachen:</p>
+  <table>
+    <tr><th style="width:17%">Ursache</th><th>Wirkmechanismus</th><th style="width:34%">Beispiele (Atlas!)</th></tr>
+    <tr>
+      <td class="z">klimatisch<br><span style="font-weight:400">Land–Meer-Verteilung, Zirkulation</span></td>
+      <td><b>Kontinentalität / Maritimität:</b> Wasser benötigt viel Energie zum Erwärmen und gibt sie langsam wieder ab (hohe Wärmekapazität, Durchmischung bis in große Tiefen). Meere wirken im Sommer kühlend, im Winter als Wärmespeicher → ausgeglichener Jahresgang. Land erwärmt und kühlt schnell ab → große Temperaturamplitude. Meeresnahe Räume erhalten meist mehr Niederschlag.<br><b>Zirkulation:</b> Jahreszeitliche Verlagerung der Windgürtel (z. B. Monsun) und Westwinde bringen feuchte Meeresluft vor allem an Westseiten der Kontinente.</td>
+      <td>Valentia (Irland) vs. Charkiw (Ukraine) auf etwa gleicher Breite; Monsunasien; Zentralasien als Trockenraum im Inneren des größten Kontinents</td>
+    </tr>
+    <tr>
+      <td class="z">orographisch<br><span style="font-weight:400">Relief</span></td>
+      <td><b>Höhenstufung:</b> Die Temperatur nimmt mit der Höhe ab (grob 0,5–0,6 °C je 100 m), sodass in Gebirgen „Zonen“ übereinander liegen (Hochgebirgsklima, in M4 schraffiert).<br><b>Luv/Lee:</b> Gebirge zwingen Luft zum Aufsteigen → Steigungsregen im Luv, Abtrocknung (Regenschatten, Föhn) im Lee.<br><b>Barrierewirkung:</b> Hochgebirge halten Luftmassen ab oder lenken sie um.</td>
+      <td>Kilpisjärvi (486 m, Skandinavisches Gebirge); Patagonien im Lee der Anden; Himalaya–Tibet</td>
+    </tr>
+    <tr>
+      <td class="z">ozeanographisch<br><span style="font-weight:400">Meeresströmungen</span></td>
+      <td><b>Warme Strömungen</b> transportieren Wärme polwärts und erhöhen Temperatur und Verdunstung (milde Küstenklimate).<br><b>Kalte Strömungen</b> (und Kaltwasserauftrieb) kühlen die untere Luftschicht, die Luft ist stabil geschichtet, Wolkenbildung und Regen bleiben aus → Küstenwüsten mit Nebel.</td>
+      <td>Nordatlantikstrom (Westeuropa); Humboldtstrom (Atacama); Benguelastrom (Namib)</td>
+    </tr>
+  </table>
+  <div class="box achtung"><b>Folge für die Vegetationszonen:</b> Weil sich die Klimazonen verschieben, tun es auch die Vegetationszonen: An ozeanisch geprägten Westküsten reicht der Laubwald weit nach Norden, im Inneren der Kontinente treten bei gleicher Breite Steppe, Trockenwald oder Taiga auf, in Hochgebirgen schiebt sich Tundra in niedrige Breiten.</div>
+
+  <h3>A4 Klimadiagramme lesen – Kurzanleitung</h3>
+  <ul>
+    <li><b>Kopf:</b> Station, Höhe (m ü. NHN), Koordinaten, Jahresmitteltemperatur T, Jahresniederschlag N.</li>
+    <li><b>Rote Linie:</b> Monatsmitteltemperatur (linke Achse, °C). <b>Blaue Säulen:</b> Monatsniederschlag (rechte Achse, mm).</li>
+    <li><b>Maßstab:</b> 10 °C entsprechen 20 mm. Werte über 100 mm sind gestaucht dargestellt (Achtung beim Ablesen!).</li>
+    <li><b>Auswerten:</b> Temperatur (Höhe, Amplitude, warm/kalt-Monate) → Niederschlag (Menge, Verteilung, Regen-/Trockenzeit) → Zuordnung zu Klimazone und Vegetationszone → Begründung.</li>
+  </ul>
+</div>
+
+<!-- ============ SEITE 2b: Karte ============ -->
+<div class="seite">
+  <h2>Material – Weltkarte der Klimazonen</h2>
+  <figure>
+    <svg id="weltkarte" viewBox="0 -4 900 365" role="img" aria-label="Schematische Weltkarte: idealisierte thermische Klimazonen, Trockenräume, Meeresströmungen und Lage der Stationen A bis F"></svg>
+    <figcaption><b>K1</b> Schematische Weltkarte: idealisierte (breitenkreisparallele) thermische Klimazonen im Vergleich zu realen Trockenräumen und Meeresströmungen</figcaption>
+  </figure>
+  <div class="box" style="font-size:.85rem">
+    <b>Legende</b><br>
+    <span class="swatch" style="background:#e57373"></span>A Tropen &nbsp;
+    <span class="swatch" style="background:#c8935a"></span>C Subtropen &nbsp;
+    <span class="swatch" style="background:#a678c0"></span>D Mittelbreiten &nbsp;
+    <span class="swatch" style="background:#8ec3e6"></span>E Subpolare Zone &nbsp;
+    <span class="swatch" style="background:#cfe8f7"></span>F Polare Zone (Idealmodell, Pastellfarben)<br>
+    <span class="swatch" style="background:#f6e27a"></span>B Trockenräume (reale Lage, vereinfacht) &nbsp;
+    <span style="color:#c62828;font-weight:700">→</span> warme Meeresströmung &nbsp;
+    <span style="color:#1565c0;font-weight:700">→</span> kalte Meeresströmung &nbsp;
+    ● A–F: Stationen der Klimadiagramme
+  </div>
+  <p class="quelle">Eigene, stark vereinfachte Darstellung (Umrisse und Zonengrenzen schematisch, Breitenkreise der Zonengrenzen vereinfacht bei 20°, 35°, 60° und 70°). Für genaue Lagen den Atlas bzw. M1/M4 der Buchseite verwenden.</p>
+  <div class="box merke"><b>Arbeitsauftrag zur Karte:</b> Vergleichen Sie die farbigen Breitenbänder (Idealzustand) mit den gelb markierten Trockenräumen und den Meeresströmungen. Wo „stören“ Land-Meer-Verteilung, Relief und Meeresströmungen die zonale Ordnung? (→ Aufgaben 1 und 4)</div>
+</div>
+
+<!-- ============ SEITE 3: Diagramme ============ -->
+<div class="seite">
+  <h2>Material – Klimadiagramme</h2>
+  <p>Klimadiagramme von sechs Stationen aus unterschiedlichen Klimazonen. Kilpisjärvi und Ouagadougou entsprechen M3 der Buchseite.</p>
+  <div class="diagramme" id="diagramme"></div>
+  <p class="quelle">Monatswerte als gerundete Näherungswerte aus langjährigen Mittelwerten nachgezeichnet; für Kilpisjärvi und Ouagadougou stimmen Jahreswerte (T, N) mit M3 überein. Für exakte Daten Atlas bzw. Klimadatenbank (z. B. DWD, WMO-Normalwerte) nutzen.</p>
+
+  <figure>
+    <svg id="vergleich" viewBox="0 0 560 280" role="img" aria-label="Jahresgang der Temperatur an vier Stationen auf etwa 50 Grad nördlicher Breite"></svg>
+    <figcaption><b>M5</b> Jahresgang der Temperatur an vier Stationen in den Mittelbreiten (ca. 50–54° N), vgl. M2 der Buchseite</figcaption>
+  </figure>
+  <table id="amplitude">
+    <tr><th>Station</th><th>Koordinaten (gerundet)</th><th>kältester Monat (°C)</th><th>wärmster Monat (°C)</th><th>Jahresamplitude (K)</th></tr>
+  </table>
+</div>
+
+<!-- ============ SEITE 4/5: Aufgaben ============ -->
+<div class="seite">
+  <h2>Teil B – Aufgaben <span class="zeit" style="color:#fff">(gesamt 90 min)</span></h2>
+
+  <div class="aufgabe">
+    <div class="titel">1 Beschreiben Sie die Anordnung der thermischen Klimazonen auf der Erde (A1, Karte K1, M1 der Buchseite), erklären Sie, warum diese im Idealfall breitenkreisparallel verlaufen, und nennen Sie anhand von K1 drei Abweichungen vom Idealzustand. <span class="afb">AFB I/II</span><span class="zeit">ca. 10 min</span></div>
+    <textarea rows="6" data-save></textarea>
+  </div>
+
+  <div class="aufgabe">
+    <div class="titel">2 Werten Sie die Klimadiagramme von Kilpisjärvi und Ouagadougou aus und ordnen Sie beide einer Klima- und einer Vegetationszone zu. <span class="afb">AFB II</span><span class="zeit">ca. 20 min</span></div>
+    <table>
+      <tr><th style="width:28%">Merkmal</th><th>Kilpisjärvi (Finnland)</th><th>Ouagadougou (Burkina Faso)</th></tr>
+      <tr><td class="z">Temperatur (T<sub>J</sub>, wärmster/kältester Monat, Amplitude)</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td class="z">Niederschlag (N, Maximum, Verteilung)</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td class="z">Jahreszeiten (thermisch / hygrisch)</td><td><textarea rows="2" data-save></textarea></td><td><textarea rows="2" data-save></textarea></td></tr>
+      <tr><td class="z">Klimazone (A–F) mit Begründung</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td class="z">Vegetationszone</td><td><textarea rows="2" data-save></textarea></td><td><textarea rows="2" data-save></textarea></td></tr>
+    </table>
+    <p>Kilpisjärvi liegt bei 69° N, aber in 486 m Höhe. Erläutern Sie, welche Rolle diese Höhenlage für die Zuordnung zur Klimazone spielt.</p>
+    <textarea rows="4" data-save></textarea>
+  </div>
+</div>
+
+<div class="seite">
+  <div class="aufgabe">
+    <div class="titel">3 Vergleichen Sie anhand von M5 den Jahresgang der Temperatur der vier Stationen und erklären Sie die Unterschiede. <span class="afb">AFB II</span><span class="zeit">ca. 10 min</span></div>
+    <textarea rows="7" data-save></textarea>
+  </div>
+
+  <div class="aufgabe">
+    <div class="titel">4 Erklären Sie die folgenden Abweichungen von der zonalen Anordnung. Ordnen Sie jeweils die Hauptursache zu (klimatisch / orographisch / ozeanographisch) und erläutern Sie den Wirkmechanismus. Nutzen Sie den Atlas. <span class="afb">AFB II</span><span class="zeit">ca. 20 min</span></div>
+    <table>
+      <tr><th style="width:30%">Phänomen</th><th style="width:20%">Ursachentyp</th><th>Erklärung</th></tr>
+      <tr><td>a) Westeuropa hat auf 50–60° N deutlich mildere Winter als Ostkanada.</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td>b) An der Küste Nordchiles (Atacama) und Namibias (Namib) liegen Wüsten direkt am Ozean.</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td>c) Patagonien (Ostseite der Anden) ist trocken, die Westseite sehr niederschlagsreich.</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td>d) Charkiw (Ukraine) hat bei ähnlicher Breite wie Emden einen weit größeren Temperaturunterschied zwischen Winter und Sommer.</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+      <tr><td>e) In Südasien wechseln sich eine ausgeprägte Regen- und Trockenzeit ab.</td><td><textarea rows="3" data-save></textarea></td><td><textarea rows="3" data-save></textarea></td></tr>
+    </table>
+  </div>
+
+  <div class="aufgabe">
+    <div class="titel">5 Charakterisieren Sie genetische und effektive Klimaklassifikationen und beurteilen Sie deren Einsatzmöglichkeiten im Bereich Landwirtschaft. <span class="afb">AFB II/III</span><span class="zeit">ca. 15 min</span></div>
+    <textarea rows="8" data-save></textarea>
+  </div>
+
+  <div class="aufgabe">
+    <div class="titel">6 „Klima- und Vegetationszonen sind ein nützliches Ordnungsmodell, aber kein Abbild der Wirklichkeit.“ Beurteilen Sie diese Aussage unter Rückgriff auf Ihre Ergebnisse. <span class="afb">AFB III</span><span class="zeit">ca. 15 min</span></div>
+    <textarea rows="8" data-save></textarea>
+  </div>
+</div>
+
+<!-- ============ Hilfekarte ============ -->
+<div class="seite hilfen">
+  <h2>Hilfekarte – erst nach eigenem Versuch lesen</h2>
+  <ul>
+    <li><b>Aufgabe 1:</b> Denken Sie an den Einfallswinkel der Sonnenstrahlen: Wo ist die Strahlung pro Fläche am größten, wo am kleinsten? Warum verlaufen Linien gleicher Einstrahlung entlang der Breitenkreise? Nennen Sie Beispiele aus M1, in denen die Zonengrenzen davon abweichen.</li>
+    <li><b>Aufgabe 2:</b> Gehen Sie in fester Reihenfolge vor: Temperatur → Niederschlag → Zone → Begründung. Achtung, die Niederschlagsskala ist ab 100 mm gestaucht. Zählen Sie bei Ouagadougou die Monate mit deutlichem Niederschlag. Prüfen Sie bei Kilpisjärvi, wie viele Monate über 10 °C liegen. Welchen Einfluss hat Höhe auf die Temperatur (grob 0,5–0,6 °C pro 100 m)?</li>
+    <li><b>Aufgabe 3:</b> Berechnen Sie für jede Station die Differenz zwischen wärmstem und kältestem Monat (Tabelle unter M5). Ordnen Sie die Stationen von meeresnah bis meeresfern. Welche Rolle spielt die Wärmekapazität von Wasser?</li>
+    <li><b>Aufgabe 4:</b> Fragen Sie sich zuerst: Geht es um Wasser/Land (klimatisch), um ein Gebirge (orographisch) oder um eine Meeresströmung (ozeanographisch)? Beschreiben Sie dann den Wirkungsweg Schritt für Schritt (Ursache → Folge für Temperatur/Niederschlag). Nutzen Sie die Karte der Meeresströmungen und die physische Karte im Atlas.</li>
+    <li><b>Aufgabe 5:</b> Beantworten Sie getrennt: <i>Worauf</i> stützt sich die Klassifikation (Ursachen oder Wirkungen)? <i>Wofür</i> braucht ein Landwirt Informationen (Vegetationsperiode, Wasserverfügbarkeit)? Welche Klassifikation liefert das direkter? Wann könnte die genetische Sichtweise trotzdem helfen (z. B. Verschiebung von Zirkulationsgürteln)?</li>
+    <li><b>Aufgabe 6:</b> Gliedern Sie in Pro (Orientierung, Vergleichbarkeit, Vorhersagbarkeit) und Contra (Übergänge, Abweichungen, Höhenstufen, Klimawandel) und enden Sie mit einem begründeten Urteil.</li>
+  </ul>
+</div>
+
+<script>
+(function(){
+  /* ---------- Daten ---------- */
+  var MON = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  var ST = [
+    {name:'Kilpisjärvi (Finnland)', pos:'486 m ü. NHN · 69°02′ N / 20°48′ O', zone:'E Subpolare Zone',
+     t:[-11.8,-11.2,-7.9,-3.4,2.1,7.6,11.3,9.1,4.6,-0.9,-6.9,-9.9],
+     n:[34,28,28,27,33,52,70,68,52,50,42,38], tText:'−1,4', nText:'522'},
+    {name:'Emden (Deutschland)', pos:'53° N / 7° O', zone:'D Mittelbreiten, maritim',
+     t:[2.3,2.7,5.3,9.0,13.0,15.9,18.1,17.9,14.7,10.7,6.2,3.1],
+     n:[62,46,52,38,53,70,84,83,74,66,70,68]},
+    {name:'Charkiw (Ukraine)', pos:'50° N / 36° O', zone:'D Mittelbreiten, kontinental',
+     t:[-6.0,-5.0,-0.5,8.0,15.0,18.5,20.5,19.5,14.0,7.5,1.0,-3.5],
+     n:[38,34,36,38,50,62,60,48,48,40,40,44]},
+    {name:'Rom (Italien)', pos:'42° N / 12° O', zone:'C Subtropen (Winterregen)',
+     t:[8,9,11.5,14.5,18.5,22.5,25,25,21.5,17,12,9],
+     n:[70,70,55,75,45,30,15,25,70,110,110,85]},
+    {name:'Manaus (Brasilien)', pos:'3° S / 60° W', zone:'A Tropen, immerfeucht',
+     t:[26.5,26.5,26.5,26.5,26.7,26.8,26.9,27.5,28.0,28.3,28.0,27.2],
+     n:[270,280,300,290,260,110,90,60,80,110,170,230]},
+    {name:'Ouagadougou (Burkina Faso)', pos:'306 m ü. NHN · 12°21′ N / 1°31′ W', zone:'A Tropen, wechselfeucht',
+     t:[26.0,28.5,31.5,33.0,32.0,29.5,27.0,26.0,27.0,30.0,29.0,26.0],
+     n:[0,3,8,22,69,111,160,240,130,31,1,0], tText:'28,8', nText:'775'}
+  ];
+  function sum(a){return a.reduce(function(x,y){return x+y},0)}
+  function fmt(x,d){return x.toFixed(d).replace('.',',')}
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+
+  /* ---------- Klimadiagramm ---------- */
+  function nMap(n){return n<=100 ? n/2 : 50+(n-100)/10}  /* °C-Einheiten */
+  function kd(s){
+    var W=320,H=250,L=34,R=40,T=14,B=22,uMin=-20,uMax=70;
+    var pw=W-L-R, ph=H-T-B, bw=pw/12;
+    function y(u){return T+ph*(uMax-u)/(uMax-uMin)}
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Klimadiagramm '+s.name});
+    svg.appendChild(el('rect',{x:L,y:T,width:pw,height:ph,fill:'#fff',stroke:'#9fb0bb'}));
+    for(var i=0;i<12;i+=2){svg.appendChild(el('rect',{x:L+i*bw,y:T,width:bw,height:ph,fill:'#eef1f3'}))}
+    /* Gitter + linke Achse */
+    for(var u=-20;u<=40;u+=10){
+      svg.appendChild(el('line',{x1:L,x2:L+pw,y1:y(u),y2:y(u),stroke:u===0?'#555':'#d5dde2','stroke-width':u===0?1:.6}));
+      svg.appendChild(el('text',{x:L-4,y:y(u)+3,'text-anchor':'end','font-size':8,fill:'#c62828'},String(u)));
+    }
+    svg.appendChild(el('text',{x:L-4,y:T-3,'text-anchor':'end','font-size':8,fill:'#c62828'},'°C'));
+    /* rechte Achse: mm */
+    var rt=[[0,0],[20,10],[40,20],[60,30],[80,40],[100,50],[200,60],[300,70]];
+    rt.forEach(function(p){
+      svg.appendChild(el('text',{x:L+pw+4,y:y(p[1])+3,'font-size':8,fill:'#1565c0'},String(p[0])));
+    });
+    svg.appendChild(el('text',{x:L+pw+4,y:T-3,'font-size':8,fill:'#1565c0'},'mm'));
+    svg.appendChild(el('line',{x1:L,x2:L+pw,y1:y(50),y2:y(50),stroke:'#1565c0','stroke-width':.5,'stroke-dasharray':'3 2'}));
+    /* Säulen */
+    s.n.forEach(function(n,i){
+      var h=y(0)-y(nMap(n));
+      if(h>0.3)svg.appendChild(el('rect',{x:L+i*bw+2,y:y(nMap(n)),width:bw-4,height:h,fill:'#7fb8e3',stroke:'#1565c0','stroke-width':.6}));
+    });
+    /* Temperaturlinie */
+    var pts=s.t.map(function(t,i){return (L+i*bw+bw/2).toFixed(1)+','+y(t).toFixed(1)}).join(' ');
+    svg.appendChild(el('polyline',{points:pts,fill:'none',stroke:'#c62828','stroke-width':2}));
+    s.t.forEach(function(t,i){svg.appendChild(el('circle',{cx:L+i*bw+bw/2,cy:y(t),r:1.8,fill:'#c62828'}))});
+    /* Monate */
+    MON.forEach(function(m,i){svg.appendChild(el('text',{x:L+i*bw+bw/2,y:H-8,'text-anchor':'middle','font-size':9,fill:'#333'},m))});
+    return svg;
+  }
+  var host=document.getElementById('diagramme');
+  ST.forEach(function(s,idx){
+    var d=document.createElement('div');d.className='kd';
+    var tJ=s.tText||('≈ '+fmt(sum(s.t)/12,1)), nJ=s.nText||('≈ '+Math.round(sum(s.n)));
+    var kopf=document.createElement('div');kopf.className='unter';
+    kopf.innerHTML='<b>'+String.fromCharCode(65+idx)+' '+s.name+'</b><br>'+s.pos+'<br>T = '+tJ+' °C &nbsp; N = '+nJ+' mm';
+    d.appendChild(kopf);d.appendChild(kd(s));
+    host.appendChild(d);
+  });
+
+  /* ---------- Vergleich M5 ---------- */
+  (function(){
+    var svg=document.getElementById('vergleich');
+    var L=44,R=130,T=14,B=26,W=560,H=280,pw=W-L-R,ph=H-T-B,tmin=-10,tmax=25;
+    function x(i){return L+pw*(i+.5)/12}
+    function y(t){return T+ph*(tmax-t)/(tmax-tmin)}
+    for(var i=0;i<12;i+=2)svg.appendChild(el('rect',{x:L+pw*i/12,y:T,width:pw/12,height:ph,fill:'#eef1f3'}));
+    for(var t=tmin;t<=tmax;t+=5){
+      svg.appendChild(el('line',{x1:L,x2:L+pw,y1:y(t),y2:y(t),stroke:t===0?'#555':'#d5dde2','stroke-width':t===0?1:.6}));
+      svg.appendChild(el('text',{x:L-5,y:y(t)+3,'text-anchor':'end','font-size':10,fill:'#333'},String(t)));
+    }
+    svg.appendChild(el('text',{x:L-5,y:T-3,'text-anchor':'end','font-size':10,fill:'#333'},'°C'));
+    svg.appendChild(el('rect',{x:L,y:T,width:pw,height:ph,fill:'none',stroke:'#9fb0bb'}));
+    MON.forEach(function(m,i){svg.appendChild(el('text',{x:x(i),y:H-9,'text-anchor':'middle','font-size':11,fill:'#333'},m))});
+    var V=[
+      {n:'Valentia (IRL)',c:'#2e7d32',t:[7.0,7.0,8.0,9.5,12.0,14.5,16.0,16.0,14.5,12.0,9.0,7.5],p:'52° N / 10° W'},
+      {n:'Emden (D)',c:'#1565c0',t:ST[1].t,p:ST[1].pos},
+      {n:'Krakau (PL)',c:'#ef6c00',t:[-2.0,-0.5,3.5,9.0,14.0,17.5,19.5,19.0,14.5,9.5,4.0,-0.5],p:'50° N / 20° O'},
+      {n:'Charkiw (UA)',c:'#c62828',t:ST[2].t,p:ST[2].pos}
+    ];
+    V.forEach(function(v,k){
+      svg.appendChild(el('polyline',{points:v.t.map(function(t,i){return x(i).toFixed(1)+','+y(t).toFixed(1)}).join(' '),fill:'none',stroke:v.c,'stroke-width':2.2}));
+      var ly=T+20+k*20;
+      svg.appendChild(el('line',{x1:L+pw+14,x2:L+pw+36,y1:ly,y2:ly,stroke:v.c,'stroke-width':3}));
+      svg.appendChild(el('text',{x:L+pw+42,y:ly+4,'font-size':11,fill:'#222'},v.n));
+    });
+    var tb=document.getElementById('amplitude');
+    V.forEach(function(v){
+      var mn=Math.min.apply(null,v.t),mx=Math.max.apply(null,v.t);
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td class="z">'+v.n+'</td><td>'+v.p+'</td><td>'+fmt(mn,1)+'</td><td>'+fmt(mx,1)+'</td><td>'+fmt(mx-mn,1)+'</td>';
+      tb.appendChild(tr);
+    });
+  })();
+
+  /* ---------- Weltkarte K1 (schematisch) ---------- */
+  (function(){
+    var svg=document.getElementById('weltkarte');
+    var X0=-180,Y0=84,S=2.5;
+    function px(lo){return (lo-X0)*S}
+    function py(la){return (Y0-la)*S}
+    function P(poly){return poly.map(function(p){return px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)}).join(' ')}
+    var LAND={
+      na:[[-168,66],[-162,70],[-141,70],[-125,70],[-95,72],[-82,69],[-85,64],[-93,59],[-82,55],[-79,52],[-78,62],[-70,60],[-62,58],[-56,52],[-66,45],[-70,42],[-76,37],[-81,31],[-80,26],[-83,29],[-90,30],[-97,27],[-97,22],[-95,19],[-91,19],[-90,21],[-87,21],[-88,16],[-84,15],[-83,10],[-79,9],[-77,8],[-80,7],[-84,9],[-87,13],[-92,15],[-97,16],[-105,20],[-110,24],[-115,30],[-117,32],[-121,35],[-124,40],[-124,47],[-130,55],[-140,60],[-150,60],[-158,57],[-165,55],[-160,59],[-166,62]],
+      gl:[[-72,78],[-60,82],[-30,83],[-20,76],[-22,70],[-40,65],[-44,60],[-52,64],[-55,70]],
+      sa:[[-77,8],[-72,12],[-62,10],[-52,5],[-50,0],[-44,-2],[-35,-5],[-39,-13],[-41,-22],[-48,-26],[-53,-34],[-58,-38],[-65,-41],[-66,-47],[-69,-52],[-68,-55],[-74,-52],[-74,-42],[-71,-30],[-70,-18],[-76,-14],[-81,-6],[-80,-2],[-78,2]],
+      ea:[[-9,43],[-4.5,48],[2,51],[8,54],[8,57],[11,58],[5,59],[5.5,62],[15,68],[20,70],[28,71],[41,67],[44,68],[60,69],[68,72],[80,73],[100,77],[113,74],[130,72],[142,72],[160,70],[172,69.5],[180,68.5],[180,65],[170,60],[163,58],[160,53],[156,51],[156,58],[143,59],[135,54],[141,52],[140,47],[132,43],[129,40],[128,35],[126,38],[125,40],[122,40],[118,38],[122,36],[120,32],[122,30],[120,25],[115,22],[110,21],[108,18],[109,12],[105,9],[102,12],[100,13],[99,9],[103,1],[100,3],[98,8],[98,16],[94,17],[92,22],[88,22],[86,20],[80,15],[78,8],[76,10],[73,17],[72,21],[68,23],[66,25],[57,25.5],[56.5,27],[51,28],[48,30],[50,26],[56,26],[59,22],[55,17],[52,16],[43,13],[39,21],[35,28],[34,31],[36,35],[30,36.5],[27,37],[26,40],[23,40],[24,38],[22,37],[21,39],[19,41],[18,40],[16,38],[14,42],[12.5,44],[13.5,45.5],[12,45],[9,44.5],[8,44],[3,43],[0,39.5],[-1,37],[-5.5,36],[-9,37]],
+      af:[[-17,21],[-16,28],[-10,30],[-6,35.8],[10,37],[11,33],[20,31],[25,32],[32,31],[34,28],[37,22],[39,15],[43,12],[51,12],[49,6],[41,-3],[40,-10],[40,-15],[35,-22],[33,-26],[32,-29],[27,-33.5],[20,-35],[18,-32],[14,-23],[12,-17],[13,-9],[9,-1],[9,4],[4,6],[-4,5],[-8,4.5],[-13,8],[-17,14]],
+      au:[[114,-22],[122,-18],[129,-15],[136,-12],[141,-12],[142,-18],[146,-19],[153,-26],[151,-34],[146,-39],[140,-38],[135,-34],[131,-31.5],[124,-33],[115,-34],[113,-26]],
+      uk:[[-5,50],[1,51],[2,53],[-2,57],[-3,59],[-6,58],[-5,55],[-3,54],[-5,52]],
+      ie:[[-10,52],[-6,52],[-6,55],[-10,54]],
+      is:[[-24,65],[-14,64.5],[-14,66],[-22,66.5]],
+      jp:[[130,32],[135,34],[140,35],[142,39],[142,43],[145,44],[141,45.5],[140,42],[139,38],[136,36],[132,35]],
+      mg:[[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],
+      su:[[95,5],[98,4],[106,-5],[104,-6],[99,0]],
+      bo:[[109,1],[117,7],[119,1],[116,-4],[110,-3]],
+      ng:[[131,-1],[141,-2.5],[150,-10],[141,-9],[137,-5]],
+      nz1:[[172,-34],[178,-38],[175,-41],[172,-41]],
+      nz2:[[172,-41],[174,-42],[170,-46],[167,-46]]
+    };
+    var DRY=[
+      [[-17,17],[-16,24],[-10,30],[-2,33],[10,33],[20,31],[32,31],[37,30],[44,31],[48,30],[56,26.5],[59,22],[52,16],[43,13],[39,20],[35,24],[33,17],[25,15],[10,14],[0,15],[-10,15]],
+      [[52,43],[60,45],[70,44],[80,45],[90,44],[100,43],[110,43],[112,40],[100,38],[90,37],[80,37],[72,37],[62,37],[54,37]],
+      [[114,-22],[122,-20],[135,-22],[140,-26],[140,-31],[131,-31],[124,-31],[116,-26]],
+      [[12,-17],[18,-18],[25,-22],[22,-28],[18,-32],[14,-26]],
+      [[-71,-18],[-68,-20],[-67,-28],[-68,-40],[-70,-46],[-66,-48],[-65,-38],[-69,-30],[-71,-24]],
+      [[-117,33],[-112,38],[-105,40],[-103,34],[-106,30],[-111,31],[-115,32]]
+    ];
+    var SEAS=[
+      [[10,55],[12,54.5],[20,55],[21,57],[24,59.5],[30,60],[24,60],[21,60.5],[21.5,63],[25,65.5],[22,65.7],[18,62],[17,59],[16,56.5],[13,55.5],[12,56]],
+      [[28,42],[28,45],[33,46],[37,47],[40,45],[41.5,41.5],[35,42],[31,41]],
+      [[47,45],[51,47],[53,45],[53,40],[54,37],[50,37],[49,40],[47,43]]
+    ];
+    function add(tag,attrs){var e=el(tag,attrs);svg.appendChild(e);return e}
+    /* Ozean */
+    add('rect',{x:0,y:-4,width:900,height:365,fill:'#eaf4fb'});
+    /* Marker (Pfeilspitzen) */
+    var defs=add('defs',{});
+    var cp=el('clipPath',{id:'landclip'});
+    Object.keys(LAND).forEach(function(k){cp.appendChild(el('polygon',{points:P(LAND[k])}))});
+    defs.appendChild(cp);
+    [['warm','#c62828'],['kalt','#1565c0']].forEach(function(m){
+      var mk=el('marker',{id:'pf-'+m[0],viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
+      mk.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z',fill:m[1]}));
+      defs.appendChild(mk);
+    });
+    /* Breitenbänder (Idealmodell), auf Land beschnitten */
+    var g=add('g',{'clip-path':'url(#landclip)'});
+    var BANDS=[[84,70,'#cfe8f7'],[70,60,'#8ec3e6'],[60,35,'#a678c0'],[35,20,'#c8935a'],[20,-20,'#e57373'],[-20,-35,'#c8935a'],[-35,-58,'#a678c0']];
+    BANDS.forEach(function(b){
+      g.appendChild(el('rect',{x:0,y:py(b[0]),width:900,height:py(b[1])-py(b[0]),fill:b[2],opacity:.55}));
+    });
+    DRY.forEach(function(d){g.appendChild(el('polygon',{points:P(d),fill:'#f6e27a',stroke:'#b59a00','stroke-width':.8,opacity:.95}))});
+    /* Küstenlinien */
+    Object.keys(LAND).forEach(function(k){add('polygon',{points:P(LAND[k]),fill:'none',stroke:'#4b5f6b','stroke-width':.8})});
+    SEAS.forEach(function(s){add('polygon',{points:P(s),fill:'#eaf4fb',stroke:'#4b5f6b','stroke-width':.6})});
+    /* Breitenkreise */
+    [[0,'Äquator'],[23.5,'Wendekreis des Krebses'],[-23.5,'Wendekreis des Steinbocks'],[66.5,'Nördlicher Polarkreis']].forEach(function(l){
+      add('line',{x1:0,x2:900,y1:py(l[0]),y2:py(l[0]),stroke:'#37474f','stroke-width':.8,'stroke-dasharray':'5 3'});
+      add('text',{x:4,y:py(l[0])-2,'font-size':8.5,fill:'#263238'},l[1]);
+    });
+    /* Meeresströmungen */
+    function cur(pts,typ,label,lx,ly){
+      add('polyline',{points:P(pts),fill:'none',stroke:typ==='warm'?'#c62828':'#1565c0','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round','marker-end':'url(#pf-'+typ+')'});
+      add('text',{x:px(lx),y:py(ly),'font-size':8.5,'font-style':'italic',fill:typ==='warm'?'#8e1b1b':'#0d47a1'},label);
+    }
+    cur([[-72,26],[-55,38],[-35,47],[-10,56],[8,64]],'warm','Nordatlantikstrom',-52,40);
+    cur([[-52,62],[-54,54],[-62,46]],'kalt','Labradorstrom',-50,58);
+    cur([[-76,-38],[-77,-26],[-78,-14],[-84,-4]],'kalt','Humboldtstrom',-100,-22);
+    cur([[8,-34],[4,-24],[2,-14],[-2,-6]],'kalt','Benguelastrom',-24,-26);
+    cur([[-128,50],[-128,40],[-124,31],[-118,24]],'kalt','Kalifornienstrom',-168,38);
+    /* Stationen A–F */
+    var POS=[[20.8,69],[7.2,53.4],[36.2,50],[12.5,41.9],[-60,-3.1],[-1.5,12.4]];
+    POS.forEach(function(p,i){
+      add('circle',{cx:px(p[0]),cy:py(p[1]),r:7,fill:'#fff',stroke:'#1d252b','stroke-width':1.3});
+      add('text',{x:px(p[0]),y:py(p[1])+3.2,'text-anchor':'middle','font-size':9,'font-weight':700,fill:'#1d252b'},String.fromCharCode(65+i));
+    });
+    /* Rahmen + Gradnetz-Beschriftung */
+    add('rect',{x:0,y:-4,width:900,height:365,fill:'none',stroke:'#78909c'});
+    [-120,-60,0,60,120].forEach(function(lo){
+      add('line',{x1:px(lo),x2:px(lo),y1:py(84),y2:py(84)+4,stroke:'#78909c'});
+      add('text',{x:px(lo),y:py(-58)-3,'text-anchor':'middle','font-size':8,fill:'#37474f'},(lo<0?Math.abs(lo)+'° W':(lo>0?lo+'° O':'0°')));
+    });
+  })();
+
+  /* ---------- automatisches Speichern (localStorage) ---------- */
+  var KEY='geo12eA_klima_vegetationszonen_';
+  var felder=document.querySelectorAll('[data-save]');
+  function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  Array.prototype.forEach.call(felder,function(f,i){
+    var k=KEY+i, v=safeGet(k);
+    if(v!==null)f.value=v;
+    f.addEventListener('input',function(){safeSet(k,f.value)});
+  });
+
+  /* Lehrkraftansicht per #loesung */
+  function lk(){document.body.classList.toggle('lk',location.hash==='#loesung')}
+  window.addEventListener('hashchange',lk);lk();
+})();
+</script>
+</body>
+</html>

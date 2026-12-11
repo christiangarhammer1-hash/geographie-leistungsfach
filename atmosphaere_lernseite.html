@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Sprung durch die Stockwerke der Luft – Aufbau und Zusammensetzung der Atmosphäre</title>
+<style>
+:root{
+  --paper:#F2F4F1; --white:#FFFFFF; --ink:#16283A; --muted:#566775; --grid:#CDD6D2;
+  --sky:#2E6DA4; --sky-soft:#E3EDF6; --temp:#C8372D; --ozone:#6E4FB0; --press:#1F7A78;
+  --ok:#2F7D4F; --ok-soft:#E4F2E8; --bad:#B3261E; --bad-soft:#F8E5E3; --hl:#FFE98A;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+sub{font-size:.72em}
+
+/* Höhen-Leiste links */
+.rail{position:fixed;left:0;top:0;bottom:0;width:176px;padding:28px 0 28px 22px;border-right:1px solid var(--grid);background:var(--paper);z-index:5}
+.rail-inner{position:relative;height:calc(100% - 70px);margin-top:36px}
+.rail-line{position:absolute;left:38px;top:0;bottom:0;width:2px;background:linear-gradient(#1c3350,#5b8fc4 55%,#b9d3e6)}
+.rail-top{position:absolute;left:0;top:-30px;font-size:.78rem;color:var(--muted)}
+.rail-bottom{position:absolute;left:0;bottom:-26px;font-size:.78rem;color:var(--muted)}
+.rail-marker{position:absolute;left:24px;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--white);border:2px solid var(--temp);display:grid;place-items:center;font-size:.62rem;font-weight:700;color:var(--temp);font-variant-numeric:tabular-nums;transition:top .08s linear}
+.rail-link{position:absolute;left:0;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:.84rem;line-height:1.2;transform:translateY(-50%);padding:2px 6px 2px 0}
+.rail-link .dot{width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--muted);margin-left:33px;flex:none}
+.rail-link:hover,.rail-link.active{color:var(--ink)}
+.rail-link.active .dot{background:var(--sky);border-color:var(--sky)}
+.topbar{display:none}
+
+main{margin-left:176px;padding:0 40px 120px}
+.wrap{max-width:780px;margin:0 auto}
+
+/* Kopf */
+header.hero{padding:56px 0 28px;border-bottom:1px solid var(--grid)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+.hero .sub{font-size:1.05rem;color:var(--muted);max-width:62ch;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+.meta label{display:flex;flex-direction:column;font-size:.82rem;color:var(--muted);gap:4px}
+.meta input{font:inherit;font-size:1rem;padding:7px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--white);color:var(--ink);min-width:200px}
+.savestate{font-size:.8rem;color:var(--muted);margin-left:auto}
+
+.drop{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin:30px 0 8px}
+.drop .big{font-family:var(--serif);font-size:4.4rem;line-height:.9;color:var(--temp);font-variant-numeric:lining-nums}
+.drop .big small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-top:6px}
+.drop p{margin:0 0 10px}
+
+/* Stationen */
+section.station{padding:54px 0 10px;border-bottom:1px solid var(--grid)}
+.station h2{font-family:var(--serif);font-weight:600;font-size:1.85rem;line-height:1.15;margin:0 0 6px;display:flex;gap:14px;align-items:baseline}
+.station h2 .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--white);font:600 1.05rem/38px var(--sans);text-align:center;transform:translateY(-4px)}
+.station .lead{color:var(--muted);margin:0 0 22px;max-width:64ch}
+h3{font-family:var(--serif);font-size:1.25rem;margin:28px 0 8px}
+p{max-width:70ch}
+
+/* Aufgaben */
+.task{background:var(--white);border:1px solid var(--grid);border-left:4px solid var(--sky);border-radius:4px;padding:18px 20px 16px;margin:22px 0;break-inside:avoid}
+.task.ext{border-left-color:var(--ozone)}
+.task-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.task-head strong{font-size:1rem}
+.op{font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--sky-soft);color:var(--sky);cursor:help;border:1px solid #c5d8ea}
+.lvl{font-size:.78rem;padding:1px 8px;border-radius:10px;border:1px solid var(--grid);color:var(--muted)}
+.task.ext .lvl{color:var(--ozone);border-color:#cfc3e8;background:#F1ECFA}
+.task p{margin:0 0 10px}
+textarea,.task input[type=text],.task input[type=number]{font:inherit;font-size:.98rem;color:var(--ink);background:#FBFCFB;border:1px solid var(--grid);border-radius:4px;padding:8px 10px}
+textarea{width:100%;min-height:92px;resize:vertical;display:block;line-height:1.5}
+textarea::placeholder,input::placeholder{color:#8a98a3}
+select{font:inherit;font-size:.95rem;padding:6px 8px;border:1px solid var(--grid);border-radius:4px;background:var(--white);color:var(--ink);max-width:100%}
+.fieldlabel{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+.btn{font:inherit;font-size:.92rem;padding:7px 14px;border-radius:4px;border:1px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--sky-soft)}
+.btn.primary{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn.primary:hover{background:#245a89}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.fb{font-size:.92rem;margin-top:10px;padding:8px 12px;border-radius:4px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#1f5a37}
+.fb.bad{background:var(--bad-soft);color:#8a1c16}
+.fb.info{background:var(--sky-soft);color:#1f4c75}
+.is-ok{border-color:var(--ok)!important;box-shadow:0 0 0 2px var(--ok-soft)}
+.is-bad{border-color:var(--bad)!important;box-shadow:0 0 0 2px var(--bad-soft)}
+
+details.hint{margin:10px 0 0;border-top:1px dashed var(--grid);padding-top:8px}
+details.hint summary{cursor:pointer;color:var(--sky);font-size:.9rem;font-weight:600}
+details.hint[open] summary{margin-bottom:6px}
+details.hint div{font-size:.93rem;color:#2c3e4f;background:#F6F8FA;border-radius:4px;padding:8px 12px}
+.solution{display:none;margin-top:12px;padding:12px 14px;background:#F6F8FA;border:1px solid var(--grid);border-radius:4px;font-size:.93rem}
+.solution.show{display:block}
+
+/* Explorer */
+.explorer{background:var(--white);border:1px solid var(--grid);border-radius:6px;padding:16px;margin:18px 0}
+.ex-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+.ex-svg{width:100%;height:auto;display:block;touch-action:none;cursor:ns-resize;user-select:none}
+.readout{font-variant-numeric:tabular-nums}
+.readout .layer{font-family:var(--serif);font-size:1.35rem;line-height:1.2;margin:0 0 10px}
+.readout dl{margin:0;display:grid;grid-template-columns:1fr;gap:8px}
+.readout dt{font-size:.78rem;color:var(--muted)}
+.readout dd{margin:0;font-size:1.12rem;font-weight:600}
+.readout .t{color:var(--temp)} .readout .p{color:var(--press)} .readout .o{color:var(--ozone)}
+.ex-controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px;font-size:.9rem}
+.ex-controls input[type=range]{width:min(360px,100%)}
+.seg{display:inline-flex;border:1px solid var(--grid);border-radius:4px;overflow:hidden}
+.seg label{padding:5px 10px;cursor:pointer;font-size:.85rem}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{font-weight:700;color:var(--sky)}
+.seg label:has(input:checked){background:var(--sky-soft)}
+.seg input:focus-visible+span{outline:2px solid var(--sky);outline-offset:3px}
+.caption{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+.inputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
+.inputs-grid label{font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.inputs-grid input{width:100%}
+
+/* Tabellen */
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--white)}
+th,td{border:1px solid var(--grid);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#EEF2F0;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-x{overflow-x:auto}
+.ktab textarea{min-height:70px;font-size:.9rem;padding:6px 8px}
+.ktab td:first-child{font-weight:600;white-space:nowrap}
+
+/* Markieren */
+.markable .s{border-radius:2px;transition:background-color .15s}
+body.markmode .markable .s{cursor:pointer}
+body.markmode .markable .s:hover{background:#FFF6CC}
+.markable .s.hl{background:var(--hl)}
+.markbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:6px 0 4px}
+.btn.toggle[aria-pressed=true]{background:var(--hl);border-color:#c9a800}
+
+/* Tropopause */
+.tropo{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:center;background:var(--white);border:1px solid var(--grid);border-radius:6px;padding:14px 16px;margin:16px 0}
+.tropo svg{width:100%;height:auto;display:block}
+
+/* Raster */
+.gridwrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start;background:var(--white);border:1px solid var(--grid);border-radius:6px;padding:16px;margin:16px 0}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;aspect-ratio:1}
+.cells span{border-radius:2px;background:#E7ECEA}
+.legend{list-style:none;padding:0;margin:8px 0;font-size:.9rem}
+.legend li{display:flex;gap:8px;align-items:center;margin:4px 0}
+.legend i{width:14px;height:14px;border-radius:2px;flex:none}
+
+/* Fehleranalyse */
+.errtext{background:var(--white);border:1px solid var(--grid);border-radius:4px;padding:14px 16px;line-height:1.9;font-family:var(--serif);font-size:1.05rem}
+.errtext .e{cursor:pointer;border-bottom:1px dotted #9aa8b3;padding:1px 0}
+.errtext .e.sel{background:var(--bad-soft);border-bottom:2px solid var(--bad)}
+.errtext .e.r-ok{box-shadow:inset 0 -3px 0 var(--ok)}
+.errtext .e.r-miss{box-shadow:inset 0 -3px 0 #E0A100}
+
+/* Quiz */
+.q{background:var(--white);border:1px solid var(--grid);border-radius:4px;padding:14px 18px;margin:14px 0;break-inside:avoid}
+.q p{font-weight:600;margin:0 0 8px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:5px 6px;border-radius:4px;cursor:pointer}
+.q label:hover{background:#F4F7F9}
+.q input{margin-top:5px}
+.q label.right{background:var(--ok-soft)}
+.q label.wrong{background:var(--bad-soft)}
+.q .expl{display:none;font-size:.9rem;color:#2c3e4f;margin-top:8px;padding-left:6px;border-left:3px solid var(--grid)}
+.q.done .expl{display:block}
+
+/* Selbsteinschätzung */
+.self td:not(:first-child),.self th:not(:first-child){text-align:center;width:88px}
+.self input{width:18px;height:18px}
+
+.sources{font-size:.85rem;color:var(--muted)}
+details.teacher{background:var(--white);border:1px solid var(--grid);border-radius:4px;padding:10px 16px;margin:18px 0}
+details.teacher summary{cursor:pointer;font-weight:600}
+
+.printbtn{position:fixed;right:16px;bottom:16px;z-index:20;font:inherit;font-size:.82rem;padding:6px 12px;border-radius:4px;border:1px solid var(--grid);background:rgba(255,255,255,.92);color:var(--muted);cursor:pointer;box-shadow:0 1px 3px rgba(22,40,58,.12)}
+.printbtn:hover{color:var(--ink);border-color:var(--muted)}
+.print-only{display:none}
+
+@media (max-width:980px){
+  .rail{display:none}
+  main{margin-left:0;padding:0 18px 100px}
+  .topbar{display:block;position:sticky;top:0;height:4px;background:var(--grid);z-index:6}
+  .topbar i{display:block;height:100%;width:0;background:var(--temp)}
+}
+@media (max-width:680px){
+  .ex-grid,.tropo,.gridwrap{grid-template-columns:1fr}
+  .readout dl{grid-template-columns:1fr 1fr}
+  .drop{grid-template-columns:1fr}
+  .station h2{font-size:1.5rem}
+}
+
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.45}
+  .rail,.topbar,.printbtn,.no-print,.markbar,details.hint,.row .btn,.ex-controls,.savestate{display:none!important}
+  main{margin:0;padding:0}
+  .wrap{max-width:none}
+  header.hero{padding-top:0}
+  .print-only{display:block}
+  section.station{padding-top:16px;break-before:auto}
+  .task,.explorer,.tropo,.gridwrap,.q,table,.errtext{break-inside:avoid;box-shadow:none}
+  textarea{overflow:hidden;resize:none;background:#fff;min-height:0}
+  .markable .s.hl{background:#FFE98A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fb.show,.q label.right,.q label.wrong,.cells span,.legend i,.op{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" aria-hidden="true"><i id="topbarFill"></i></div>
+
+<nav class="rail" aria-label="Lernpfad">
+  <div class="rail-inner" id="railInner">
+    <span class="rail-top">39 km – Absprung</span>
+    <div class="rail-line"></div>
+    <div class="rail-marker" id="railMarker" aria-hidden="true">39</div>
+    <span class="rail-bottom">0 km – Landung</span>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <h1>Der Sprung durch die Stockwerke der Luft</h1>
+  <p class="sub">Struktur und Zusammensetzung der unteren Atmosphäre. Ein Lernpfad für Geographie in der Jahrgangsstufe 12 auf erhöhtem Anforderungsniveau (Lernbereich 2: Klima und Klimawandel).</p>
+  <div class="meta">
+    <label>Name<input type="text" id="name" autocomplete="name" placeholder="Vor- und Nachname"></label>
+    <label>Kurs<input type="text" id="kurs" placeholder="z. B. 12 Geo LF"></label>
+    <label>Datum<input type="date" id="datum"></label>
+    <span class="savestate" id="saveState" aria-live="polite">Eingaben werden auf diesem Gerät automatisch gespeichert.</span>
+  </div>
+
+  <div class="drop">
+    <div class="big">39 km<small>Absprunghöhe, 14. Oktober 2012</small></div>
+    <div>
+      <p>Felix Baumgartner steigt in einer Kapsel unter einem Heliumballon auf und springt aus rund 39 km Höhe. Im freien Fall erreicht er über 1300 km/h und durchbricht als erster Mensch ohne Fahrzeug die Schallmauer. Nach gut vier Minuten öffnet er seinen Fallschirm.</p>
+      <p>Auf dem Weg nach unten durchquert er zwei Stockwerke der Atmosphäre, die sich völlig unterschiedlich verhalten. Genau diese untere Atmosphäre untersuchen Sie auf dieser Seite.</p>
+    </div>
+  </div>
+  <p class="caption">Leitfrage: Wie ist die untere Atmosphäre aufgebaut und woraus besteht sie? Am Ende können Sie den Stockwerkbau der Atmosphäre beschreiben, den Temperaturverlauf begründen und die Zusammensetzung der Luft einordnen.</p>
+</header>
+
+<!-- STATION 1 -->
+<section class="station" id="s1" data-label="Einstieg">
+  <h2><span class="num">1</span>Einstieg: Was musste Baumgartner bedenken?</h2>
+  <p class="lead">Erst allein denken, dann austauschen. Ihre Vermutungen prüfen Sie in Station 2.</p>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 1</strong><span class="op" data-op="nennen">nennen</span><span class="lvl">Think – Pair – Share</span></div>
+    <p><b>Think (3 Min.):</b> Nennen Sie Bedingungen in rund 39 km Höhe, auf die bei dem Rekordsprung geachtet werden musste. Notieren Sie auch, welche Ausrüstung Baumgartner dafür vermutlich brauchte.</p>
+    <textarea id="a1_think" placeholder="Meine Vermutungen …"></textarea>
+    <label class="fieldlabel" for="a1_pair"><b>Pair (3 Min.):</b> Was hat Ihre Partnerin oder Ihr Partner ergänzt?</label>
+    <textarea id="a1_pair" placeholder="Ergänzungen aus dem Partnergespräch …"></textarea>
+    <details class="hint"><summary>Tipp</summary><div>Denken Sie an vier Größen: Temperatur, Luftdruck, Sauerstoff und Strahlung. Und: Wie schnell kann man in sehr dünner Luft fallen?</div></details>
+  </div>
+</section>
+
+<!-- STATION 2 -->
+<section class="station" id="s2" data-label="Höhenprofil">
+  <h2><span class="num">2</span>Das Höhenprofil der Atmosphäre</h2>
+  <p class="lead">Ziehen Sie die Sonde im Diagramm nach oben oder unten oder nutzen Sie den Regler. Mit „Sprung abspielen“ fallen Sie im Zeitraffer mit Baumgartner nach unten.</p>
+
+  <div class="explorer">
+    <div class="ex-grid">
+      <svg class="ex-svg" id="exSvg" viewBox="0 0 640 520" role="img" aria-label="Höhenprofil von Temperatur, Luftdruck und Ozongehalt"></svg>
+      <div class="readout" aria-live="polite">
+        <p class="layer" id="roLayer">Troposphäre</p>
+        <dl>
+          <div><dt>Höhe</dt><dd id="roH">–</dd></div>
+          <div><dt>Temperatur</dt><dd class="t" id="roT">–</dd></div>
+          <div><dt>Luftdruck</dt><dd class="p" id="roP">–</dd></div>
+          <div><dt>Luftmasse unterhalb</dt><dd id="roM">–</dd></div>
+          <div><dt>Ozongehalt</dt><dd class="o" id="roO">–</dd></div>
+          <div><dt>Schallgeschwindigkeit</dt><dd id="roC">–</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="ex-controls">
+      <label for="alt">Höhe</label>
+      <input type="range" id="alt" min="0" max="100" step="0.1" value="39">
+      <span class="seg" role="radiogroup" aria-label="Maßstab">
+        <label><input type="radio" name="scale" value="50" checked><span>0–50 km</span></label>
+        <label><input type="radio" name="scale" value="100"><span>0–100 km</span></label>
+      </span>
+      <button class="btn primary" id="jumpBtn" type="button">Sprung abspielen</button>
+    </div>
+    <p class="caption">Modell einer mittleren Standardatmosphäre (mittlere Breiten, vereinfacht). Die Grenzen der Schichten schwanken mit Breitenlage und Jahreszeit.</p>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 2</strong><span class="op" data-op="beschreiben">beschreiben</span><span class="lvl">Basis</span></div>
+    <p>Beschreiben Sie, wie sich Temperatur, Luftdruck und Ozongehalt zwischen 0 und 50 km Höhe verändern. Nutzen Sie genaue Höhenangaben.</p>
+    <textarea id="a2" placeholder="Die Temperatur nimmt vom Boden bis etwa … km …"></textarea>
+    <details class="hint"><summary>Tipp 1</summary><div>Gehen Sie Schicht für Schicht vor und achten Sie auf die Stellen, an denen die rote Kurve die Richtung wechselt.</div></details>
+    <details class="hint"><summary>Tipp 2: Satzanfänge</summary><div>„Bis in etwa 12 km Höhe …“ – „Oberhalb der Tropopause bleibt die Temperatur zunächst …, bevor sie …“ – „Der Luftdruck nimmt nicht gleichmäßig, sondern … ab: Bereits in 5,5 km Höhe …“ – „Das Maximum des Ozongehalts liegt …“</div></details>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 3</strong><span class="op" data-op="ermitteln">ermitteln</span><span class="lvl">Basis</span></div>
+    <p>Spielen Sie den Sprung ab oder stellen Sie die Höhen von Hand ein. Ermitteln Sie die Werte aus dem Modell.</p>
+    <div class="inputs-grid">
+      <label>Temperatur beim Absprung (°C)<input type="number" step="any" id="a3_t"></label>
+      <label>Tiefste Temperatur während des Falls (°C)<input type="number" step="any" id="a3_min"></label>
+      <label>Luftdruck beim Absprung (hPa)<input type="number" step="any" id="a3_p"></label>
+      <label>Luftmasse unterhalb des Absprungpunkts (%)<input type="number" step="any" id="a3_m"></label>
+    </div>
+    <div class="row"><button class="btn" type="button" id="a3_check">Werte prüfen</button></div>
+    <div class="fb" id="a3_fb"></div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 4</strong><span class="op" data-op="erläutern">erläutern</span><span class="lvl">Basis</span></div>
+    <p>Überprüfen Sie Ihre Vermutungen aus Aufgabe 1 und erläutern Sie mithilfe Ihrer Werte, warum Baumgartner einen Druckanzug mit Sauerstoffversorgung, eine Heizung im Visier und einen UV-Schutz brauchte.</p>
+    <textarea id="a4" placeholder="Beim Absprung herrschte ein Luftdruck von nur …, deshalb …"></textarea>
+    <details class="hint"><summary>Tipp</summary><div>Stellen Sie die Sonde auf etwa 19 km: Unterhalb von rund 63 hPa siedet Körperflüssigkeit bei Körpertemperatur (Armstrong-Grenze). Ohne Druckanzug wäre ein Aufenthalt darüber tödlich.</div></details>
+  </div>
+
+  <div class="task ext">
+    <div class="task-head"><strong>Aufgabe 5</strong><span class="op" data-op="erklären">erklären</span><span class="lvl">Erweiterung</span></div>
+    <p>Erklären Sie, warum Baumgartner die Schallmauer bereits bei rund 1100 km/h durchbrechen konnte, obwohl am Boden dafür etwa 1225 km/h nötig sind. Beziehen Sie die Anzeige „Schallgeschwindigkeit“ und die geringe Luftdichte ein.</p>
+    <textarea id="a5" placeholder="Die Schallgeschwindigkeit hängt von der Lufttemperatur ab …"></textarea>
+  </div>
+</section>
+
+<!-- STATION 3 -->
+<section class="station" id="s3" data-label="Stockwerkbau">
+  <h2><span class="num">3</span>Der Stockwerkbau der Atmosphäre</h2>
+  <p class="lead">Die Atmosphäre wird nach dem Temperaturverlauf in Schichten gegliedert. Lesen Sie den Text und markieren Sie die Aussagen, die Sie für zentral halten.</p>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 6</strong><span class="op" data-op="zuordnen">zuordnen</span><span class="lvl">Basis</span></div>
+    <p>Bringen Sie die Schichten der Atmosphäre in die richtige Reihenfolge, indem Sie die fehlenden Angaben ergänzen (mittlere Breiten).</p>
+    <div class="scroll-x">
+    <table id="orderTable">
+      <thead><tr><th>Höhe</th><th>Schicht bzw. Grenze</th></tr></thead>
+      <tbody>
+        <tr><td>bis 400 km und darüber</td><td><select id="o6" data-correct="Thermosphäre"></select></td></tr>
+        <tr><td>bei 80 km</td><td>Mesopause</td></tr>
+        <tr><td>bis 80 km</td><td><select id="o5" data-correct="Mesosphäre"></select></td></tr>
+        <tr><td>bei 50 km</td><td>Stratopause</td></tr>
+        <tr><td>bis 50 km</td><td><select id="o3" data-correct="Stratosphäre"></select></td></tr>
+        <tr><td>bei 12 km</td><td><select id="o2" data-correct="Tropopause"></select></td></tr>
+        <tr><td>bis 12 km</td><td><select id="o1" data-correct="Troposphäre"></select></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="row"><button class="btn" type="button" id="order_check">Zuordnung prüfen</button></div>
+    <div class="fb" id="order_fb"></div>
+  </div>
+
+  <div class="markbar no-print">
+    <button class="btn toggle" type="button" id="markToggle" aria-pressed="false">Markieren einschalten</button>
+    <span>Im Markiermodus markiert ein Klick einen ganzen Satz. Ein zweiter Klick hebt die Markierung auf.</span>
+  </div>
+  <div class="markable" id="text3">
+    <p>Die Atmosphäre gliedert sich nach dem vertikalen Temperaturverlauf in mehrere Stockwerke. Die Grenzen zwischen ihnen heißen Pausen. An ihnen kehrt sich der Temperaturtrend um.</p>
+    <p><b>Troposphäre:</b> Sie reicht in den mittleren Breiten bis etwa 12 km Höhe, über den Tropen bis 16–18 km, über den Polen nur bis rund 8 km. Da die Luft vor allem von der erwärmten Erdoberfläche aus aufgeheizt wird, sinkt die Temperatur im Mittel um etwa 0,65 K pro 100 m. In der Troposphäre befinden sich rund 80 % der Luftmasse und nahezu der gesamte Wasserdampf. Hier spielt sich deshalb das Wettergeschehen ab.</p>
+    <p><b>Tropopause:</b> An ihr endet die Temperaturabnahme. Weil die Temperatur darüber gleich bleibt oder wieder ansteigt, ist die Luft sehr stabil geschichtet. Aufsteigende Luft und damit auch Wolken werden an dieser Sperrschicht gebremst, gut zu erkennen am flachen Amboss großer Gewitterwolken.</p>
+    <p><b>Stratosphäre:</b> Bis etwa 50 km Höhe bleibt es zunächst nahezu gleich kalt, danach steigt die Temperatur bis auf rund 0 °C an. Ursache ist die Ozonschicht, deren höchste Konzentration in etwa 20–25 km Höhe liegt. Ozonmoleküle absorbieren ultraviolette Strahlung der Sonne und wandeln sie in Wärme um. Die Stratosphäre ist sehr trocken, und vertikale Luftbewegungen sind selten.</p>
+    <p><b>Mesosphäre:</b> Zwischen 50 und 80 km nimmt die Temperatur wieder ab, weil hier kaum noch Ozon vorhanden ist. An der Mesopause werden mit rund –90 °C die tiefsten Temperaturen der gesamten Atmosphäre erreicht. In dieser Höhe verglühen die meisten Meteoroide als Sternschnuppen.</p>
+    <p><b>Thermosphäre und Exosphäre:</b> Oberhalb von 80 km absorbieren die wenigen verbliebenen Teilchen energiereiche kurzwellige Sonnenstrahlung, sodass Temperaturen von über 1000 °C auftreten. Wegen der extrem geringen Teilchendichte würde man diese Wärme jedoch nicht spüren. Hier entstehen Polarlichter, und hier kreist die ISS in rund 400 km Höhe. Die Exosphäre bildet schließlich den fließenden Übergang zum Weltall.</p>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 7</strong><span class="op" data-op="darstellen">darstellen</span><span class="lvl">Basis</span></div>
+    <p>Fassen Sie die wesentlichen Kennzahlen und Bedeutungen der Atmosphärenschichten tabellarisch zusammen. Erst wenn Sie die Tabelle weitgehend ausgefüllt haben, können Sie Ihre Lösung mit einem Vorschlag vergleichen.</p>
+    <div class="scroll-x">
+    <table class="ktab">
+      <thead><tr><th>Schicht</th><th>Höhe</th><th>Temperaturverlauf</th><th>Merkmale</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td>Troposphäre</td><td><textarea id="k_tr_h"></textarea></td><td><select id="k_tr_t"><option value="">wählen</option><option>nimmt ab</option><option>erst gleich, dann zunehmend</option><option>nimmt zu</option></select></td><td><textarea id="k_tr_m"></textarea></td><td><textarea id="k_tr_b"></textarea></td></tr>
+        <tr><td>Stratosphäre</td><td><textarea id="k_st_h"></textarea></td><td><select id="k_st_t"><option value="">wählen</option><option>nimmt ab</option><option>erst gleich, dann zunehmend</option><option>nimmt zu</option></select></td><td><textarea id="k_st_m"></textarea></td><td><textarea id="k_st_b"></textarea></td></tr>
+        <tr><td>Mesosphäre</td><td><textarea id="k_me_h"></textarea></td><td><select id="k_me_t"><option value="">wählen</option><option>nimmt ab</option><option>erst gleich, dann zunehmend</option><option>nimmt zu</option></select></td><td><textarea id="k_me_m"></textarea></td><td><textarea id="k_me_b"></textarea></td></tr>
+        <tr><td>Thermosphäre</td><td><textarea id="k_th_h"></textarea></td><td><select id="k_th_t"><option value="">wählen</option><option>nimmt ab</option><option>erst gleich, dann zunehmend</option><option>nimmt zu</option></select></td><td><textarea id="k_th_m"></textarea></td><td><textarea id="k_th_b"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="row"><button class="btn" type="button" id="k_sol_btn" disabled>Mit Lösungsvorschlag vergleichen</button><span class="caption" id="k_sol_hint">Noch zu wenig ausgefüllt.</span></div>
+    <div class="solution" id="k_sol">
+      <table>
+        <thead><tr><th>Schicht</th><th>Höhe</th><th>Temperatur</th><th>Merkmale</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td>Troposphäre</td><td>0 bis ca. 8 km (Pole), 12 km (Mittelbreiten), 16–18 km (Tropen)</td><td>nimmt ab, ca. 0,65 K/100 m, bis ca. –55 °C</td><td>rund 80 % der Luftmasse, fast aller Wasserdampf, starke vertikale Durchmischung</td><td>Lebensraum, Ort des Wettergeschehens</td></tr>
+          <tr><td>Stratosphäre</td><td>bis ca. 50 km</td><td>zunächst etwa gleich, dann Anstieg bis ca. 0 °C</td><td>Ozonschicht (Maximum ca. 20–25 km), sehr trocken, stabile Schichtung</td><td>Schutz vor UV-Strahlung</td></tr>
+          <tr><td>Mesosphäre</td><td>ca. 50–80 km</td><td>nimmt ab bis ca. –90 °C</td><td>kälteste Schicht, kaum Ozon</td><td>Meteoroide verglühen</td></tr>
+          <tr><td>Thermosphäre</td><td>ab ca. 80 km bis mehrere 100 km</td><td>nimmt stark zu, über 1000 °C</td><td>extrem geringe Dichte, Absorption energiereicher Strahlung</td><td>Polarlichter, Umlaufbahn der ISS, Reflexion von Funkwellen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Wie hoch reicht die Troposphäre?</h3>
+  <p>Stellen Sie mit dem Regler unterschiedliche geographische Breiten ein und beobachten Sie die Höhe und die Temperatur der Tropopause.</p>
+  <div class="tropo">
+    <svg id="tropoSvg" viewBox="0 0 420 220" role="img" aria-label="Höhe der Tropopause in Abhängigkeit von der geographischen Breite"></svg>
+    <div class="readout">
+      <dl>
+        <div><dt>Geographische Breite</dt><dd id="trLat">–</dd></div>
+        <div><dt>Höhe der Tropopause</dt><dd id="trH">–</dd></div>
+        <div><dt>Temperatur an der Tropopause</dt><dd class="t" id="trT">–</dd></div>
+      </dl>
+      <input type="range" id="lat" min="0" max="90" step="1" value="50" aria-label="Geographische Breite" style="width:100%;margin-top:12px">
+    </div>
+  </div>
+  <p class="caption">Näherungswerte im Jahresmittel. Nürnberg liegt bei rund 49,5° N.</p>
+
+  <div class="task ext">
+    <div class="task-head"><strong>Aufgabe 8</strong><span class="op" data-op="erklären">erklären</span><span class="lvl">Erweiterung</span></div>
+    <p>Erklären Sie, warum die Tropopause über dem Äquator höher liegt und zugleich kälter ist als über den Polen. Erläutern Sie außerdem, weshalb die Tropopause als Sperrschicht für das Wettergeschehen wirkt.</p>
+    <textarea id="a8" placeholder="Über den Tropen erwärmt die Sonneneinstrahlung …"></textarea>
+    <details class="hint"><summary>Tipp 1</summary><div>Wie stark wird die Erdoberfläche in den Tropen erwärmt, und wie weit steigt die erwärmte Luft deshalb auf?</div></details>
+    <details class="hint"><summary>Tipp 2</summary><div>Wenn die Temperatur über eine größere Höhe mit etwa 0,65 K pro 100 m abnimmt, wird es an der Obergrenze entsprechend kälter. Über der Tropopause ist die Luft wärmer als ein aufsteigendes Luftpaket: Es verliert seinen Auftrieb.</div></details>
+  </div>
+</section>
+
+<!-- STATION 4 -->
+<section class="station" id="s4" data-label="Zusammensetzung">
+  <h2><span class="num">4</span>Woraus besteht die Luft?</h2>
+  <p class="lead">Wenige Gase machen fast die gesamte Luft aus, doch gerade die seltenen Bestandteile sind für das Klima entscheidend.</p>
+
+  <div class="markable" id="text4">
+    <p>Die Luft ist ein Gasgemisch. Trockene Luft besteht zu rund 78 % aus Stickstoff, zu rund 21 % aus Sauerstoff und zu knapp 1 % aus dem Edelgas Argon. Diese Hauptbestandteile sind bis in etwa 80–100 km Höhe gleichmäßig durchmischt.</p>
+    <p>Alle übrigen Gase zusammen machen nur etwa 0,04 % aus. Zu diesen Spurengasen zählen Kohlenstoffdioxid (CO<sub>2</sub>), Methan (CH<sub>4</sub>), Ozon (O<sub>3</sub>) sowie Edelgase wie Neon und Helium. Die Konzentrationen von CO<sub>2</sub> und Methan steigen durch menschliche Aktivitäten seit Beginn der Industrialisierung deutlich an.</p>
+    <p>Wasserdampf wird in Tabellen meist nicht aufgeführt, weil sein Anteil stark schwankt. Je nach Region und Wetterlage liegt er zwischen nahezu 0 und etwa 4 %. Hinzu kommen Hydrometeore, also flüssige oder feste Wasserteilchen wie Wolkentröpfchen, Regentropfen oder Eiskristalle.</p>
+    <p>Aerosole sind in der Luft schwebende feste oder flüssige Teilchen. Sie stammen aus natürlichen Quellen wie Vulkanen, Wüsten, dem Meer oder Pflanzen, aber auch aus menschlichen Quellen wie Verkehr, Industrie und Heizungen. Aerosole dienen als Kondensationskerne für die Wolkenbildung und beeinflussen, wie viel Sonnenstrahlung den Boden erreicht.</p>
+  </div>
+
+  <div class="scroll-x" style="margin:18px 0">
+  <table style="max-width:520px">
+    <thead><tr><th>Gas</th><th>Volumenanteil (trockene Luft)</th></tr></thead>
+    <tbody>
+      <tr><td>Stickstoff (N<sub>2</sub>)</td><td class="num">78,08 %</td></tr>
+      <tr><td>Sauerstoff (O<sub>2</sub>)</td><td class="num">20,95 %</td></tr>
+      <tr><td>Argon (Ar)</td><td class="num">0,93 %</td></tr>
+      <tr><th>Spurengase gesamt</th><th class="num">ca. 0,04 %</th></tr>
+      <tr><td>Kohlenstoffdioxid (CO<sub>2</sub>), steigend</td><td class="num">419 ppm (2023)</td></tr>
+      <tr><td>Neon (Ne)</td><td class="num">18 ppm</td></tr>
+      <tr><td>Helium (He)</td><td class="num">5 ppm</td></tr>
+      <tr><td>Methan (CH<sub>4</sub>), steigend</td><td class="num">1,9 ppm</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">ppm = parts per million (Teile pro Million). Werte nach Umweltbundesamt 2023, wie im Schulbuch (M3).</p>
+
+  <h3>In die Spurengase hineinzoomen</h3>
+  <div class="gridwrap">
+    <div class="cells" id="cells" aria-hidden="true"></div>
+    <div>
+      <p id="zoomTitle" style="font-weight:600;margin:0 0 4px"></p>
+      <p id="zoomText" style="margin:0;font-size:.93rem"></p>
+      <ul class="legend" id="zoomLegend"></ul>
+      <div class="row no-print">
+        <button class="btn" type="button" id="zoomOut">Zurück</button>
+        <button class="btn primary" type="button" id="zoomIn">Hineinzoomen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 9</strong><span class="op" data-op="darstellen">darstellen</span><span class="lvl">Basis</span></div>
+    <p>Sie sollen den Anteil wichtiger Gase der Atmosphäre in einer geeigneten Graphik darstellen. Welche Darstellung wählen Sie? Begründen Sie.</p>
+    <div role="radiogroup" aria-label="Diagrammtyp">
+      <label style="display:flex;gap:8px;margin:4px 0"><input type="radio" name="a9" value="kreis"> ein Kreisdiagramm mit allen Gasen</label>
+      <label style="display:flex;gap:8px;margin:4px 0"><input type="radio" name="a9" value="kombi"> ein Kreisdiagramm der Hauptgase mit einem vergrößerten Ausschnitt (Balken) für die Spurengase</label>
+      <label style="display:flex;gap:8px;margin:4px 0"><input type="radio" name="a9" value="log"> ein Balkendiagramm mit logarithmischer Achse</label>
+      <label style="display:flex;gap:8px;margin:4px 0"><input type="radio" name="a9" value="linie"> ein Liniendiagramm</label>
+    </div>
+    <label class="fieldlabel" for="a9_text">Begründung</label>
+    <textarea id="a9_text" placeholder="Ich wähle …, weil …"></textarea>
+    <div class="fb" id="a9_fb"></div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 10</strong><span class="op" data-op="berechnen">berechnen</span><span class="lvl">Basis</span></div>
+    <p>Rechnen Sie den CO<sub>2</sub>-Anteil von 419 ppm in Prozent um.</p>
+    <div class="row" style="margin-top:0"><input type="text" id="a10" inputmode="decimal" placeholder="Anteil in %" style="width:160px"> <span>%</span> <button class="btn" type="button" id="a10_check">Prüfen</button></div>
+    <div class="fb" id="a10_fb"></div>
+    <details class="hint"><summary>Tipp</summary><div>1 % sind 10 000 ppm.</div></details>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 11</strong><span class="op" data-op="zuordnen">zuordnen</span><span class="lvl">Basis</span></div>
+    <p>Ordnen Sie die Aerosole ihrer Herkunft zu.</p>
+    <div class="scroll-x">
+    <table id="aeroTable" style="max-width:560px">
+      <thead><tr><th>Aerosol</th><th>Herkunft</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <div class="row"><button class="btn" type="button" id="aero_check">Zuordnung prüfen</button></div>
+    <div class="fb" id="aero_fb"></div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 12</strong><span class="op" data-op="erläutern">erläutern</span><span class="lvl">Think – Pair – Share</span></div>
+    <p>Eine Mitschülerin behauptet: „CO<sub>2</sub> macht nur 0,04 % der Luft aus. So wenig kann das Klima doch gar nicht beeinflussen.“ Nehmen Sie Stellung, indem Sie die Bedeutung der Spurengase Kohlenstoffdioxid, Methan und Ozon erläutern.</p>
+    <textarea id="a12" placeholder="Die Aussage greift zu kurz, weil …"></textarea>
+    <details class="hint"><summary>Tipp 1</summary><div>Entscheidend ist nicht die Menge, sondern welche Strahlung ein Gas absorbiert. Welche Strahlung gibt die Erdoberfläche ab, welche kommt von der Sonne?</div></details>
+    <details class="hint"><summary>Tipp 2</summary><div>CO<sub>2</sub> und CH<sub>4</sub> absorbieren langwellige Wärmestrahlung der Erdoberfläche und strahlen sie teilweise zurück (natürlicher Treibhauseffekt). Ozon absorbiert kurzwellige UV-Strahlung und erwärmt so die Stratosphäre. Bereits kleine Änderungen der Konzentration verschieben deshalb den Strahlungshaushalt.</div></details>
+  </div>
+</section>
+
+<!-- STATION 5 -->
+<section class="station" id="s5" data-label="Fehleranalyse">
+  <h2><span class="num">5</span>Fehleranalyse: Lenas Lernzettel</h2>
+  <p class="lead">Lena hat für die Klausur einen Lernzettel geschrieben. Einige Aussagen sind fachlich falsch.</p>
+
+  <div class="task">
+    <div class="task-head"><strong>Aufgabe 13</strong><span class="op" data-op="beurteilen">beurteilen</span><span class="lvl">Basis</span></div>
+    <p>Klicken Sie alle Aussagen an, die Sie für falsch halten. Werten Sie danach aus und korrigieren Sie die falschen Aussagen schriftlich.</p>
+    <div class="errtext" id="errtext"></div>
+    <div class="row"><button class="btn" type="button" id="err_check">Auswerten</button><span class="caption">Grün unterstrichen: richtig erkannt. Gelb unterstrichen: übersehen.</span></div>
+    <div class="fb" id="err_fb"></div>
+    <label class="fieldlabel" for="err_corr">Korrekturen</label>
+    <textarea id="err_corr" placeholder="Aussage 1 ist falsch, weil …"></textarea>
+  </div>
+</section>
+
+<!-- STATION 6 -->
+<section class="station" id="s6" data-label="Selbstcheck">
+  <h2><span class="num">6</span>Selbstcheck</h2>
+  <p class="lead">Wählen Sie jeweils eine Antwort. Die Rückmeldung erscheint direkt, Ihre Auswahl bleibt gespeichert.</p>
+  <div id="quiz"></div>
+  <p id="quizScore" class="caption"></p>
+</section>
+
+<!-- STATION 7 -->
+<section class="station" id="s7" data-label="Abschluss">
+  <h2><span class="num">7</span>Abschluss und Ausblick</h2>
+
+  <h3>Wie sicher sind Sie?</h3>
+  <div class="scroll-x">
+  <table class="self">
+    <thead><tr><th>Ich kann …</th><th>sicher</th><th>teilweise</th><th>noch nicht</th></tr></thead>
+    <tbody id="selfBody"></tbody>
+  </table>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><strong>Exit-Ticket</strong></div>
+    <label class="fieldlabel" for="exit1" style="margin-top:0">Meine wichtigste Erkenntnis heute:</label>
+    <textarea id="exit1"></textarea>
+    <label class="fieldlabel" for="exit2">Das ist mir noch unklar:</label>
+    <textarea id="exit2"></textarea>
+  </div>
+
+  <div class="task ext">
+    <div class="task-head"><strong>Ausblick</strong><span class="op" data-op="erläutern">erläutern</span><span class="lvl">Brücke zum Strahlungshaushalt</span></div>
+    <p>Ohne Atmosphäre läge die mittlere Temperatur an der Erdoberfläche bei etwa –18 °C, tatsächlich sind es rund 14 °C. Stellen Sie eine Vermutung auf, welche Bestandteile der Atmosphäre für diesen Unterschied verantwortlich sind. In der nächsten Einheit zum Strahlungshaushalt prüfen Sie Ihre Vermutung.</p>
+    <textarea id="outlook" placeholder="Ich vermute, dass …"></textarea>
+  </div>
+
+  <h3>Meine Notizen</h3>
+  <textarea id="notes" style="min-height:140px" placeholder="Platz für eigene Notizen, Fragen und Merksätze …"></textarea>
+
+  
+
+  <p class="sources">Quellen: ISB, LehrplanPLUS Gymnasium, Fachlehrplan Geographie 12 (erhöhtes Anforderungsniveau). Volumenanteile nach Umweltbundesamt 2023 (Schulbuch M3). Höhenprofil: vereinfachtes Modell einer Standardatmosphäre mittlerer Breiten; Luftdruck mit der barometrischen Höhenformel aus dem Temperaturprofil berechnet.</p>
+  <div class="row no-print"><button class="btn" type="button" id="resetAll">Alle Eingaben löschen</button></div>
+</section>
+
+</div>
+</main>
+
+<button class="printbtn" type="button" id="printBtn">PDF/Drucken (A4)</button>
+
+<script>
+(function(){
+"use strict";
+const NS = "atmo12-v1:";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+/* Sicherer Speicherzugriff: In abgeschotteten Vorschauen (z. B. Teams/SharePoint) ist localStorage gesperrt.
+   Dann wird ein Zwischenspeicher im Arbeitsspeicher genutzt, damit die Seite trotzdem funktioniert. */
+const STORE=(function(){try{const s=window.localStorage;const t=NS+"__test";s.setItem(t,"1");s.removeItem(t);return s;}catch(e){return null;}})();
+const MEM={};
+function sGet(k){try{return STORE?STORE.getItem(k):(k in MEM?MEM[k]:null);}catch(e){return null;}}
+function sSet(k,v){try{if(STORE)STORE.setItem(k,v);else MEM[k]=v;return true;}catch(e){MEM[k]=v;return false;}}
+function sDel(k){try{if(STORE)STORE.removeItem(k);}catch(e){}delete MEM[k];}
+function sKeys(){const out=Object.keys(MEM);try{if(STORE)for(let i=0;i<STORE.length;i++){const k=STORE.key(i);if(k&&out.indexOf(k)<0)out.push(k);}}catch(e){}return out.filter(k=>k.indexOf(NS)===0&&k!==NS+"__test");}
+function save(k,v){if(sSet(NS+k,JSON.stringify(v))&&STORE)stamp();else noStoreNote();}
+function load(k,d){try{const v=sGet(NS+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function noStoreNote(){const el=document.getElementById("saveState");if(el)el.textContent="Speichern ist in dieser Vorschau nicht möglich. Bitte die Datei herunterladen und im Browser öffnen oder am Ende als PDF sichern.";}
+function stamp(){const d=new Date();$("#saveState").textContent="Automatisch gespeichert um "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr";}
+const fmt = (x,d=1) => x.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const parseNum = s => { if(s==null) return NaN; s=String(s).trim().replace(/\s/g,"").replace(",","."); return s===""?NaN:Number(s); };
+
+/* ---------- Operatoren ---------- */
+const OPS = {
+  "nennen":"Informationen ohne Erläuterung wiedergeben (Anforderungsbereich I).",
+  "beschreiben":"Sachverhalte strukturiert und fachsprachlich wiedergeben (AFB I–II).",
+  "ermitteln":"Werte oder Ergebnisse aus Material gewinnen (AFB II).",
+  "zuordnen":"Sachverhalte begründet in einen Zusammenhang stellen (AFB II).",
+  "darstellen":"Sachverhalte, Zusammenhänge oder Daten strukturiert wiedergeben, auch grafisch (AFB II).",
+  "berechnen":"Ergebnisse durch Rechenoperationen gewinnen (AFB II).",
+  "erklären":"Sachverhalte auf Ursachen, Gesetzmäßigkeiten und Zusammenhänge zurückführen (AFB II).",
+  "erläutern":"Sachverhalte mit zusätzlichen Informationen und Beispielen verständlich machen (AFB II).",
+  "beurteilen":"Aussagen an Fachwissen und Kriterien messen und ein begründetes Urteil fällen (AFB III)."
+};
+$$(".op").forEach(el=>{el.title=OPS[el.dataset.op]||"";el.tabIndex=0;});
+
+/* ---------- Atmosphärenmodell ---------- */
+function T(h){ if(h<=12) return 15-6*h; if(h<=20) return -57; if(h<=32) return -57+(h-20); if(h<=48) return -45+2.75*(h-32); if(h<=52) return -1; if(h<=80) return -1-(h-52)*85/28; if(h<=88) return -86; return -86+2.5*(h-88); }
+const STEP=0.05, PTAB=[1013.25];
+(function(){let l=Math.log(1013.25);for(let i=1;i<=2000;i++){const hm=(i-.5)*STEP;l-=34.163*STEP/(T(hm)+273.15);PTAB.push(Math.exp(l));}})();
+function P(h){const i=Math.min(1999,Math.max(0,Math.floor(h/STEP)));const f=(h-i*STEP)/STEP;return PTAB[i]*(1-f)+PTAB[i+1]*f;}
+function O3(h){return Math.exp(-Math.pow((h-23)/(h>23?10:6),2));}
+function layerName(h){ if(Math.abs(h-12)<.6) return "Tropopause"; if(h<12) return "Troposphäre"; if(Math.abs(h-50)<.8) return "Stratopause"; if(h<50) return "Stratosphäre"; if(Math.abs(h-80)<.8) return "Mesopause"; if(h<80) return "Mesosphäre"; return "Thermosphäre"; }
+function ozoneText(o){ if(o>.85) return "Maximum der Ozonschicht"; if(o>.4) return "hoch"; if(o>.15) return "mittel"; if(o>.03) return "gering"; return "sehr gering"; }
+
+/* ---------- Explorer SVG ---------- */
+const svg=$("#exSvg"), NSS="http://www.w3.org/2000/svg";
+const PL=52, PR=350, PT=18, PB=470, QL=372, QR=452, LX=470;
+let hMax=load("radio:scale","50")==="100"?100:50;
+let alt=Number(load("alt",39));
+function el(tag,attrs,parent,text){if(parent!=null&&typeof parent!=="object"){text=parent;parent=null;}const e=document.createElementNS(NSS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;(parent||svg).appendChild(e);return e;}
+const yOf=h=>PB-(h/hMax)*(PB-PT);
+const xT=t=>PL+(t+100)/130*(PR-PL);
+const xP=p=>QL+(p/1013.25)*(QR-QL);
+const xO=o=>PL+o*(PR-PL)*.5;
+let sonde={};
+function drawExplorer(){
+  svg.innerHTML="";
+  const bands=[[0,12,"#EAF2F9","Troposphäre"],[12,50,"#F1EEF8","Stratosphäre"],[50,80,"#EDF3F0","Mesosphäre"],[80,100,"#F7F1EC","Thermosphäre"]];
+  bands.forEach(([a,b,c,n])=>{ if(a>=hMax) return; const bb=Math.min(b,hMax);
+    el("rect",{x:PL,y:yOf(bb),width:QR-PL,height:yOf(a)-yOf(bb),fill:c});
+    el("text",{x:LX,y:(yOf(a)+yOf(bb))/2+5,"font-size":15,"font-family":"Palatino Linotype,Georgia,serif",fill:"#16283A"},n);
+  });
+  [[12,"Tropopause"],[50,"Stratopause"],[80,"Mesopause"]].forEach(([h,n])=>{ if(h>hMax) return;
+    el("line",{x1:PL,x2:QR+8,y1:yOf(h),y2:yOf(h),stroke:"#16283A","stroke-dasharray":"5 4","stroke-width":1});
+    el("text",{x:LX,y:yOf(h)+4,"font-size":11.5,fill:"#566775"},n+" ("+h+" km)");
+  });
+  const stepK=hMax===50?5:10;
+  for(let h=0;h<=hMax;h+=stepK){ el("line",{x1:PL-5,x2:PL,y1:yOf(h),y2:yOf(h),stroke:"#566775"}); el("text",{x:PL-8,y:yOf(h)+4,"font-size":11,"text-anchor":"end",fill:"#566775"},h); }
+  el("text",{x:14,y:(PT+PB)/2,"font-size":11.5,fill:"#566775",transform:`rotate(-90 14 ${(PT+PB)/2})`,"text-anchor":"middle"},"Höhe in km");
+  for(let t=-100;t<=20;t+=20){ const x=xT(t); el("line",{x1:x,x2:x,y1:PT,y2:PB,stroke:"#FFFFFF","stroke-width":1}); el("line",{x1:x,x2:x,y1:PB,y2:PB+5,stroke:"#566775"}); el("text",{x:x,y:PB+18,"font-size":11,"text-anchor":"middle",fill:"#566775"},t); }
+  el("line",{x1:xT(0),x2:xT(0),y1:PT,y2:PB,stroke:"#C8372D","stroke-opacity":.25,"stroke-dasharray":"2 3"});
+  el("text",{x:(PL+PR)/2,y:PB+36,"font-size":11.5,"text-anchor":"middle",fill:"#C8372D"},"Temperatur in °C");
+  [0,500,1000].forEach(p=>{const x=xP(p);el("line",{x1:x,x2:x,y1:PB,y2:PB+5,stroke:"#566775"});el("text",{x:x,y:PB+18,"font-size":11,"text-anchor":"middle",fill:"#566775"},p);});
+  el("text",{x:(QL+QR)/2,y:PB+36,"font-size":11.5,"text-anchor":"middle",fill:"#1F7A78"},"Luftdruck in hPa");
+  el("rect",{x:PL,y:PT,width:PR-PL,height:PB-PT,fill:"none",stroke:"#9AA8B3"});
+  el("rect",{x:QL,y:PT,width:QR-QL,height:PB-PT,fill:"none",stroke:"#9AA8B3"});
+  // Ozon
+  let d=`M${PL},${yOf(0)}`; for(let h=0;h<=hMax;h+=.25) d+=`L${xO(O3(h)).toFixed(1)},${yOf(h).toFixed(1)}`; d+=`L${PL},${yOf(hMax)}Z`;
+  el("path",{d:d,fill:"#6E4FB0","fill-opacity":.14,stroke:"#6E4FB0","stroke-width":1.4});
+  el("text",{x:xO(1)+6,y:yOf(23)+4,"font-size":11.5,fill:"#6E4FB0"},"Ozongehalt");
+  // Temperatur
+  d=""; for(let h=0;h<=hMax;h+=.1) d+=(h===0?"M":"L")+xT(T(h)).toFixed(1)+","+yOf(h).toFixed(1);
+  el("path",{d:d,fill:"none",stroke:"#C8372D","stroke-width":2.6,"stroke-linejoin":"round"});
+  // Luftdruck
+  d=""; for(let h=0;h<=hMax;h+=.1) d+=(h===0?"M":"L")+xP(P(h)).toFixed(1)+","+yOf(h).toFixed(1);
+  el("path",{d:d,fill:"none",stroke:"#1F7A78","stroke-width":2.2});
+  // Marken
+  const marks=[[8.85,"Mount Everest",1],[11,"Reiseflughöhe",0],[19,"Armstrong-Grenze",0],[33,"Wetterballon platzt",1],[38.97,"Absprung Baumgartner",1],[85,"Meteore verglühen",1]];
+  marks.forEach(([h,n,imp])=>{ if(h>hMax) return; if(hMax===100&&!imp) return;
+    el("line",{x1:PR-8,x2:PR,y1:yOf(h),y2:yOf(h),stroke:"#16283A"});
+    el("text",{x:PR-11,y:yOf(h)+4,"font-size":11,"text-anchor":"end",fill:"#16283A"},n);
+  });
+  // Sonde
+  const g=el("g",{});
+  sonde.line=el("line",{x1:PL,x2:QR,stroke:"#16283A","stroke-width":1.4},g);
+  sonde.t=el("circle",{r:6,fill:"#fff",stroke:"#C8372D","stroke-width":2.5},g);
+  sonde.p=el("circle",{r:5,fill:"#fff",stroke:"#1F7A78","stroke-width":2.5},g);
+  sonde.o=el("circle",{r:4.5,fill:"#fff",stroke:"#6E4FB0","stroke-width":2},g);
+  sonde.handle=el("rect",{x:QR+2,width:12,height:22,rx:3,fill:"#16283A"},g);
+  update();
+}
+function update(){
+  const h=Math.max(0,Math.min(hMax,alt)); const y=yOf(h);
+  sonde.line.setAttribute("y1",y); sonde.line.setAttribute("y2",y);
+  sonde.t.setAttribute("cx",xT(T(h))); sonde.t.setAttribute("cy",y);
+  sonde.p.setAttribute("cx",xP(P(h))); sonde.p.setAttribute("cy",y);
+  sonde.o.setAttribute("cx",xO(O3(h))); sonde.o.setAttribute("cy",y);
+  sonde.handle.setAttribute("y",y-11);
+  const t=T(h), p=P(h);
+  $("#roLayer").textContent=layerName(h);
+  $("#roH").textContent=fmt(h,1)+" km";
+  $("#roT").textContent=fmt(t,0)+" °C";
+  $("#roP").textContent=(p>=10?fmt(p,0):p>=1?fmt(p,1):fmt(p,2))+" hPa";
+  $("#roM").textContent=fmt(100*(1-p/1013.25),1)+" %";
+  $("#roO").textContent=ozoneText(O3(h));
+  $("#roC").textContent=fmt(331.3*Math.sqrt(1+t/273.15)*3.6,0)+" km/h";
+  const r=$("#alt"); if(Number(r.value)!==Math.round(h*10)/10) r.value=h;
+}
+function setAlt(h,persist){alt=Math.max(0,Math.min(hMax,h));update();if(persist)save("alt",alt);}
+$("#alt").max=hMax; $("#alt").value=Math.min(alt,hMax);
+$("#alt").addEventListener("input",e=>{stopJump();setAlt(Number(e.target.value),true);});
+function svgY(ev){const r=svg.getBoundingClientRect();return (ev.clientY-r.top)/r.height*520;}
+let dragging=false;
+svg.addEventListener("pointerdown",e=>{dragging=true;svg.setPointerCapture(e.pointerId);stopJump();setAlt((PB-svgY(e))/(PB-PT)*hMax,true);});
+svg.addEventListener("pointermove",e=>{if(dragging)setAlt((PB-svgY(e))/(PB-PT)*hMax,true);});
+svg.addEventListener("pointerup",()=>{dragging=false;});
+$$('input[name="scale"]').forEach(r=>r.addEventListener("change",()=>{hMax=Number(r.value);$("#alt").max=hMax;if(alt>hMax)alt=hMax;drawExplorer();}));
+let jumpRAF=null;
+function stopJump(){if(jumpRAF){cancelAnimationFrame(jumpRAF);jumpRAF=null;$("#jumpBtn").textContent="Sprung abspielen";}}
+$("#jumpBtn").addEventListener("click",()=>{
+  if(jumpRAF){stopJump();return;}
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dur=reduce?2500:11000, start=performance.now();
+  $("#jumpBtn").textContent="Anhalten";
+  function tick(now){const f=Math.min(1,(now-start)/dur);const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;setAlt(38.97*(1-e),false);
+    if(f<1) jumpRAF=requestAnimationFrame(tick); else {jumpRAF=null;$("#jumpBtn").textContent="Sprung abspielen";save("alt",0);}}
+  jumpRAF=requestAnimationFrame(tick);
+});
+
+/* ---------- Aufgabe 3 ---------- */
+function fb(id,cls,html){const f=$(id);f.className="fb show "+cls;f.innerHTML=html;}
+function checkA3(show){
+  const tests=[["#a3_t",T(38.97),4,"Temperatur beim Absprung"],["#a3_min",-57,4,"tiefste Temperatur"],["#a3_p",P(38.97),1.2,"Luftdruck"],["#a3_m",99.7,.4,"Luftmasse unterhalb"]];
+  let ok=0,filled=0; const msgs=[];
+  tests.forEach(([id,v,tol,n])=>{const inp=$(id);const x=parseNum(inp.value);inp.classList.remove("is-ok","is-bad");if(isNaN(x))return;filled++;
+    if(Math.abs(x-v)<=tol){ok++;inp.classList.add("is-ok");}else{inp.classList.add("is-bad");msgs.push(n);} });
+  if(!show) return;
+  if(filled===0){fb("#a3_fb","info","Tragen Sie zuerst Ihre Werte ein.");return;}
+  if(ok===4) fb("#a3_fb","ok","Alle Werte passen zum Modell. Beim Absprung lagen bereits über 99 % der Luftmasse unter Baumgartner, der Luftdruck betrug nur rund 3 hPa.");
+  else fb("#a3_fb","bad",ok+" von 4 Werten passen."+(msgs.length?" Prüfen Sie noch: "+msgs.join(", ")+".":"")+(filled<4?" Es sind noch nicht alle Felder ausgefüllt.":"")+" Stellen Sie die Sonde genau auf die betreffende Höhe.");
+  save("a3_checked",true);
+}
+$("#a3_check").addEventListener("click",()=>checkA3(true));
+
+/* ---------- Zuordnung Stockwerke ---------- */
+const LAYERS=["Mesosphäre","Thermosphäre","Tropopause","Troposphäre","Stratosphäre"];
+$$("#orderTable select").forEach(s=>{s.innerHTML='<option value="">wählen</option>'+LAYERS.map(l=>`<option>${l}</option>`).join("");});
+$("#order_check").addEventListener("click",()=>{
+  let ok=0;const sels=$$("#orderTable select");
+  sels.forEach(s=>{s.classList.remove("is-ok","is-bad");if(!s.value)return;if(s.value===s.dataset.correct){ok++;s.classList.add("is-ok");}else s.classList.add("is-bad");});
+  if(ok===sels.length) fb("#order_fb","ok","Alles richtig. Merkhilfe: Jede „-sphäre“ endet an ihrer „-pause“.");
+  else fb("#order_fb","bad",ok+" von "+sels.length+" richtig. Nutzen Sie das Höhenprofil in Station 2.");
+});
+
+/* ---------- Markieren ---------- */
+$$(".markable").forEach(box=>{
+  box.querySelectorAll("p").forEach((p,pi)=>{
+    const parts=p.innerHTML.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ<])/);
+    p.innerHTML=parts.map((s,si)=>`<span class="s" data-sid="${box.id}-${pi}-${si}">${s}</span>`).join(" ");
+  });
+});
+let marks=new Set(load("marks",[]));
+function applyMarks(){$$(".markable .s").forEach(s=>s.classList.toggle("hl",marks.has(s.dataset.sid)));}
+applyMarks();
+$$(".markable").forEach(box=>box.addEventListener("click",e=>{
+  if(!document.body.classList.contains("markmode")) return;
+  const s=e.target.closest(".s"); if(!s) return;
+  const id=s.dataset.sid; marks.has(id)?marks.delete(id):marks.add(id); applyMarks(); save("marks",[...marks]);
+}));
+$("#markToggle").addEventListener("click",function(){const on=!document.body.classList.contains("markmode");document.body.classList.toggle("markmode",on);this.setAttribute("aria-pressed",on);this.textContent=on?"Markieren ausschalten":"Markieren einschalten";});
+
+/* ---------- Kennzahlen-Tabelle ---------- */
+function kCheck(){const n=$$(".ktab textarea").reduce((a,t)=>a+t.value.trim().length,0);const sel=$$(".ktab select").filter(s=>s.value).length;
+  const ready=n>=120&&sel>=3; $("#k_sol_btn").disabled=!ready; $("#k_sol_hint").textContent=ready?"":"Noch zu wenig ausgefüllt.";}
+$("#k_sol_btn").addEventListener("click",()=>{const s=$("#k_sol");s.classList.toggle("show");save("k_sol_open",s.classList.contains("show"));
+  const right={k_tr_t:"nimmt ab",k_st_t:"erst gleich, dann zunehmend",k_me_t:"nimmt ab",k_th_t:"nimmt zu"};
+  Object.keys(right).forEach(id=>{const e=$("#"+id);e.classList.remove("is-ok","is-bad");if(e.value)e.classList.add(e.value===right[id]?"is-ok":"is-bad");});});
+
+/* ---------- Tropopause ---------- */
+const tsvg=$("#tropoSvg");
+const trH=lat=>8+9*Math.pow(Math.cos(lat*Math.PI/180),2);
+const trT=lat=>-42-38*Math.pow(Math.cos(lat*Math.PI/180),2);
+const TX0=46,TX1=400,TY0=190,TY1=14; const tx=l=>TX0+l/90*(TX1-TX0), ty=h=>TY0-h/20*(TY0-TY1);
+let tMark;
+function drawTropo(){
+  tsvg.innerHTML="";const add=(tag,a,t)=>{const e=document.createElementNS(NSS,tag);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;tsvg.appendChild(e);return e;};
+  let d=`M${TX0},${TY0}`; for(let l=0;l<=90;l++) d+=`L${tx(l).toFixed(1)},${ty(trH(l)).toFixed(1)}`; d+=`L${TX1},${TY0}Z`;
+  add("path",{d:d,fill:"#EAF2F9",stroke:"none"});
+  d=""; for(let l=0;l<=90;l++) d+=(l?"L":"M")+tx(l).toFixed(1)+","+ty(trH(l)).toFixed(1);
+  add("path",{d:d,fill:"none",stroke:"#16283A","stroke-width":2,"stroke-dasharray":"6 4"});
+  add("text",{x:tx(20),y:ty(trH(20))-8,"font-size":12,fill:"#16283A"},"Tropopause");
+  add("text",{x:tx(55),y:ty(4),"font-size":13,"font-family":"Palatino Linotype,Georgia,serif",fill:"#2E6DA4"},"Troposphäre");
+  add("text",{x:tx(60),y:ty(16),"font-size":13,"font-family":"Palatino Linotype,Georgia,serif",fill:"#6E4FB0"},"Stratosphäre");
+  add("line",{x1:TX0,x2:TX1,y1:TY0,y2:TY0,stroke:"#566775"}); add("line",{x1:TX0,x2:TX0,y1:TY0,y2:TY1,stroke:"#566775"});
+  [0,30,60,90].forEach(l=>add("text",{x:tx(l),y:TY0+15,"font-size":11,"text-anchor":"middle",fill:"#566775"},l+"°"));
+  add("text",{x:tx(0)+2,y:TY0+15+0,"font-size":0},"");
+  [0,5,10,15,20].forEach(h=>add("text",{x:TX0-6,y:ty(h)+4,"font-size":11,"text-anchor":"end",fill:"#566775"},h));
+  add("text",{x:TX1,y:TY0+15,"font-size":0},"");
+  add("text",{x:(TX0+TX1)/2,y:TY0+29,"font-size":11,"text-anchor":"middle",fill:"#566775"},"Geographische Breite (Äquator bis Pol)");
+  add("line",{x1:tx(49.5),x2:tx(49.5),y1:TY0,y2:TY0-6,stroke:"#C8372D"});
+  add("text",{x:tx(49.5),y:TY0-9,"font-size":10,"text-anchor":"middle",fill:"#C8372D"},"Nürnberg");
+  tMark=add("circle",{r:6,fill:"#fff",stroke:"#C8372D","stroke-width":2.5});
+  updTropo();
+}
+function updTropo(){const l=Number($("#lat").value);tMark.setAttribute("cx",tx(l));tMark.setAttribute("cy",ty(trH(l)));
+  $("#trLat").textContent=l+"°"; $("#trH").textContent="ca. "+fmt(trH(l),1)+" km"; $("#trT").textContent="ca. "+fmt(trT(l),0)+" °C";}
+$("#lat").addEventListener("input",updTropo);
+
+/* ---------- Zoom-Raster ---------- */
+const ZOOM=[
+  {title:"Stufe 1: Die ganze trockene Luft",text:"1 Kästchen entspricht 1 %.",items:[["Stickstoff (N₂)",78,"#2E6DA4"],["Sauerstoff (O₂)",21,"#7FB2DA"],["Argon und Spurengase",1,"#C8372D"]]},
+  {title:"Stufe 2: Das rote Kästchen vergrößert",text:"1 Kästchen entspricht 0,01 %. Die 3 leeren Kästchen gehören noch zu Stickstoff und Sauerstoff (zusammen 99,03 %). Neon, Helium und Methan füllen zusammen nicht einmal ein Kästchen.",items:[["Argon (Ar)",93,"#9AA8B3"],["Kohlenstoffdioxid (CO₂)",4,"#C8372D"]]},
+  {title:"Stufe 3: Ein Kästchen aus Stufe 2 vergrößert",text:"1 Kästchen entspricht 1 ppm, also einem Millionstel. Methan besetzt knapp 2 Kästchen und ist trotzdem ein wirksames Treibhausgas.",items:[["Neon (Ne)",18,"#7FB2DA"],["Helium (He)",5,"#9AA8B3"],["Methan (CH₄)",2,"#6E4FB0"]]}
+];
+let zoom=0;
+function drawZoom(){const z=ZOOM[zoom];const c=$("#cells");c.innerHTML="";let cols=[];z.items.forEach(([n,k,col])=>{for(let i=0;i<k;i++)cols.push(col);});
+  for(let i=0;i<100;i++){const s=document.createElement("span");if(cols[i])s.style.background=cols[i];c.appendChild(s);}
+  $("#zoomTitle").textContent=z.title;$("#zoomText").textContent=z.text;
+  $("#zoomLegend").innerHTML=z.items.map(([n,k,col])=>`<li><i style="background:${col}"></i>${n}: ${k} Kästchen</li>`).join("");
+  $("#zoomIn").disabled=zoom===2;$("#zoomOut").disabled=zoom===0;}
+$("#zoomIn").addEventListener("click",()=>{if(zoom<2){zoom++;drawZoom();}});
+$("#zoomOut").addEventListener("click",()=>{if(zoom>0){zoom--;drawZoom();}});
+
+/* ---------- Aufgabe 9 ---------- */
+const A9={kreis:["bad","Ein Kreisdiagramm allein ist ungeeignet: Die Spurengase wären als Sektoren mit 0,04 % unsichtbar."],
+  kombi:["ok","Gut geeignet: Das Kreisdiagramm zeigt die Dominanz von Stickstoff und Sauerstoff, der vergrößerte Ausschnitt macht die Spurengase sichtbar."],
+  log:["ok","Geeignet: Eine logarithmische Achse macht Werte über mehrere Größenordnungen vergleichbar. Achten Sie auf eine klare Achsenbeschriftung, da logarithmische Skalen leicht fehlinterpretiert werden."],
+  linie:["bad","Ungeeignet: Liniendiagramme stellen Entwicklungen über die Zeit dar, hier geht es aber um Anteile zu einem Zeitpunkt."]};
+function showA9(){const r=document.querySelector('input[name="a9"]:checked');if(!r)return;const [c,t]=A9[r.value];fb("#a9_fb",c,t);}
+$$('input[name="a9"]').forEach(r=>r.addEventListener("change",showA9));
+
+/* ---------- Aufgabe 10 ---------- */
+function checkA10(show){const x=parseNum($("#a10").value);const i=$("#a10");i.classList.remove("is-ok","is-bad");if(isNaN(x)){if(show)fb("#a10_fb","info","Geben Sie eine Zahl ein.");return;}
+  if(Math.abs(x-0.0419)<0.0006){i.classList.add("is-ok");if(show)fb("#a10_fb","ok","Richtig: 419 ppm = 419 : 10 000 % = 0,0419 %, also rund 0,04 %.");}
+  else{i.classList.add("is-bad");if(show)fb("#a10_fb","bad","Noch nicht richtig. Teilen Sie den ppm-Wert durch 10 000.");}}
+$("#a10_check").addEventListener("click",()=>{checkA10(true);save("a10_checked",true);});
+
+/* ---------- Aufgabe 11 Aerosole ---------- */
+const AERO=[["Pollen","natürlich"],["Ruß aus Dieselmotoren","anthropogen"],["Vulkanasche","natürlich"],["Meersalzkristalle","natürlich"],["Saharastaub","natürlich"],["Sulfatpartikel aus Kohlekraftwerken","anthropogen"],["Reifen- und Bremsabrieb","anthropogen"],["Feinstaub aus Holzöfen","anthropogen"]];
+$("#aeroTable tbody").innerHTML=AERO.map(([n],i)=>`<tr><td>${n}</td><td><select id="aero${i}" aria-label="Herkunft ${n}"><option value="">wählen</option><option>natürlich</option><option>anthropogen</option></select></td></tr>`).join("");
+$("#aero_check").addEventListener("click",()=>{let ok=0;AERO.forEach(([n,c],i)=>{const s=$("#aero"+i);s.classList.remove("is-ok","is-bad");if(!s.value)return;if(s.value===c){ok++;s.classList.add("is-ok");}else s.classList.add("is-bad");});
+  if(ok===AERO.length)fb("#aero_fb","ok","Alles richtig. Beachten Sie: Auch natürliche Aerosole wie Saharastaub können über Europa Wolkenbildung und Sonneneinstrahlung merklich beeinflussen.");
+  else fb("#aero_fb","bad",ok+" von "+AERO.length+" richtig zugeordnet.");});
+
+/* ---------- Fehleranalyse ---------- */
+const ERR=[
+  ["Mit zunehmender Höhe wird es in der Atmosphäre gleichmäßig immer kälter.",1],
+  ["Stickstoff und Sauerstoff machen zusammen rund 99 % der trockenen Luft aus.",0],
+  ["Die Ozonschicht liegt in der Troposphäre und hält vor allem Infrarotstrahlung zurück.",1],
+  ["Die Tropopause liegt über dem Äquator höher als über den Polen.",0],
+  ["Weil Kohlenstoffdioxid nur etwa 0,04 % der Luft ausmacht, spielt es für das Klima kaum eine Rolle.",1],
+  ["Der Luftdruck nimmt mit der Höhe gleichmäßig, also linear, ab.",1],
+  ["In der Troposphäre befinden sich der größte Teil der Luftmasse und fast der gesamte Wasserdampf.",0],
+  ["Der Anteil des Wasserdampfs an der Luft ist überall konstant und liegt bei etwa 1 %.",1]
+];
+let errSel=new Set(load("errSel",[]));
+$("#errtext").innerHTML=ERR.map(([t],i)=>`<span class="e" data-i="${i}" tabindex="0" role="button">(${i+1}) ${t}</span>`).join(" ");
+function paintErr(){$$("#errtext .e").forEach(e=>e.classList.toggle("sel",errSel.has(Number(e.dataset.i))));}
+paintErr();
+function toggleErr(e){const i=Number(e.dataset.i);errSel.has(i)?errSel.delete(i):errSel.add(i);paintErr();save("errSel",[...errSel]);$$("#errtext .e").forEach(x=>x.classList.remove("r-ok","r-miss"));}
+$("#errtext").addEventListener("click",ev=>{const e=ev.target.closest(".e");if(e)toggleErr(e);});
+$("#errtext").addEventListener("keydown",ev=>{const e=ev.target.closest(".e");if(e&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();toggleErr(e);}});
+function checkErr(){let hit=0,miss=0,fp=0;$$("#errtext .e").forEach(e=>{const i=Number(e.dataset.i);e.classList.remove("r-ok","r-miss");
+    if(ERR[i][1]&&errSel.has(i)){hit++;e.classList.add("r-ok");} else if(ERR[i][1]){miss++;e.classList.add("r-miss");} else if(errSel.has(i))fp++;});
+  const tot=ERR.filter(x=>x[1]).length;
+  fb("#err_fb",hit===tot&&fp===0?"ok":"bad",`${hit} von ${tot} Fehlern gefunden.`+(fp?` ${fp} richtige Aussage(n) wurden als falsch markiert.`:"")+(hit===tot&&fp===0?" Korrigieren Sie nun die fünf falschen Aussagen.":""));
+  save("err_checked",true);}
+$("#err_check").addEventListener("click",checkErr);
+
+/* ---------- Quiz ---------- */
+const QUIZ=[
+  ["In welcher Schicht spielt sich fast das gesamte Wettergeschehen ab?",["Troposphäre","Stratosphäre","Mesosphäre","Thermosphäre"],0,"In der Troposphäre befinden sich rund 80 % der Luftmasse und fast der gesamte Wasserdampf. Die labile Schichtung ermöglicht Aufstieg, Wolken und Niederschlag."],
+  ["Warum steigt die Temperatur in der oberen Stratosphäre mit der Höhe an?",["Man ist dort näher an der Sonne.","Ozon absorbiert UV-Strahlung und wandelt sie in Wärme um.","Warme Luft steigt vom Boden bis dorthin auf.","Verglühende Meteore geben Wärme ab."],1,"Die Absorption ultravioletter Strahlung durch Ozon erwärmt die Stratosphäre. Der Abstand zur Sonne ändert sich um wenige Kilometer praktisch nicht."],
+  ["Etwa ab welcher Höhe liegt bereits die Hälfte der Luftmasse unter Ihnen?",["ca. 1 km","ca. 5,5 km","ca. 12 km","ca. 50 km"],1,"Der Luftdruck nimmt exponentiell ab und halbiert sich ungefähr alle 5,5 km. Probieren Sie es im Höhenprofil aus."],
+  ["Wie unterscheidet sich die Tropopause über dem Äquator von der über den Polen?",["Sie liegt tiefer und ist wärmer.","Sie liegt höher und ist kälter.","Sie liegt gleich hoch.","Über dem Äquator gibt es keine Tropopause."],1,"Starke Erwärmung und Konvektion lassen die Troposphäre in den Tropen bis 16–18 km reichen. Durch die längere Temperaturabnahme ist es dort oben besonders kalt."],
+  ["Welche Aussage über Spurengase trifft zu?",["Wegen ihres geringen Anteils sind sie für das Klima unbedeutend.","Wasserdampf ist ein Spurengas mit überall konstantem Anteil.","Obwohl sie nur rund 0,04 % ausmachen, beeinflussen sie den Strahlungshaushalt stark.","Argon ist das wichtigste Treibhausgas."],2,"CO₂, Methan und Ozon absorbieren bestimmte Wellenlängen der Strahlung. Entscheidend ist ihre Wirkung, nicht ihr Volumenanteil."],
+  ["In der Thermosphäre werden über 1000 °C gemessen. Warum würde ein Mensch dort trotzdem keine Hitze spüren?",["Die Messungen sind fehlerhaft.","Die Ozonschicht schirmt die Wärme ab.","Die Teilchendichte ist so gering, dass kaum Wärme übertragen wird.","Dort herrscht immer Nacht."],2,"Temperatur beschreibt die Bewegungsenergie der Teilchen. Bei extrem wenigen Teilchen wird trotz hoher Temperatur kaum Wärme an einen Körper abgegeben."]
+];
+$("#quiz").innerHTML=QUIZ.map(([q,opts],i)=>`<div class="q" id="q${i}"><p>${i+1}. ${q}</p>${opts.map((o,j)=>`<label><input type="radio" name="quiz${i}" value="${j}"><span>${o}</span></label>`).join("")}<div class="expl">${QUIZ[i][3]}</div></div>`).join("");
+function paintQuiz(){let right=0,done=0;QUIZ.forEach((q,i)=>{const box=$("#q"+i);const r=box.querySelector("input:checked");box.querySelectorAll("label").forEach(l=>l.classList.remove("right","wrong"));
+  if(!r){box.classList.remove("done");return;} done++;box.classList.add("done");const v=Number(r.value);
+  box.querySelectorAll("label")[q[2]].classList.add("right"); if(v!==q[2]) r.closest("label").classList.add("wrong"); else right++;});
+  $("#quizScore").textContent=done?`${right} von ${QUIZ.length} richtig (${done} beantwortet).`:"";}
+$("#quiz").addEventListener("change",paintQuiz);
+
+/* ---------- Selbsteinschätzung ---------- */
+const SELF=["den Stockwerkbau der Atmosphäre mit Höhenangaben beschreiben.","den Temperaturverlauf in Tropo- und Stratosphäre begründen.","erklären, warum die Tropopause mit der Breitenlage variiert.","die Zusammensetzung der Luft nennen und Spurengase einordnen.","die Bedeutung von Spurengasen und Aerosolen erläutern."];
+$("#selfBody").innerHTML=SELF.map((s,i)=>`<tr><td>… ${s}</td>${["sicher","teilweise","noch nicht"].map(v=>`<td><input type="radio" name="self${i}" value="${v}" aria-label="${v}"></td>`).join("")}</tr>`).join("");
+
+/* ---------- Autospeichern ---------- */
+function fields(){return $$("input, textarea, select").filter(e=>e.type!=="button");}
+function autosize(t){t.style.height="auto";t.style.height=Math.max(t.scrollHeight+2,70)+"px";}
+function restore(){
+  fields().forEach(e=>{
+    if(e.type==="radio"){const v=load("radio:"+e.name,null);if(v!==null)e.checked=(e.value===v);}
+    else if(e.type==="checkbox"){const v=load("cb:"+e.id,null);if(v!==null)e.checked=v;}
+    else if(e.id){if(e.id==="alt")return;const v=load(e.id,null);if(v!==null)e.value=v;}
+  });
+}
+function bind(){
+  document.addEventListener("input",ev=>{const e=ev.target;if(!e.matches||!e.matches("input,textarea,select"))return;
+    if(e.type==="radio")save("radio:"+e.name,e.value); else if(e.type==="checkbox")save("cb:"+e.id,e.checked); else if(e.id&&e.id!=="alt")save(e.id,e.value);
+    if(e.tagName==="TEXTAREA")autosize(e); if(e.closest(".ktab"))kCheck();});
+  document.addEventListener("change",ev=>{const e=ev.target;if(e.type==="radio")save("radio:"+e.name,e.value);else if(e.tagName==="SELECT"&&e.id)save(e.id,e.value);if(e.closest&&e.closest(".ktab"))kCheck();});
+}
+restore(); bind();
+if(!$("#datum").value){/* Datum bleibt leer, bis es eingetragen wird */}
+$$("textarea").forEach(autosize);
+alt=Math.min(alt,hMax); drawExplorer(); drawTropo(); drawZoom(); kCheck(); paintQuiz(); showA9();
+if(load("k_sol_open",false)&&!$("#k_sol_btn").disabled)$("#k_sol").classList.add("show");
+if(load("a3_checked",false))checkA3(true);
+if(load("a10_checked",false))checkA10(true);
+if(load("err_checked",false))checkErr();
+if(!STORE) noStoreNote(); else $("#saveState").textContent=sKeys().length?"Gespeicherte Eingaben wurden wiederhergestellt.":"Eingaben werden auf diesem Gerät automatisch gespeichert.";
+
+/* ---------- Höhen-Leiste ---------- */
+const secs=$$("section.station"); const rail=$("#railInner");
+secs.forEach(s=>{const a=document.createElement("a");a.className="rail-link";a.href="#"+s.id;a.innerHTML=`<span class="dot"></span><span>${s.dataset.label}</span>`;a.dataset.sec=s.id;rail.appendChild(a);});
+function layoutRail(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const H=rail.clientHeight;
+  $$(".rail-link").forEach(a=>{const s=document.getElementById(a.dataset.sec);a.style.top=Math.min(1,Math.max(0,(s.offsetTop-80)/max))*H+"px";});}
+function onScroll(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const f=Math.min(1,Math.max(0,scrollY/max));
+  $("#railMarker").style.top=f*rail.clientHeight+"px"; $("#railMarker").textContent=Math.round(39*(1-f)); $("#topbarFill").style.width=f*100+"%";
+  let cur=secs[0].id; secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;});
+  $$(".rail-link").forEach(a=>a.classList.toggle("active",a.dataset.sec===cur));}
+addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",()=>{layoutRail();onScroll();});
+setTimeout(()=>{layoutRail();onScroll();},50);
+
+/* ---------- Drucken & Zurücksetzen ---------- */
+function prep(){ $$("textarea").forEach(t=>{t.style.height="auto";t.style.height=(t.scrollHeight+4)+"px";}); }
+addEventListener("beforeprint",prep);
+$("#printBtn").addEventListener("click",()=>{prep();try{window.print();}catch(e){alert("Drucken ist in dieser Vorschau gesperrt. Bitte die Datei herunterladen und im Browser öffnen.");}});
+$("#resetAll").addEventListener("click",()=>{let ok=true;try{ok=confirm("Alle Eingaben auf diesem Gerät löschen? Das lässt sich nicht rückgängig machen.");}catch(e){ok=true;}if(!ok)return;
+  sKeys().forEach(sDel); location.reload();});
+})();
+</script>
+</body>
+</html>

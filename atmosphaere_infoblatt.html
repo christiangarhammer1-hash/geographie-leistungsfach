@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infoblatt: Aufbau und Zusammensetzung der unteren Atmosphäre</title>
+<style>
+:root{--paper:#E4E9E6;--sheet:#FFFFFF;--ink:#16283A;--muted:#566775;--grid:#CDD6D2;--sky:#2E6DA4;--sky-soft:#E3EDF6;--temp:#C8372D;--ozone:#6E4FB0;--ok:#2F7D4F;--hl:#FFE98A;
+--serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:13.5px/1.48 var(--sans)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+sub{font-size:.72em}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 14px;background:rgba(228,233,230,.95);border-bottom:1px solid var(--grid);font-size:.85rem;color:var(--muted)}
+.btn{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:4px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--sky-soft)}
+.btn[aria-pressed=true]{background:var(--hl);border-color:#c9a800}
+.sheet{width:210mm;min-height:297mm;margin:18px auto;background:var(--sheet);padding:13mm 14mm 12mm;box-shadow:0 1px 4px rgba(22,40,58,.18)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.head .kicker{font-size:.8rem;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.08;margin:2px 0 0}
+.namebox{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:2px;min-width:52mm}
+.namebox input{font:inherit;font-size:.9rem;border:0;border-bottom:1px solid var(--muted);padding:2px 0;color:var(--ink);background:transparent;width:100%}
+h2{font-family:var(--serif);font-size:1.18rem;font-weight:600;margin:12px 0 5px;padding-bottom:2px;border-bottom:1px solid var(--grid)}
+h3{font-size:.92rem;margin:8px 0 2px}
+p{margin:0 0 6px}
+.core{background:var(--sky-soft);border-left:4px solid var(--sky);padding:7px 11px;margin:0 0 8px}
+.core p{margin:0}
+.two{display:grid;grid-template-columns:78mm 1fr;gap:6mm;align-items:start}
+.two svg{width:100%;height:auto;display:block}
+svg .lay{font:600 12px var(--serif);fill:#16283A}
+svg .pau{font:9.5px var(--sans);fill:#566775}
+svg .ax{font:9.5px var(--sans);fill:#566775}
+svg .mk{font:9px var(--sans);fill:#16283A}
+svg .tv{font:600 9.5px var(--sans);fill:#C8372D}
+.layer{margin:0 0 6px;padding-left:9px;border-left:3px solid var(--grid)}
+.layer b{font-family:var(--serif);font-size:1.02rem}
+.layer .facts{display:block;font-size:.8rem;color:var(--muted)}
+.l-tr{border-color:#7FB2DA}.l-tp{border-color:var(--ink)}.l-st{border-color:var(--ozone)}.l-me{border-color:#7FB79A}.l-th{border-color:#D9A27B}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{border:1px solid var(--grid);padding:3px 7px;text-align:left;vertical-align:top}
+th{background:#EEF2F0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.merk{border:1.5px solid var(--temp);border-radius:4px;padding:6px 10px;margin:8px 0}
+.merk strong{color:var(--temp)}
+.bar{display:flex;height:16px;border-radius:2px;overflow:hidden;margin:4px 0 2px}
+.bar span{display:block;height:100%}
+.barlab{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+.mis td{padding:2px 7px}
+.mis td:first-child{color:#8a1c16}
+.mis td:last-child{color:#1f5a37}
+dl.gloss{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:.84rem}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0}
+dl.gloss.wide{grid-template-columns:auto 1fr auto 1fr;column-gap:12px}
+.check{list-style:none;padding:0;margin:0;font-size:.86rem}
+.check li{display:flex;gap:7px;align-items:flex-start;margin:2px 0}
+.check input{margin-top:3px}
+textarea{width:100%;min-height:17mm;font:inherit;font-size:.9rem;border:1px solid var(--grid);border-radius:3px;padding:6px 8px;resize:vertical;background:repeating-linear-gradient(#fff,#fff 21px,#E3E8E6 22px);line-height:22px}
+.src{font-size:.68rem;color:var(--muted);margin-top:5px;border-top:1px solid var(--grid);padding-top:4px}
+.markable .s{border-radius:2px}
+body.markmode .markable .s{cursor:pointer}
+body.markmode .markable .s:hover{background:#FFF6CC}
+.markable .s.hl{background:var(--hl)}
+.savestate{font-size:.78rem}
+.printbtn{position:fixed;right:16px;bottom:16px;z-index:20;font:inherit;font-size:.82rem;padding:6px 12px;border-radius:4px;border:1px solid var(--grid);background:rgba(255,255,255,.94);color:var(--muted);cursor:pointer;box-shadow:0 1px 3px rgba(22,40,58,.12)}
+.printbtn:hover{color:var(--ink);border-color:var(--muted)}
+@media screen and (max-width:820px){
+  dl.gloss.wide{grid-template-columns:auto 1fr}
+  .sheet{width:auto;min-height:0;margin:10px;padding:18px 16px}
+  .two,.cols{grid-template-columns:1fr}
+  .head{flex-direction:column;align-items:flex-start}
+}
+@page{size:A4;margin:12mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.6pt}
+  .toolbar,.printbtn{display:none!important}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;break-after:page;page-break-after:always}
+  .two,.cols,table,.merk,.core,.layer,dl.gloss,.check{break-inside:avoid}
+  h2{break-after:avoid}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  textarea{resize:none}
+}
+</style>
+</head>
+<body>
+<div class="toolbar" role="toolbar" aria-label="Werkzeuge">
+  <button class="btn" type="button" id="markToggle" aria-pressed="false">Markieren einschalten</button>
+  <button class="btn" type="button" id="markClear">Markierungen löschen</button>
+  <span class="savestate" id="saveState" aria-live="polite">Markierungen, Häkchen und Notizen werden automatisch gespeichert.</span>
+</div>
+
+<!-- SEITE 1 -->
+<article class="sheet">
+  <div class="head">
+    <div>
+      <div class="kicker">Infoblatt Geographie 12 (erhöhtes Anforderungsniveau), Lernbereich 2</div>
+      <h1>Aufbau und Zusammensetzung der unteren Atmosphäre</h1>
+    </div>
+    <label class="namebox">Name<input type="text" id="name" autocomplete="name"></label>
+  </div>
+
+  <div class="core markable" id="m0">
+    <p>Die Atmosphäre ist die Gashülle der Erde, die durch die Schwerkraft an den Planeten gebunden ist. Sie wird nach dem vertikalen Temperaturverlauf in Stockwerke gegliedert, deren Grenzen Pausen heißen. Für Wetter und Klima entscheidend ist die untere Atmosphäre aus Troposphäre und Stratosphäre.</p>
+  </div>
+
+  <h2>Der Stockwerkbau</h2>
+  <div class="two">
+    <div><svg viewBox="0 0 330 440" role="img" aria-label="Temperaturverlauf und Stockwerkbau der Atmosphäre bis 100 km Höhe"><rect x="44" y="353.7" width="192" height="46.3" fill="#E3EDF6"/><text x="244" y="380.8" class="lay">Troposphäre</text><rect x="44" y="207.0" width="192" height="146.7" fill="#EEE9F7"/><text x="244" y="284.3" class="lay">Stratosphäre</text><rect x="44" y="91.2" width="192" height="115.8" fill="#E6F0EB"/><text x="244" y="153.1" class="lay">Mesosphäre</text><rect x="44" y="14.0" width="192" height="77.2" fill="#F6EEE7"/><text x="244" y="56.6" class="lay">Thermosphäre</text><line x1="44" x2="240" y1="353.7" y2="353.7" stroke="#16283A" stroke-dasharray="4 3" stroke-width=".8"/><text x="244" y="356.7" class="pau">Tropopause</text><line x1="44" x2="240" y1="207.0" y2="207.0" stroke="#16283A" stroke-dasharray="4 3" stroke-width=".8"/><text x="244" y="210.0" class="pau">Stratopause</text><line x1="44" x2="240" y1="91.2" y2="91.2" stroke="#16283A" stroke-dasharray="4 3" stroke-width=".8"/><text x="244" y="94.2" class="pau">Mesopause</text><line x1="40" x2="44" y1="400.0" y2="400.0" stroke="#566775"/><text x="37" y="403.5" class="ax" text-anchor="end">0</text><line x1="40" x2="44" y1="361.4" y2="361.4" stroke="#566775"/><text x="37" y="364.9" class="ax" text-anchor="end">10</text><line x1="40" x2="44" y1="322.8" y2="322.8" stroke="#566775"/><text x="37" y="326.3" class="ax" text-anchor="end">20</text><line x1="40" x2="44" y1="284.2" y2="284.2" stroke="#566775"/><text x="37" y="287.7" class="ax" text-anchor="end">30</text><line x1="40" x2="44" y1="245.6" y2="245.6" stroke="#566775"/><text x="37" y="249.1" class="ax" text-anchor="end">40</text><line x1="40" x2="44" y1="207.0" y2="207.0" stroke="#566775"/><text x="37" y="210.5" class="ax" text-anchor="end">50</text><line x1="40" x2="44" y1="168.4" y2="168.4" stroke="#566775"/><text x="37" y="171.9" class="ax" text-anchor="end">60</text><line x1="40" x2="44" y1="129.8" y2="129.8" stroke="#566775"/><text x="37" y="133.3" class="ax" text-anchor="end">70</text><line x1="40" x2="44" y1="91.2" y2="91.2" stroke="#566775"/><text x="37" y="94.7" class="ax" text-anchor="end">80</text><line x1="40" x2="44" y1="52.6" y2="52.6" stroke="#566775"/><text x="37" y="56.1" class="ax" text-anchor="end">90</text><line x1="40" x2="44" y1="14.0" y2="14.0" stroke="#566775"/><text x="37" y="17.5" class="ax" text-anchor="end">100</text><line x1="44.0" x2="44.0" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="44.0" x2="44.0" y1="400" y2="404" stroke="#566775"/><text x="44.0" y="415" class="ax" text-anchor="middle">-100</text><line x1="73.5" x2="73.5" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="73.5" x2="73.5" y1="400" y2="404" stroke="#566775"/><text x="73.5" y="415" class="ax" text-anchor="middle">-80</text><line x1="103.1" x2="103.1" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="103.1" x2="103.1" y1="400" y2="404" stroke="#566775"/><text x="103.1" y="415" class="ax" text-anchor="middle">-60</text><line x1="132.6" x2="132.6" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="132.6" x2="132.6" y1="400" y2="404" stroke="#566775"/><text x="132.6" y="415" class="ax" text-anchor="middle">-40</text><line x1="162.2" x2="162.2" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="162.2" x2="162.2" y1="400" y2="404" stroke="#566775"/><text x="162.2" y="415" class="ax" text-anchor="middle">-20</text><line x1="191.7" x2="191.7" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="191.7" x2="191.7" y1="400" y2="404" stroke="#566775"/><text x="191.7" y="415" class="ax" text-anchor="middle">0</text><line x1="221.2" x2="221.2" y1="14" y2="400" stroke="#fff" stroke-width=".8"/><line x1="221.2" x2="221.2" y1="400" y2="404" stroke="#566775"/><text x="221.2" y="415" class="ax" text-anchor="middle">20</text><path d="M44,400.0 L44.0,400.0 L44.0,399.0 L44.0,398.1 L44.0,397.1 L44.0,396.1 L44.0,395.2 L44.0,394.2 L44.0,393.2 L44.0,392.3 L44.0,391.3 L44.0,390.4 L44.0,389.4 L44.0,388.4 L44.0,387.5 L44.0,386.5 L44.0,385.5 L44.0,384.6 L44.0,383.6 L44.0,382.6 L44.0,381.7 L44.0,380.7 L44.0,379.7 L44.0,378.8 L44.0,377.8 L44.0,376.8 L44.0,375.9 L44.0,374.9 L44.1,373.9 L44.1,373.0 L44.1,372.0 L44.1,371.1 L44.1,370.1 L44.2,369.1 L44.2,368.2 L44.3,367.2 L44.3,366.2 L44.4,365.3 L44.5,364.3 L44.5,363.3 L44.7,362.4 L44.8,361.4 L44.9,360.4 L45.1,359.5 L45.3,358.5 L45.6,357.5 L45.9,356.6 L46.2,355.6 L46.6,354.6 L47.0,353.7 L47.5,352.7 L48.0,351.8 L48.7,350.8 L49.4,349.8 L50.2,348.9 L51.0,347.9 L52.0,346.9 L53.1,346.0 L54.3,345.0 L55.6,344.0 L57.0,343.1 L58.6,342.1 L60.3,341.1 L62.1,340.2 L64.1,339.2 L66.2,338.2 L68.4,337.3 L70.7,336.3 L73.2,335.3 L75.8,334.4 L78.5,333.4 L81.3,332.4 L84.2,331.5 L87.1,330.5 L90.2,329.6 L93.2,328.6 L96.3,327.6 L99.4,326.7 L102.5,325.7 L105.5,324.7 L108.4,323.8 L111.3,322.8 L114.0,321.8 L116.6,320.9 L119.1,319.9 L121.3,318.9 L123.4,318.0 L125.2,317.0 L126.7,316.0 L128.0,315.1 L129.1,314.1 L129.8,313.1 L130.3,312.2 L130.4,311.2 L130.3,310.3 L130.2,309.3 L129.9,308.3 L129.5,307.4 L129.1,306.4 L128.5,305.4 L127.8,304.5 L127.0,303.5 L126.1,302.5 L125.2,301.6 L124.1,300.6 L123.0,299.6 L121.7,298.7 L120.4,297.7 L119.1,296.7 L117.6,295.8 L116.1,294.8 L114.6,293.9 L112.9,292.9 L111.3,291.9 L109.6,291.0 L107.8,290.0 L106.1,289.0 L104.3,288.1 L102.5,287.1 L100.6,286.1 L98.8,285.2 L96.9,284.2 L95.1,283.2 L93.2,282.3 L91.4,281.3 L89.6,280.3 L87.7,279.4 L86.0,278.4 L84.2,277.4 L82.4,276.5 L80.7,275.5 L79.0,274.6 L77.4,273.6 L75.8,272.6 L74.2,271.7 L72.7,270.7 L71.2,269.7 L69.8,268.8 L68.4,267.8 L67.0,266.8 L65.7,265.9 L64.5,264.9 L63.3,263.9 L62.1,263.0 L61.0,262.0 L59.9,261.0 L58.9,260.1 L58.0,259.1 L57.0,258.1 L56.2,257.2 L55.3,256.2 L54.6,255.2 L53.8,254.3 L53.1,253.3 L52.4,252.4 L51.8,251.4 L51.2,250.4 L50.7,249.5 L50.2,248.5 L49.7,247.5 L49.2,246.6 L48.8,245.6 L48.4,244.6 L48.0,243.7 L47.7,242.7 L47.4,241.7 L47.1,240.8 L46.8,239.8 L46.6,238.8 L46.3,237.9 L46.1,236.9 L45.9,236.0 L45.7,235.0 L45.6,234.0 L45.4,233.1 L45.3,232.1 L45.2,231.1 L45.1,230.2 L44.9,229.2 L44.8,228.2 L44.8,227.3 L44.7,226.3 L44.6,225.3 L44.5,224.4 L44.5,223.4 L44.4,222.4 L44.4,221.5 L44.3,220.5 L44.3,219.5 L44.3,218.6 L44.2,217.6 L44.2,216.7 L44.2,215.7 L44.2,214.7 L44.1,213.8 L44.1,212.8 L44.1,211.8 L44.1,210.9 L44.1,209.9 L44.1,208.9 L44.1,208.0 L44.1,207.0 L44.1,206.0 L44.0,205.1 L44.0,204.1 L44.0,203.1 L44.0,202.2 L44.0,201.2 L44.0,200.2 L44.0,199.3 L44.0,198.3 L44.0,197.3 L44.0,196.4 L44.0,195.4 L44.0,194.5 L44.0,193.5 L44.0,192.5 L44.0,191.6 L44.0,190.6 L44.0,189.6 L44.0,188.7 L44.0,187.7 L44.0,186.7 L44.0,185.8 L44.0,184.8 L44.0,183.8 L44.0,182.9 L44.0,181.9 L44.0,180.9 L44.0,180.0 L44.0,179.0 L44.0,178.1 L44.0,177.1 L44.0,176.1 L44.0,175.2 L44.0,174.2 L44.0,173.2 L44.0,172.3 L44.0,171.3 L44.0,170.3 L44.0,169.4 L44.0,168.4 L44.0,167.4 L44.0,166.5 L44.0,165.5 L44.0,164.5 L44.0,163.6 L44.0,162.6 L44.0,161.6 L44.0,160.7 L44.0,159.7 L44.0,158.8 L44.0,157.8 L44.0,156.8 L44.0,155.9 L44.0,154.9 L44.0,153.9 L44.0,153.0 L44.0,152.0 L44.0,151.0 L44.0,150.1 L44.0,149.1 L44.0,148.1 L44.0,147.2 L44.0,146.2 L44.0,145.2 L44.0,144.3 L44.0,143.3 L44.0,142.3 L44.0,141.4 L44.0,140.4 L44.0,139.4 L44.0,138.5 L44.0,137.5 L44.0,136.6 L44.0,135.6 L44.0,134.6 L44.0,133.7 L44.0,132.7 L44.0,131.7 L44.0,130.8 L44.0,129.8 L44.0,128.8 L44.0,127.9 L44.0,126.9 L44.0,125.9 L44.0,125.0 L44.0,124.0 L44.0,123.0 L44.0,122.1 L44.0,121.1 L44.0,120.2 L44.0,119.2 L44.0,118.2 L44.0,117.3 L44.0,116.3 L44.0,115.3 L44.0,114.4 L44.0,113.4 L44.0,112.4 L44.0,111.5 L44.0,110.5 L44.0,109.5 L44.0,108.6 L44.0,107.6 L44.0,106.6 L44.0,105.7 L44.0,104.7 L44.0,103.7 L44.0,102.8 L44.0,101.8 L44.0,100.8 L44.0,99.9 L44.0,98.9 L44.0,98.0 L44.0,97.0 L44.0,96.0 L44.0,95.1 L44.0,94.1 L44.0,93.1 L44.0,92.2 L44.0,91.2 L44.0,90.2 L44.0,89.3 L44.0,88.3 L44.0,87.3 L44.0,86.4 L44.0,85.4 L44.0,84.4 L44.0,83.5 L44.0,82.5 L44.0,81.6 L44.0,80.6 L44.0,79.6 L44.0,78.7 L44.0,77.7 L44.0,76.7 L44.0,75.8 L44.0,74.8 L44.0,73.8 L44.0,72.9 L44.0,71.9 L44.0,70.9 L44.0,70.0 L44.0,69.0 L44.0,68.0 L44.0,67.1 L44.0,66.1 L44.0,65.1 L44.0,64.2 L44.0,63.2 L44.0,62.2 L44.0,61.3 L44.0,60.3 L44.0,59.4 L44.0,58.4 L44.0,57.4 L44.0,56.5 L44.0,55.5 L44.0,54.5 L44.0,53.6 L44.0,52.6 L44.0,51.6 L44.0,50.7 L44.0,49.7 L44.0,48.7 L44.0,47.8 L44.0,46.8 L44.0,45.8 L44.0,44.9 L44.0,43.9 L44.0,42.9 L44.0,42.0 L44.0,41.0 L44.0,40.1 L44.0,39.1 L44.0,38.1 L44.0,37.2 L44.0,36.2 L44.0,35.2 L44.0,34.3 L44.0,33.3 L44.0,32.3 L44.0,31.4 L44.0,30.4 L44.0,29.4 L44.0,28.5 L44.0,27.5 L44.0,26.5 L44.0,25.6 L44.0,24.6 L44.0,23.7 L44.0,22.7 L44.0,21.7 L44.0,20.8 L44.0,19.8 L44.0,18.8 L44.0,17.9 L44.0,16.9 L44.0,15.9 L44.0,15.0 L44.0,14.0 L44,14.0Z" fill="#6E4FB0" fill-opacity=".16" stroke="#6E4FB0" stroke-width="1"/><text x="134.4" y="314.2" class="ax" fill="#6E4FB0" style="fill:#6E4FB0">Ozonschicht</text><path d="M213.8,400.0 L211.6,399.0 L209.4,398.1 L207.2,397.1 L205.0,396.1 L202.8,395.2 L200.6,394.2 L198.3,393.2 L196.1,392.3 L193.9,391.3 L191.7,390.4 L189.5,389.4 L187.3,388.4 L185.0,387.5 L182.8,386.5 L180.6,385.5 L178.4,384.6 L176.2,383.6 L174.0,382.6 L171.8,381.7 L169.5,380.7 L167.3,379.7 L165.1,378.8 L162.9,377.8 L160.7,376.8 L158.5,375.9 L156.2,374.9 L154.0,373.9 L151.8,373.0 L149.6,372.0 L147.4,371.1 L145.2,370.1 L143.0,369.1 L140.7,368.2 L138.5,367.2 L136.3,366.2 L134.1,365.3 L131.9,364.3 L129.7,363.3 L127.4,362.4 L125.2,361.4 L123.0,360.4 L120.8,359.5 L118.6,358.5 L116.4,357.5 L114.2,356.6 L111.9,355.6 L109.7,354.6 L107.5,353.7 L107.5,352.7 L107.5,351.8 L107.5,350.8 L107.5,349.8 L107.5,348.9 L107.5,347.9 L107.5,346.9 L107.5,346.0 L107.5,345.0 L107.5,344.0 L107.5,343.1 L107.5,342.1 L107.5,341.1 L107.5,340.2 L107.5,339.2 L107.5,338.2 L107.5,337.3 L107.5,336.3 L107.5,335.3 L107.5,334.4 L107.5,333.4 L107.5,332.4 L107.5,331.5 L107.5,330.5 L107.5,329.6 L107.5,328.6 L107.5,327.6 L107.5,326.7 L107.5,325.7 L107.5,324.7 L107.5,323.8 L107.5,322.8 L107.9,321.8 L108.2,320.9 L108.6,319.9 L109.0,318.9 L109.4,318.0 L109.7,317.0 L110.1,316.0 L110.5,315.1 L110.8,314.1 L111.2,313.1 L111.6,312.2 L111.9,311.2 L112.3,310.3 L112.7,309.3 L113.0,308.3 L113.4,307.4 L113.8,306.4 L114.2,305.4 L114.5,304.5 L114.9,303.5 L115.3,302.5 L115.6,301.6 L116.0,300.6 L116.4,299.6 L116.7,298.7 L117.1,297.7 L117.5,296.7 L117.8,295.8 L118.2,294.8 L118.6,293.9 L119.0,292.9 L119.3,291.9 L119.7,291.0 L120.1,290.0 L120.4,289.0 L120.8,288.1 L121.2,287.1 L121.5,286.1 L121.9,285.2 L122.3,284.2 L122.6,283.2 L123.0,282.3 L123.4,281.3 L123.8,280.3 L124.1,279.4 L124.5,278.4 L124.9,277.4 L125.2,276.5 L126.2,275.5 L127.3,274.6 L128.3,273.6 L129.3,272.6 L130.3,271.7 L131.3,270.7 L132.3,269.7 L133.4,268.8 L134.4,267.8 L135.4,266.8 L136.4,265.9 L137.4,264.9 L138.4,263.9 L139.4,263.0 L140.5,262.0 L141.5,261.0 L142.5,260.1 L143.5,259.1 L144.5,258.1 L145.5,257.2 L146.6,256.2 L147.6,255.2 L148.6,254.3 L149.6,253.3 L150.6,252.4 L151.6,251.4 L152.6,250.4 L153.7,249.5 L154.7,248.5 L155.7,247.5 L156.7,246.6 L157.7,245.6 L158.7,244.6 L159.8,243.7 L160.8,242.7 L161.8,241.7 L162.8,240.8 L163.8,239.8 L164.8,238.8 L165.8,237.9 L166.9,236.9 L167.9,236.0 L168.9,235.0 L169.9,234.0 L170.9,233.1 L171.9,232.1 L173.0,231.1 L174.0,230.2 L175.0,229.2 L176.0,228.2 L177.0,227.3 L178.0,226.3 L179.0,225.3 L180.1,224.4 L181.1,223.4 L182.1,222.4 L183.1,221.5 L184.1,220.5 L185.1,219.5 L186.2,218.6 L187.2,217.6 L188.2,216.7 L189.2,215.7 L190.2,214.7 L190.2,213.8 L190.2,212.8 L190.2,211.8 L190.2,210.9 L190.2,209.9 L190.2,208.9 L190.2,208.0 L190.2,207.0 L190.2,206.0 L190.2,205.1 L190.2,204.1 L190.2,203.1 L190.2,202.2 L190.2,201.2 L190.2,200.2 L190.2,199.3 L189.1,198.3 L188.0,197.3 L186.9,196.4 L185.7,195.4 L184.6,194.5 L183.5,193.5 L182.4,192.5 L181.2,191.6 L180.1,190.6 L179.0,189.6 L177.9,188.7 L176.8,187.7 L175.6,186.7 L174.5,185.8 L173.4,184.8 L172.3,183.8 L171.2,182.9 L170.0,181.9 L168.9,180.9 L167.8,180.0 L166.7,179.0 L165.6,178.1 L164.4,177.1 L163.3,176.1 L162.2,175.2 L161.1,174.2 L160.0,173.2 L158.8,172.3 L157.7,171.3 L156.6,170.3 L155.5,169.4 L154.3,168.4 L153.2,167.4 L152.1,166.5 L151.0,165.5 L149.9,164.5 L148.7,163.6 L147.6,162.6 L146.5,161.6 L145.4,160.7 L144.3,159.7 L143.1,158.8 L142.0,157.8 L140.9,156.8 L139.8,155.9 L138.7,154.9 L137.5,153.9 L136.4,153.0 L135.3,152.0 L134.2,151.0 L133.1,150.1 L131.9,149.1 L130.8,148.1 L129.7,147.2 L128.6,146.2 L127.4,145.2 L126.3,144.3 L125.2,143.3 L124.1,142.3 L123.0,141.4 L121.8,140.4 L120.7,139.4 L119.6,138.5 L118.5,137.5 L117.4,136.6 L116.2,135.6 L115.1,134.6 L114.0,133.7 L112.9,132.7 L111.8,131.7 L110.6,130.8 L109.5,129.8 L108.4,128.8 L107.3,127.9 L106.1,126.9 L105.0,125.9 L103.9,125.0 L102.8,124.0 L101.7,123.0 L100.5,122.1 L99.4,121.1 L98.3,120.2 L97.2,119.2 L96.1,118.2 L94.9,117.3 L93.8,116.3 L92.7,115.3 L91.6,114.4 L90.5,113.4 L89.3,112.4 L88.2,111.5 L87.1,110.5 L86.0,109.5 L84.9,108.6 L83.7,107.6 L82.6,106.6 L81.5,105.7 L80.4,104.7 L79.2,103.7 L78.1,102.8 L77.0,101.8 L75.9,100.8 L74.8,99.9 L73.6,98.9 L72.5,98.0 L71.4,97.0 L70.3,96.0 L69.2,95.1 L68.0,94.1 L66.9,93.1 L65.8,92.2 L64.7,91.2 L64.7,90.2 L64.7,89.3 L64.7,88.3 L64.7,87.3 L64.7,86.4 L64.7,85.4 L64.7,84.4 L64.7,83.5 L64.7,82.5 L64.7,81.6 L64.7,80.6 L64.7,79.6 L64.7,78.7 L64.7,77.7 L64.7,76.7 L64.7,75.8 L64.7,74.8 L64.7,73.8 L64.7,72.9 L64.7,71.9 L64.7,70.9 L64.7,70.0 L64.7,69.0 L64.7,68.0 L64.7,67.1 L64.7,66.1 L64.7,65.1 L64.7,64.2 L64.7,63.2 L64.7,62.2 L64.7,61.3 L64.7,60.3 L65.6,59.4 L66.5,58.4 L67.4,57.4 L68.4,56.5 L69.3,55.5 L70.2,54.5 L71.1,53.6 L72.1,52.6 L73.0,51.6 L73.9,50.7 L74.8,49.7 L75.8,48.7 L76.7,47.8 L77.6,46.8 L78.5,45.8 L79.4,44.9 L80.4,43.9 L81.3,42.9 L82.2,42.0 L83.1,41.0 L84.1,40.1 L85.0,39.1 L85.9,38.1 L86.8,37.2 L87.8,36.2 L88.7,35.2 L89.6,34.3 L90.5,33.3 L91.4,32.3 L92.4,31.4 L93.3,30.4 L94.2,29.4 L95.1,28.5 L96.1,27.5 L97.0,26.5 L97.9,25.6 L98.8,24.6 L99.8,23.7 L100.7,22.7 L101.6,21.7 L102.5,20.8 L103.4,19.8 L104.4,18.8 L105.3,17.9 L106.2,16.9 L107.1,15.9 L108.1,15.0 L109.0,14.0" fill="none" stroke="#C8372D" stroke-width="2.2" stroke-linejoin="round"/><rect x="44" y="14" width="192" height="386" fill="none" stroke="#9AA8B3"/><line x1="230" x2="236" y1="365.8" y2="365.8" stroke="#16283A"/><text x="227" y="368.8" class="mk" text-anchor="end">Mount Everest</text><line x1="230" x2="236" y1="249.5" y2="249.5" stroke="#16283A"/><text x="227" y="252.5" class="mk" text-anchor="end">Absprung Baumgartner</text><line x1="230" x2="236" y1="71.9" y2="71.9" stroke="#16283A"/><text x="227" y="74.9" class="mk" text-anchor="end">Meteore verglühen</text><circle cx="213.8" cy="400.0" r="2.6" fill="#C8372D"/><text x="218.8" y="396.0" class="tv" text-anchor="start">+15 °C</text><circle cx="107.5" cy="353.7" r="2.6" fill="#C8372D"/><text x="102.5" y="349.7" class="tv" text-anchor="end">ca. –57 °C</text><circle cx="190.2" cy="207.0" r="2.6" fill="#C8372D"/><text x="195.2" y="203.0" class="tv" text-anchor="start">ca. 0 °C</text><circle cx="64.7" cy="91.2" r="2.6" fill="#C8372D"/><text x="59.7" y="87.2" class="tv" text-anchor="end">ca. –90 °C</text><text x="12" y="207.0" class="ax" transform="rotate(-90 12 207.0)" text-anchor="middle">Höhe in km</text><text x="140.0" y="430" class="ax" text-anchor="middle" style="fill:#C8372D">Temperatur in °C</text></svg></div>
+    <div class="markable" id="m1">
+      <p class="layer l-th"><b>Thermosphäre</b> <span class="facts">ab ca. 80 km bis mehrere 100 km; Temperatur steigt auf über 1000 °C</span>Die wenigen Teilchen absorbieren energiereiche kurzwellige Sonnenstrahlung. Wegen der extrem geringen Dichte ist diese Wärme nicht spürbar. Hier entstehen Polarlichter, die ISS kreist in rund 400 km Höhe. Darüber folgt die Exosphäre als Übergang zum Weltall.</p>
+      <p class="layer l-me"><b>Mesosphäre</b> <span class="facts">ca. 50–80 km; Temperatur sinkt bis ca. –90 °C</span>Kaum noch Ozon, daher Abkühlung. An der Mesopause liegt der kälteste Bereich der Atmosphäre. Meteoroide verglühen als Sternschnuppen.</p>
+      <p class="layer l-st"><b>Stratosphäre</b> <span class="facts">ca. 12–50 km; erst gleichbleibend, dann Anstieg bis ca. 0 °C</span>Die Ozonschicht (Maximum in etwa 20–25 km Höhe) absorbiert UV-Strahlung und wandelt sie in Wärme um. Dadurch nimmt die Temperatur mit der Höhe zu. Die Luft ist sehr trocken und stabil geschichtet, Vertikalbewegungen sind selten.</p>
+      <p class="layer l-tp"><b>Tropopause</b> <span class="facts">Mittelbreiten ca. 12 km; ca. –55 °C</span>Hier endet die Temperaturabnahme. Die darüberliegende wärmere Luft bremst aufsteigende Luft wie eine Sperrschicht. Das zeigt der flache Amboss von Gewitterwolken.</p>
+      <p class="layer l-tr"><b>Troposphäre</b> <span class="facts">0 bis ca. 8 km (Pole), 12 km (Mittelbreiten), 16–18 km (Tropen)</span>Die Luft wird vor allem vom erwärmten Boden aus aufgeheizt. Deshalb sinkt die Temperatur im Mittel um ca. 0,65 K pro 100 m. Sie enthält rund 80 % der Luftmasse und fast den gesamten Wasserdampf. Hier findet das Wettergeschehen statt.</p>
+    </div>
+  </div>
+
+</article>
+
+<!-- SEITE 2 -->
+<article class="sheet">
+  <div class="head"><div><div class="kicker">Infoblatt Atmosphäre, Seite 2</div><h1 style="font-size:1.5rem">Luftdruck, Tropopause und Zusammensetzung</h1></div></div>
+  <div class="cols">
+    <div class="markable" id="m2">
+      <h2 style="margin-top:4px">Warum die Tropopause unterschiedlich hoch liegt</h2>
+      <table>
+        <thead><tr><th>Region</th><th>Höhe</th><th>Temperatur</th></tr></thead>
+        <tbody>
+          <tr><td>Tropen</td><td class="n">16–18 km</td><td class="n">ca. –80 °C</td></tr>
+          <tr><td>Mittelbreiten</td><td class="n">ca. 12 km</td><td class="n">ca. –55 °C</td></tr>
+          <tr><td>Polargebiete</td><td class="n">ca. 8 km</td><td class="n">ca. –45 bis –50 °C</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:5px">In den Tropen erwärmt die hohe Einstrahlung den Boden stark. Die Konvektion reicht weit nach oben, die Troposphäre ist daher mächtiger. Weil die Temperatur über eine größere Höhe abnimmt, ist die Tropopause dort besonders kalt.</p>
+    </div>
+    <div class="markable" id="m3">
+      <h2 style="margin-top:4px">Luftdruck und Luftmasse</h2>
+      <p>Der Luftdruck nimmt mit der Höhe nicht linear, sondern exponentiell ab, weil Luft zusammendrückbar ist. Er halbiert sich ungefähr alle 5,5 km.</p>
+      <table>
+        <thead><tr><th>Höhe</th><th>Luftdruck</th><th>Luftmasse darunter</th></tr></thead>
+        <tbody>
+          <tr><td>0 km</td><td class="n">ca. 1013 hPa</td><td class="n">0 %</td></tr>
+          <tr><td>5,5 km</td><td class="n">ca. 500 hPa</td><td class="n">ca. 50 %</td></tr>
+          <tr><td>12 km</td><td class="n">ca. 200 hPa</td><td class="n">ca. 80 %</td></tr>
+          <tr><td>39 km</td><td class="n">ca. 3 hPa</td><td class="n">über 99 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+  <div class="merk markable" id="m4">
+    <p><strong>Merke:</strong> Der Temperaturverlauf hängt davon ab, wo Strahlung in Wärme umgewandelt wird. In der Troposphäre ist das der Erdboden, in der Stratosphäre die Ozonschicht, in der Thermosphäre die Absorption energiereicher Sonnenstrahlung durch die wenigen verbliebenen Teilchen.</p>
+  </div>
+  <h2 style="font-size:1.35rem;border:0;margin-top:14px">Woraus besteht die Luft?</h2>
+
+  <div class="cols">
+    <div>
+      <h2 style="margin-top:4px">Volumenanteile trockener Luft</h2>
+      <table>
+        <thead><tr><th>Gas</th><th>Anteil</th></tr></thead>
+        <tbody>
+          <tr><td>Stickstoff (N<sub>2</sub>)</td><td class="n">78,08 %</td></tr>
+          <tr><td>Sauerstoff (O<sub>2</sub>)</td><td class="n">20,95 %</td></tr>
+          <tr><td>Argon (Ar)</td><td class="n">0,93 %</td></tr>
+          <tr><th>Spurengase gesamt</th><th class="n">ca. 0,04 %</th></tr>
+          <tr><td>Kohlenstoffdioxid (CO<sub>2</sub>), steigend</td><td class="n">419 ppm (2023)</td></tr>
+          <tr><td>Neon (Ne)</td><td class="n">18 ppm</td></tr>
+          <tr><td>Helium (He)</td><td class="n">5 ppm</td></tr>
+          <tr><td>Methan (CH<sub>4</sub>), steigend</td><td class="n">1,9 ppm</td></tr>
+        </tbody>
+      </table>
+      <div class="bar" aria-hidden="true"><span style="width:78.08%;background:#2E6DA4"></span><span style="width:20.95%;background:#7FB2DA"></span><span style="width:.97%;background:#C8372D"></span></div>
+      <div class="barlab"><span>Stickstoff 78 %</span><span>Sauerstoff 21 %</span><span style="color:#C8372D">Rest 1 %</span></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:4px">1 % = 10 000 ppm (parts per million). 419 ppm entsprechen also 0,0419 %.</p>
+    </div>
+    <div class="markable" id="m5">
+      <h2 style="margin-top:4px">Die Bestandteile im Überblick</h2>
+      <h3>Hauptgase</h3>
+      <p>Stickstoff, Sauerstoff und Argon machen über 99,9 % der trockenen Luft aus. Sie sind bis in etwa 80–100 km Höhe gleichmäßig durchmischt.</p>
+      <h3>Spurengase</h3>
+      <p>Trotz ihres geringen Anteils sind sie für das Klima entscheidend. CO<sub>2</sub> und Methan absorbieren langwellige Wärmestrahlung der Erdoberfläche und tragen zum natürlichen Treibhauseffekt bei. Ozon absorbiert kurzwellige UV-Strahlung. Die Konzentrationen von CO<sub>2</sub> und Methan steigen durch menschliche Aktivitäten.</p>
+      <h3>Wasserdampf und Hydrometeore</h3>
+      <p>Der Anteil des Wasserdampfs schwankt je nach Region und Wetterlage zwischen nahezu 0 und etwa 4 %. Hydrometeore sind flüssige oder feste Wasserteilchen wie Wolkentröpfchen, Regentropfen oder Eiskristalle.</p>
+    </div>
+  </div>
+
+</article>
+
+<!-- SEITE 3 -->
+<article class="sheet">
+  <div class="head" style="margin-bottom:4px"><div><h1 style="font-size:1.4rem">Aerosole, Begriffe und Selbstcheck</h1></div></div>
+  <div class="cols">
+    <div class="markable" id="m6">
+      <h2 style="margin-top:4px">Aerosole</h2>
+      <p>Aerosole sind in der Luft schwebende feste oder flüssige Teilchen. Sie dienen als Kondensationskerne für die Wolkenbildung und beeinflussen, wie viel Sonnenstrahlung den Boden erreicht.</p>
+      <table>
+        <thead><tr><th>natürlich</th><th>anthropogen</th></tr></thead>
+        <tbody>
+          <tr><td>Pollen, Meersalz</td><td>Ruß aus Verkehr und Heizungen</td></tr>
+          <tr><td>Vulkanasche, Wüstenstaub</td><td>Sulfate aus Industrie und Kraftwerken</td></tr>
+          <tr><td>Rauch natürlicher Waldbrände</td><td>Reifen- und Bremsabrieb</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2 style="margin-top:4px">Ich kann …</h2>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label for="c1">die Stockwerke der Atmosphäre mit Höhenangaben beschreiben.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">den Temperaturverlauf in Tropo- und Stratosphäre begründen.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">erklären, warum die Tropopause mit der Breitenlage variiert.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">die exponentielle Abnahme des Luftdrucks beschreiben.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">die Zusammensetzung der Luft nennen und Spurengase einordnen.</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">die Bedeutung von Spurengasen und Aerosolen erläutern.</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+      <h2 style="margin-top:8px">Fachbegriffe</h2>
+      <dl class="gloss wide">
+        <dt>Pause</dt><dd>Grenzfläche zwischen zwei Stockwerken, an der sich der Temperaturtrend umkehrt</dd>
+        <dt>Inversion</dt><dd>Temperaturzunahme mit der Höhe; stabile Schichtung</dd>
+        <dt>Konvektion</dt><dd>Aufsteigen erwärmter Luft</dd>
+        <dt>Absorption</dt><dd>Aufnahme von Strahlung und Umwandlung in Wärme</dd>
+        <dt>Spurengas</dt><dd>Gas mit sehr geringem Volumenanteil, etwa CO<sub>2</sub>, CH<sub>4</sub>, O<sub>3</sub></dd>
+        <dt>Aerosol</dt><dd>schwebende feste oder flüssige Teilchen</dd>
+        <dt>Hydrometeor</dt><dd>flüssiges oder festes Wasserteilchen in der Luft</dd>
+        <dt>ppm</dt><dd>Teile pro Million; 1 ppm = 0,0001 %</dd>
+      </dl>
+    </div>
+  <h2 style="margin-top:8px">Typische Fehlvorstellungen</h2>
+  <table class="mis">
+    <thead><tr><th>Falsch</th><th>Richtig</th></tr></thead>
+    <tbody>
+      <tr><td>Nach oben wird es immer kälter.</td><td>Nur in Tropo- und Mesosphäre sinkt die Temperatur, in Strato- und Thermosphäre steigt sie.</td></tr>
+      <tr><td>Die Ozonschicht liegt in der Troposphäre und hält Wärmestrahlung zurück.</td><td>Sie liegt in der Stratosphäre und absorbiert UV-Strahlung.</td></tr>
+      <tr><td>Der Luftdruck nimmt gleichmäßig ab.</td><td>Er nimmt exponentiell ab und halbiert sich etwa alle 5,5 km.</td></tr>
+      <tr><td>0,04 % Spurengase sind für das Klima bedeutungslos.</td><td>Spurengase steuern den Strahlungshaushalt entscheidend mit.</td></tr>
+      <tr><td>Wasserdampf hat überall denselben Anteil.</td><td>Er schwankt zwischen nahezu 0 und etwa 4 %.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:8px">Meine Notizen</h2>
+  <textarea id="notes" aria-label="Meine Notizen"></textarea>
+
+  <p class="src">Grundlage: LehrplanPLUS Gymnasium Bayern, Fachlehrplan Geographie 12 (erhöhtes Anforderungsniveau), Lernbereich 2, Inhalt „Struktur und Zusammensetzung der unteren Atmosphäre“. Volumenanteile nach Umweltbundesamt 2023 (Schulbuch M3). Temperatur- und Druckwerte: vereinfachte Standardatmosphäre mittlerer Breiten.</p>
+</article>
+
+<button class="printbtn" type="button" id="printBtn">PDF/Drucken (A4)</button>
+
+<script>
+(function(){
+"use strict";
+const NS="atmo12-info-v1:";
+const STORE=(function(){try{const s=window.localStorage;const t=NS+"__t";s.setItem(t,"1");s.removeItem(t);return s;}catch(e){return null;}})();
+const MEM={};
+function save(k,v){const val=JSON.stringify(v);try{if(STORE){STORE.setItem(NS+k,val);stamp();return;}}catch(e){}MEM[k]=val;note();}
+function load(k,d){try{const v=STORE?STORE.getItem(NS+k):(k in MEM?MEM[k]:null);return v===null||v===undefined?d:JSON.parse(v);}catch(e){return d;}}
+const st=document.getElementById("saveState");
+function stamp(){st.textContent="Automatisch gespeichert um "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr";}
+function note(){st.textContent="Speichern ist in dieser Vorschau nicht möglich. Bitte die Datei herunterladen und im Browser öffnen.";}
+if(!STORE) note();
+
+/* Sätze markierbar machen */
+document.querySelectorAll(".markable").forEach(box=>{
+  box.querySelectorAll("p").forEach((p,pi)=>{
+    const lead=p.querySelector("b, .facts, strong");
+    const nodes=[...p.childNodes];
+    // Überschriften-Elemente (b, .facts, strong) bleiben unberührt, nur Fließtext wird geteilt
+    let html="";nodes.forEach(n=>{if(n.nodeType===1&&(n.matches("b")||n.matches(".facts")||n.matches("strong")))html+=n.outerHTML;else html+="\u0000"+(n.nodeType===1?n.outerHTML:n.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;"));});
+    const segs=html.split("\u0000");const head=segs.shift();const body=segs.join("");
+    const parts=body.trim().split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ<])/);
+    p.innerHTML=head+" "+parts.map((s,si)=>`<span class="s" data-sid="${box.id}-${pi}-${si}">${s}</span>`).join(" ");
+  });
+});
+let marks=new Set(load("marks",[]));
+const paint=()=>document.querySelectorAll(".markable .s").forEach(s=>s.classList.toggle("hl",marks.has(s.dataset.sid)));
+paint();
+document.addEventListener("click",e=>{if(!document.body.classList.contains("markmode"))return;const s=e.target.closest(".markable .s");if(!s)return;
+  const id=s.dataset.sid;marks.has(id)?marks.delete(id):marks.add(id);paint();save("marks",[...marks]);});
+const mt=document.getElementById("markToggle");
+mt.addEventListener("click",()=>{const on=!document.body.classList.contains("markmode");document.body.classList.toggle("markmode",on);mt.setAttribute("aria-pressed",on);mt.textContent=on?"Markieren ausschalten":"Markieren einschalten";});
+document.getElementById("markClear").addEventListener("click",()=>{marks.clear();paint();save("marks",[]);});
+
+/* Eingaben speichern und wiederherstellen */
+document.querySelectorAll("input, textarea").forEach(el=>{
+  const v=load(el.id,null);
+  if(v!==null){if(el.type==="checkbox")el.checked=v;else el.value=v;}
+  el.addEventListener(el.type==="checkbox"?"change":"input",()=>save(el.id,el.type==="checkbox"?el.checked:el.value));
+});
+
+document.getElementById("printBtn").addEventListener("click",()=>{try{window.print();}catch(e){alert("Drucken ist in dieser Vorschau gesperrt. Bitte die Datei herunterladen und im Browser öffnen.");}});
+})();
+</script>
+</body>
+</html>
